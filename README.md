@@ -6,7 +6,7 @@
 <tr>
 <td>Assel Aljazwe</td>
 <td>abalhas1@uwyo.edu</td>
-<td></td>
+<td>Assel-Aljazwe</td>
 </tr>
 
 <tr>
@@ -35,8 +35,8 @@
      
 </table>   
 
-### Project Title: Go4Food
-We plan on 
+### Project Title: Go4Food - Context-Aware Food Finder for Allergies, Budgets, and Cravings
+**Tagline:** Find food that fits your allergies, budget, and mood!
 <!-- This should be descriptive and not "My Senior Design project" 
 
 Develop Your Team "Brand" [name/tagline] & Bio \
@@ -47,7 +47,14 @@ This project is an application that extends the functionality of Google Maps's "
 allergy information, reviews, price, distance, filters by food items (ex. milkshake) and food categories (ex. American, Mexican, Asian).
 The frontend is planned to be coded in React and the backend in Go.
 
+**Problem/Niche & Why:**
+“Food near me” shows places, not whether they match you. It doesn’t tell you if a spot is safe for your allergies, actually serves the dish you want, fits your price range, or is close enough right now. Go4Food pulls those decision factors (allergy flags, dish availability, price, distance, ratings) into one screen so you can choose in minutes, not tabs.
+
+**Who benefits:**  
+Students, tourists, and families with specific constraints; anyone filtering by price/distance/time; users with specific cravings (dish-level search).
+
 Timeline:
+- Research and find what currently exists (competitors)
 - Figure out the application medium
 - Setup backend/frontend
 - Learn image display and map integration
