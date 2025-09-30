@@ -1,0 +1,3 @@
+5/5 showed
+Discussed mockup designs, defined stretch goals and non-stretch goals
+(More will be added here soon; just want to get repository structure setup)
