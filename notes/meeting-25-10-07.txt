@@ -1,1 +1,69 @@
-[to be completed]
+Standard questions per meeting
+    - How does one get all this information?
+
+Have you divided duties? Not yet
+
+How are the subgoals?
+
+Which software? Planned on using React
+Web app? Hosting?
+
+App deployment: It's local for the purposes of presentation
+DO NOT DO LIVE DEMOS! Videos, gif, animations, diagrams
+
+Group dynamics - talk early, express concerns early! DO NOT DO THIS IN APRIL!
+Meeting frequency..?
+
+Figuring out scope - what the ____ are we doing?
+Began mock-up diagrams, how the ____ are we going to scrape the web??
+
+--Scraping utilities--
+OpenTable for reservations
+Generic way to read them? Find patterns
+
+Match html tags
+xml, html matching
+Pick through - this says menu! Process.
+If I have to hard-code this I WILL crash out
+
+Stretch goals: 
+Extra information - generic special items (not everyone has soup of the day, but they might have some special)
+Does Google have a menu format that we can scrape from?
+
+--APIs--
+Issue of public access
+Really difficult to use (?)
+End of support risk
+
+New Stretch Goal Considerations: Company Profile, Person Profile, Delivery Service
+How do we update our menu?
+
+Scraping is significant as a deliverable. 
+Flow: Process Search -> Get Data -> Sort Data by preferences/filters -> Display Data
+
+Legal: Add opt-out preference (questionable, but I guess it works given the AI)
+(Consult a lawyer)
+
+Can we integrate AI into search results? 
+
+-- Other meeting notes --
+
+General flow structure:
+Request/Prompt Processing
+Find matching data from database
+Organize data by filters
+Display data to user
+
+Cyclic:
+Memoize Data by Scraping Utility, AI Prompt with Timer, Restaurant Profile listener [stretch]
+Lock database so cannot be read during update
+
+---
+Delegating tasks:
+Daniel, Assel - research AI versions for whole project, research AI for small components
+Megan - looking web Scraping
+Ishita - Work on UI design
+Keifer - Continue working on status update
+---
+
+We also need new markers !
