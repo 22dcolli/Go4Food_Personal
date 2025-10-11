@@ -16,7 +16,7 @@ Our first meeting on 22 Sep. 2025 outlined what we needed to pitch to the class 
 
 This did not occur between meetings; we only created mock-up designs and flowcharts during our meetings. The September 30th meeting saw on-paper design drafts (photos/mockup-1a and -1b) and whiteboard usage to differentiate stretch goals and deliverables.
 
-The advisor meeting with Professor Ward offered logistic analysis (which can be found in the meeting notes 25-10-07.txt). Using this analysis, group members decided to diagram how the app works and which components need to be implemented for which step the app takes. The results can be found in photos/basic-flow-diagram-1a.jpg.
+The advisor meeting with Professor Ward offered logistic analysis (which can be found in the meeting notes **25-10-07.txt**). Using this analysis, group members decided to diagram how the app works and which components need to be implemented for which step the app takes. The results can be found in **photos/basic-flow-diagram-1a.jpg**.
 
 The plan moving forward is to ensure each member completes their tasks from the Oct. 7th meeting and to research web-scraping methodologies, as this is a major component of the project. 
 
@@ -24,7 +24,7 @@ The plan moving forward is to ensure each member completes their tasks from the 
 <!-- Descriptions of tasks completed (and by whom) -->
 - Keifer - Added initial repository structuring, AI attempt, template and completion of status MD
 - Daniel - Organized and diagrammed ideas to split backend components into completable chunks
-- Megan - Arranged advisor meeting, provided further stretch goal ideas
+- Megan - Arranged advisor meeting, provided further stretch goal ideas, decided on tech stack
 - Ishita - Sketched mock-up designs of frontend components
 - Assel - Offered suggestions
 
@@ -57,7 +57,7 @@ Keifer: *4* \
 Daniel: *4* \
 Ishita: *4* \
 Megan: *4* \
-Group Average: **4**
+Group Average: **4** (I'm serious)
 
 ### Group Dynamics 
 <!-- Is your group working or are there problems?-->
