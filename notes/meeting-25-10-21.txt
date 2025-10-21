@@ -1,0 +1,35 @@
+Itinerary: 
+Two assignments due in next two weeks:
+First is intermediate planning assignment.
+
+What is our minimum viable project?
+- Implementation of UI
+- Implementation of web-Hosting
+- Implementation of database (cached?)
+- Implementation of Web-Scraping (possibly through generative models)
+(Focus on functionality, color theory later)
+
+Detailed description/diagrams of system, subsystem/components, expected user interactions
+Mapping specific tasks - think about constraints, dependencies, resources
+
+Update pitch document
+
+Next is the AI portion: Can an AI do my project?
+Daniel, Assel: how's that going?
+
+Clarification on UI background element: darker translucent element that creates contrast bt search bar + logo and bg
+
+Tasks completed last week:
+- Keifer:
+- Ishita:
+- Daniel:
+- Assel: 
+
+Tasks for this week:
+draft prompt for AI
+implement premium generative AI
+draft planning, AI assignments
+- Keifer: draft intermediate planning assignment, AI
+- Ishita: Continue UI prototypes
+- Daniel: 
+- Assel: Agent web-scraping research
