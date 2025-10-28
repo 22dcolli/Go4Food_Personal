@@ -10,6 +10,26 @@ Daniel Collins \
 Ishita Patel \
 Megan Rose
 
+## Minimum Viable Project
+The minimum viable project for Go4Food is an application that focuses on expanding the "Food Near Me" functionality from a typical maps application such that users make more informed decisions in less time. This involves not only implementing the components of a typical food finder, including parsing input, scraping the web, and displaying results, but also adding or otherwise modifying components that focus on finding food quickly as opposed to serving the goals of a broader maps application.
+
+Components absolutely essential to the project (in conjunction with the standard Maps functionality) include new filters, intuitive implementation of filter application, a **strongly** intuitive user interface, an application host, and optimal use of the programming languages **Go** for the backend and **React** for the frontend.
+
+## System Components
+
+The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-dependencies.jpg) which should encapsulate most, if not all, of the minimum viable project:
+
+- **Web Hosting**: We intend for this application to be web-based to create greater accessibility to users while keeping the scope manageable (i.e., only one implementation for one medium is required here). Therefore, we need to find a host for our program.
+- **Search Functionality**: This is a major portion of the project, and it can be divided into subparts:
+    - **Input Parsing**: We do not want to misinterpret what the user wants (do they want a food item? Restaurant name? Filters??)
+    - **Web Scraping**: Go4Food cannot function without any data. This data needs to be collected from online public sources automatically. To comply with information collection laws, we will need to include opt-out functionality for entities who wish for Go4Food not to process their data.
+    - **Entry Sorting**: Once we obtain a list of restaurants, we need to sort the list by how strong of a match it fits with the filters.
+    - **Display Results**: On the UI side, the program needs to display each place found in its final order. Each displayed result will be a preview that includes the name, preview photo, review score, distance, and allergen warnings. Upon clicking a preview result, the other results will be temporarily hidden in favor of full selected restaurant information.
+- **General Optimization**: What would be the point of making a app intended for quicker decisions if the app itself is relatively slow? We need to ensure the code is optimized, and to do that, we are using Go for concurrency-based programming. This may especially help in obtaining and displaying results from search.
+- **UI**: Another strong component of the project. While portions of this can be borrowed heavily from standard Maps applications, new components will need to be introduced as we build functionality. To put it bluntly, don't confuse the hungry user. We will use React to (ideally) reduce UI development time. 
+- **Map Display**: This would involve using an API of some sort.  
+- **Branding**: How do we advertise this program? Would others be able to recognize the program if it goes widespread?
+
 <!-- Now you'll start building out details and context. Your overarching objective is to detail out the design of your solution in enough detail that another group would implement what you wanted.
 
 To that end you need to deliver the following:
