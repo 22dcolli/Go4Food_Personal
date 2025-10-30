@@ -28,8 +28,86 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
 - **General Optimization**: What would be the point of making a app intended for quicker decisions if the app itself is relatively slow? We need to ensure the code is optimized, and to do that, we are using Go for concurrency-based programming. This may especially help in obtaining and displaying results from search.
 - **UI**: Another strong component of the project. While portions of this can be borrowed heavily from standard Maps applications, new components will need to be introduced as we build functionality. To put it bluntly, don't confuse the hungry user. We will use React to (ideally) reduce UI development time.
     - **Prototype Link**: Link to the current Figma prototype for the UI (if viewing and require access, just ask for permission and it will get approved ASAP): [Go4Food](https://www.figma.com/proto/qYH8MzbFLQ9NGVwvVNsypw/Go4-Food-UI?node-id=1-2&t=zunNjInrQ7EbtPAP-0&scaling=contain&content-scaling=fixed&page-id=0%3A1)
-- **Map Display**: This would involve using an API of some sort.  
-- **Branding**: How do we advertise this program? Would others be able to recognize the program if it goes widespread?
+- **Map Display**: This would involve using an API of some sort. The map should display alongside results after searching, and it should (by default) center on the viewer's current location.
+- **Branding**: For this program to be theoretically successful, we need to implement mechanisms of spreading application usage, the most notable of which is branding. How do we advertise this program? Would others be able to recognize the program if it goes widespread?
+- **Profile**: The tedium of inputting filters and dietary restrictions upon each search should be eliminated. Profiles are necessary to the expansion of the "Food Near Me" function since they optimize the speed of search input by saving filter presets (distince, rating, preferred cuisine types) and long-term/permanent restrictions (allergies, dietary restrictions, lifestyle) for quick application. We remove the assumption that searches are independent of each other.
+- **Legality**: Companies may not consent to the collection of data by our web-scraper. We will need to implement an opt-out feature for companies wishing to remove and otherwise block automated collection of information.
+
+## Tasks, dependencies
+- Web Hosting
+    **NOTE**: We theoretically do not need to find a host immediately, for we can test the application on a local host.
+    - Find web host (ideally free)
+    - Migrate project to web host
+    - Configure privacy settings
+- Search Functionality
+    - Input Parsing
+        - Key word/phrase library (?)
+        - Data sanitization
+    - Fetch Data
+        - Block data from opted-out companies
+        - Find results from database (Need: Database)
+        - Scrape web in case of nothing found
+    - Data sorting
+        - Apply filters (requires filter implementation)
+        - Quickly sort data (i.e. dont use $n^2$ algorithms)
+        **NOTE**: Concurrency-based mergesort may help here with Go
+    - Signal to display data
+- UI
+    - Dynamic Element Scaling
+    - Landing Page
+        - Background
+        - Logo (Need: Branding design)
+        - Search bar
+        - Filter tab
+            - Add filter metrics
+            - Add filter preset saving/loading (need: profile)
+            - Add filter input methods
+            - Add filter update method (observer? on button press?)
+        - Preferences tab
+            - Profile shortcut (need: profile page)
+            - Add disclaimer
+    - Result page
+        - List of results (Need: Sorted search results)
+            - Result item interface
+                - Text metrics
+                - Preview photo
+                - Click brings restaurant information
+        - Restaurant information tab
+            - Item + price
+            - Pricing categorization (\$, \$\$, \$\$\$, etc.)
+            - Review Score
+            - Website link
+            - Contact information
+        - Map UI (Need: map display)
+        - Filter modification (filter tab reuse? likely dependent)
+    - Profile page
+        - Dietary restrictions
+            - Add, remove entries
+        - Filter presets
+            - Addition
+            - Modification
+            - Deletion
+        - Method to switch profiles*
+    - Design
+        - Primary, secondary, tertiary colors (need: theme colors)
+        - High element contrast
+        - Use professional padding, font, language
+        - Centering, alignment of elements
+    - Test if UI is intuitive to use
+- Branding
+    - Logo Design
+    - Theme Colors
+- Map Display
+    - Research map APIs
+    - Research target map API
+    - Implement target map API
+- Save Data
+    - Format save data
+    - Create data saving and loading mechanism
+- Legality (Need: Landing page, settings tab)
+    - Add method of opting out
+    - Add method of checking companies opted out (is it from this company? don't grab data from them)
+    - Add method of opting in (for some reason)
 
 <!-- Now you'll start building out details and context. Your overarching objective is to detail out the design of your solution in enough detail that another group would implement what you wanted.
 
@@ -40,5 +118,3 @@ Detailed descriptions and diagrams of your system, sub-systems/components, and e
 A rough start of mapping out specific tasks (and dependencies between tasks) that need to be completed in order for you to implement the systems and subsystems you have listed in 2
 You do not need to assign team members to those tasks yet, but you should be thinking about the constraints, dependencies, and requirements (resources?) needed to complete a task
 Bonus/Highly recommended: A Team Contract!  (this would be separate document in planning directory). -->
-
-#
