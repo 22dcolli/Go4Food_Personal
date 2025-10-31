@@ -31,6 +31,7 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
 - **Map Display**: This would involve using an API of some sort. The map should display alongside results after searching, and it should (by default) center on the viewer's current location.
 - **Branding**: For this program to be theoretically successful, we need to implement mechanisms of spreading application usage, the most notable of which is branding. How do we advertise this program? Would others be able to recognize the program if it goes widespread?
 - **Profile**: The tedium of inputting filters and dietary restrictions upon each search should be eliminated. Profiles are necessary to the expansion of the "Food Near Me" function since they optimize the speed of search input by saving filter presets (distince, rating, preferred cuisine types) and long-term/permanent restrictions (allergies, dietary restrictions, lifestyle) for quick application. We remove the assumption that searches are independent of each other.
+- **Docker**: We also plan to use Docker for development, as well as, a production environment to provide constistency and accesibilty.
 
 ## Tasks, dependencies
 - Web Hosting
