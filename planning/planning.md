@@ -13,7 +13,7 @@ Megan Rose
 ## Minimum Viable Project
 The minimum viable project for Go4Food is an application that focuses on expanding the "Food Near Me" functionality from a typical maps application such that users make more informed decisions in less time. This involves not only implementing the components of a typical food finder, including parsing input, scraping the web, and displaying results, but also adding or otherwise modifying components that focus on finding food quickly as opposed to serving the goals of a broader maps application.
 
-Components absolutely essential to the project (in conjunction with the standard Maps functionality) include new filters, intuitive implementation of filter application, a **strongly** intuitive user interface, an application host, a way to achieve webscrapping, and optimal use of the programming languages **Go** for the backend and **React** for the frontend.
+Components absolutely essential to the project (in conjunction with the standard Maps functionality) include new filters, intuitive implementation of filter application, a **strongly** intuitive user interface, an application host, a way to web-scrape restaurant menus, and optimal use of the programming languages **Go** for the backend and **React** for the frontend.
 
 ## System Components
 
@@ -28,12 +28,19 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
 - **General Optimization**: What would be the point of making a app intended for quicker decisions if the app itself is relatively slow? We need to ensure the code is optimized, and to do that, we are using Go for concurrency-based programming. This may especially help in obtaining and displaying results from search.
 - **UI**: Another strong component of the project. While portions of this can be borrowed heavily from standard Maps applications, new components will need to be introduced as we build functionality. To put it bluntly, don't confuse the hungry user. We will use React to (ideally) reduce UI development time.
     - **Prototype Link**: Link to the current Figma prototype for the UI (if viewing and require access, just ask for permission and it will get approved ASAP): [Go4Food](https://www.figma.com/proto/qYH8MzbFLQ9NGVwvVNsypw/Go4-Food-UI?node-id=1-2&t=zunNjInrQ7EbtPAP-0&scaling=contain&content-scaling=fixed&page-id=0%3A1)
-- **Map Display**: This would involve using an API of some sort. The map should display alongside results after searching, and it should (by default) center on the viewer's current location.
+- **Map Display**: This would involve using an API of some sort. The map should display alongside results after searching, and it should (by default) center on the viewer's current location. We can then expand upon this display with UI.
 - **Branding**: For this program to be theoretically successful, we need to implement mechanisms of spreading application usage, the most notable of which is branding. How do we advertise this program? Would others be able to recognize the program if it goes widespread?
-- **Profile**: The tedium of inputting filters and dietary restrictions upon each search should be eliminated. Profiles are necessary to the expansion of the "Food Near Me" function since they optimize the speed of search input by saving filter presets (distince, rating, preferred cuisine types) and long-term/permanent restrictions (allergies, dietary restrictions, lifestyle) for quick application. We remove the assumption that searches are independent of each other.
-- **Docker**: We also plan to use Docker for development, as well as, a production environment to provide consistency and accessibility.
+- **Profile**: The tedium of inputting filters and dietary restrictions upon each search should be eliminated. Profiles are necessary to the expansion of the "Food Near Me" function since they optimize the speed of search input by saving filter presets (distince, rating, preferred cuisine types) and long-term/permanent restrictions (allergies, dietary restrictions, lifestyle) for quick filter input. With profiles, we can remove the assumption that searches are independent of each other.
+- **Docker**: We also plan to use Docker, a production environment, to provide consistent and accessible builds across the group.
 
-## Tasks, dependencies
+## Diagrams
+- [Dependency Diagram](/photos/component-dependencies.jpg)
+- [Figma UI Landing Page Beginning Prototype](/photos/figma-landing-1.mp4)
+- [Search User Interaction Flow](/photos/basic-flow-diagram-1a.jpg)
+
+## Tasks, Dependencies
+**NOTE**: Several of the coding tasks are independent even considering concurrency since they can be tested sequentially before being implemented concurrently with Go.
+
 - Web Hosting
     **NOTE**: We theoretically do not need to find a host immediately, for we can test the application on a local host.
     - Find web host (ideally free)
@@ -79,7 +86,7 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
             - Website link
             - Contact information
         - Map UI (Need: map display)
-        - Filter modification (filter tab reuse? likely dependent)
+        - Filter modification (filter tab reuse? likely dependent on initial filter entries)
     - Profile page
         - Dietary restrictions
             - Add, remove entries
@@ -91,6 +98,7 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
     - Design
         - Primary, secondary, tertiary colors (need: theme colors)
         - High element contrast
+        - Icons
         - Use professional padding, font, language
         - Centering, alignment of elements
     - Test if UI is intuitive to use
@@ -98,23 +106,30 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
     - Logo Design
     - Theme Colors
 - Map Display
-    - Research map APIs
+    - Research available map APIs
     - Research target map API
     - Implement target map API
 - Save Data
     - Format save data
     - Create data saving and loading mechanism
+- Web Scraper
+    **NOTE**: Likely the biggest hurdle in constructing the project.
+    - Plan A: Find menu API call that delivery services like DoorDash allegedly use
+    - Plan B: Pray that there exists a standard in menu formatting for easier scraping
+    - Plan C: Use AI for website menu formatting
+        - Prompt experimentation - decrease hallucination rate and increase rate of parseable output
+            - Run simulations multiple times to determine metrics
+        - Integrate AI api calls
+- Database
+    - Decide coding language
+    - Format database
+        - How to store preview images?
+        - Decide entity relationships
+        - Determine fields
+    - Automatic updates (need: web scraper)
+        - Decide period of update
+    - Implement data interface
 - Legality (Need: Landing page, settings tab)
     - Add method of opting out
     - Add method of checking companies opted out (is it from this company? don't grab data from them)
     - Add method of opting in (for some reason)
-
-<!-- Now you'll start building out details and context. Your overarching objective is to detail out the design of your solution in enough detail that another group would implement what you wanted.
-
-To that end you need to deliver the following:
-
-A description of your minimum viable project - what is it that you absolutely need (and can) deliver by ~April of 2024
-Detailed descriptions and diagrams of your system, sub-systems/components, and expected user interactions
-A rough start of mapping out specific tasks (and dependencies between tasks) that need to be completed in order for you to implement the systems and subsystems you have listed in 2
-You do not need to assign team members to those tasks yet, but you should be thinking about the constraints, dependencies, and requirements (resources?) needed to complete a task
-Bonus/Highly recommended: A Team Contract!  (this would be separate document in planning directory). -->
