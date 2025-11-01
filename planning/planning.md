@@ -81,7 +81,7 @@ The Oct. 21 meeting produced a rough [dependency diagram](/photos/component-depe
                 - Click brings restaurant information
         - Restaurant information tab
             - Item + price
-            - Pricing categorization (\$, \$\$, \$\$\$, etc.)
+            - Pricing categorization (\$ , \$\$ ,  \$\$\$ , etc.)
             - Review Score
             - Website link
             - Contact information
