@@ -22,7 +22,8 @@ Chat-GPT-5o Prompt: "Please complete this project as described in <a href="/proj
 To our surprise, the model outputted code that could be modified to be compiled in the backend (thanks to Daniel). 
 
 The landing page is as follows:
-<img src="/vibecode/screenshots/output.png" style="width:50%"></img>
+
+<img src="/vibecode/screenshots/output.png" style="width:50%, max-height:200px"></img>
 
 ### Functionality
 The result leaves a lot to be desired. The AI model implemented none of the UI tasks (outlined in <a href="/planning/planning.md">planning.md</a>) and leaves several logistic holes. This may be the result of the UI component not compiling.
