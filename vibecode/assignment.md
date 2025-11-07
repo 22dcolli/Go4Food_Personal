@@ -65,7 +65,7 @@ Consider the following ``frontend/src/ui`` code:
 	{' '}• ⭐ {p.ratingAvg} ({p.ratingCount})
 </div>
 ```
-Why are there center dots here? Why would anyone put an EMOJI here?? Why not use icons??? We can't be sure that extra prompts would rework this div to employ icons instead of compiler-questionable characters, for we risk breaking files dependent on this UI.
+Why are there center dots or an emoji here? Why not use icons??? There also appears to be barely, if none at all error handling. We can't be sure that extra prompts would rework this div to employ icons instead of compiler-questionable characters, for we risk breaking files dependent on this UI.
 
 ### Analysis
 With all of the above said, the output may be useful for identifying what not to do logistically, yet there may be some diamonds of ideas in the rough.
