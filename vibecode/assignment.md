@@ -65,7 +65,7 @@ Consider the following ``frontend/src/ui`` code:
 	{' '}• ⭐ {p.ratingAvg} ({p.ratingCount})
 </div>
 ```
-In analyzing this code, some wondered why there were emojis (which icons could be used here in replacement) and dots in the lines of code. There also appears to be barely, if none at all error handling. We can't be sure that extra prompts would rework this div to employ icons instead of compiler-questionable characters, for we risk breaking files dependent on this UI.
+In analyzing this code, some wondered why there were emojis (which icons could be used here in replacement) and dots in the lines of code. There also appears to be barely, if none at all error handling.
 
 ### Analysis
 With all of the above said, the output may be useful for identifying what not to do logistically, yet there may be some diamonds of ideas in the rough.
