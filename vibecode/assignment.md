@@ -55,9 +55,9 @@ func scorePlace(p Place, q string, cats []string, userAllergens []string) float6
 ```
 The model appears to reject the restaurant entirely based on if the *venue* serves allergens that the *user* enters. While cross-contamination is an issue, there may exist separate items/sections in a venue that are prepared in an allergen-free environment. The more concerning issue, though, is that the "Allergy Safe" tag may appear based on the *user* allergens rather than *all* allergens. Not only does the algorithm may severely limit functionality, the misleading text may make the program dangerous if deployed. Tags should include what allergy the restauraunt is safe from/has options that do not include the allergen(since said before cross-contamination may still be an issue), so it can be descriptive for the user. Also, some may not consider vegan/vegetarian diets as "allergens", so, with the general tag of "Allergy Safe", this may cause confusion. This application should contain as little confusion as possible for the user.
 
-Also, upon push, the code contained close to no comments for the reader to understand. An argument can be made about readable code not requiring comments, but to appeal to all group members, clear statements about the code's functionality would help mitigate time loss from understanding a) what the code does, and b) if the code even works. With this, this also helps any group member who may need to do maintenance on the site to very easily work on it efficiently and effectively. Comments may help now with working on it, and can even help in the future.
+Also, upon push, the code contained close to no comments for the reader to understand. An argument can be made about readable code not requiring comments, but to appeal to all group members, clear statements about the code's functionality in English would reduce time loss from understanding the code. This understanding therefore helps any group member in efficiently performing future site maintenance. Adding comments in code we create would also add to the project's theoretical longevity.
 
-Consider the following ``frontend/src/ui`` code:
+Finally, consider the following ``frontend/src/ui`` code:
 ```
 <div style={{fontSize:13, color:'#444', marginTop:4}}>
 	{p.categories.join(' • ')} {p.priceLevel!=null && <> • {'$'.repeat(p.priceLevel||0)}</>}
@@ -65,7 +65,7 @@ Consider the following ``frontend/src/ui`` code:
 	{' '}• ⭐ {p.ratingAvg} ({p.ratingCount})
 </div>
 ```
-In analyzing this code, some wondered why there were emojis (which icons could be used here in replacement) and dots in the lines of code. There also appears to be barely, if none at all error handling. We can't be sure that extra prompts would rework this div to employ icons instead of compiler-questionable characters, for we risk breaking files dependent on this UI.
+In analyzing this code, some wondered why there were emojis (which icons could be used here in replacement) and dots in the lines of code. There also appears to be barely any error handling. We can't be sure that extra prompts would rework this div to employ icons instead of compiler-questionable characters, for we risk breaking files dependent on this UI.
 
 ### Analysis
 With all of the above said, the output may be useful for identifying what not to do logistically, yet there may be some diamonds of ideas in the rough.
