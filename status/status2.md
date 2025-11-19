@@ -10,28 +10,27 @@ Megan Rose
     
 ### Recap
 <!-- What was planned the last 3 weeks? -->
-UI
-Structure
+In the past 3 weeks, we have worked on a few topics. First, we researched some web scraping techniques. Next a couple of group members were tasked with using Chat-GPT for webscraping. In using this webscraping, one member used an agent to web scrape. Another group member was also able to produce a blue print of our UI. This blueprint contianed features, some functions, and the general outline of how we want the website to look. We also met and communicated a plan for next smester, including talking about our schedules and a general idea of what eceryone is wanting to do most within the project (like frontend, backend, database, algorithms, etc.).
 
 ### Tasks Completed
 <!-- Descriptions of tasks completed (and by whom) -->
 - Keifer - Drafted intermediary planning document, AI document
-- Daniel - Produced and compiled ChatGPT-5o output to check if AI could do our project
-- Megan - Revised documents, directed project
-- Ishita - Worked on designs on Figma, landing page
-- Assel - Demonstrated use of agent mode to produce a list of restaurants in Laramie
+- Daniel - Produced and compiled ChatGPT-5o output to check if AI could do our project, researched restauraunts in Laramie by hand to have a control group we can compare to
+- Megan - Revised documents, directed project, helped with Status 2 Update, researched: web scraping, docker, and potential web host
+- Ishita - Worked on designs on Figma, landing page, UI elements and features
+- Assel - Demonstrated use of agent mode to produce a list of restaurants in Laramie, continues to work on more detailed prompts
 
 ### Successes
 <!-- What were you group accomplishments?
 Were there other things you tried that did not work and why? -->
-We found a point of web-scraping - ChatGPT
+The first group accomplishment includes working on diagrams to plan how everything is connected, which will help when we implement to know when to do certain elements and where they go. We also were able to talk about features we want in our basic implementation, and more hopeful goals for future implementation if we have time. Another important success we were able to accomplish was completing a trial run of webscraping. This trial run used an agent within Chat-GPT that, with prompts and information about our project, found information (like restaurants, items, etc.) and transitioned it to an Excel document. Finding a way of web scraping is a huge success since this is a major component, so allows us one way of finding data. 
 
+While we had some successes, we ran into a couple of hurdles. First we had optimism in beginning to code by November, as of now, we have not begun the implementation. We hope to start coding over winter break, as now that it is the end of the semester, we are starting to recieve final projects/exams so want to focus on detailed planning now and implementaion after this semester. Another issue we have come across is within prompts to AI. When testing webscraping by using AI, prompt difficulties arose since when checking the information, there were some restraunts missing like Wendy's. In this issue, we have discussed giving the AI more specific restaurant definitons to hopefully get better, more accurate data.
 
 
 ### Roadblocks/Challenges
 <!-- Describe the challenges; did you overcome them or are still challenges left? Do you need help with it? -->
-- Web scraping
-- Group member schedules
+One of the biggest challenges, as spoken before, was the AI prompting issue. While AI has been helpful in providing data via web scraping, the agent did miss data. We suspect the issue may arise from AI being unsure on if certain restaurants are restaurants. Our solution for this is to create more detailed definitons/prompts and testing what prompts are more/less helpful to generate the best prompt for web scraping. While we have not overcome this issue, we hope to resolve this issue hopefully before next semesters implementation stage. 
 
 ### Pitch Changes/Deviations
 
