@@ -32,8 +32,16 @@ While we had some successes, we ran into a couple of hurdles. First we had optim
 <!-- Describe the challenges; did you overcome them or are still challenges left? Do you need help with it? -->
 One of the biggest challenges, as spoken before, was the AI prompting issue. While AI has been helpful in providing data via web scraping, the agent did miss data. We suspect the issue may arise from AI being unsure on if certain restaurants are restaurants. Our solution for this is to create more detailed definitons/prompts and testing what prompts are more/less helpful to generate the best prompt for web scraping. While we have not overcome this issue, we hope to resolve this issue hopefully before next semesters implementation stage. 
 
-### Pitch Changes/Deviations
+Another roadblock is time. While the AI agents are very useful in web scraping, getting the information requested takes time. It can take many minutes, and after receiving the information, changes in the prompt must be made since data can be missing which can then take more time and more attempts with web scraping. Optimistically, if we are able to find the right prompt, we will be able to recycle this prompt to find the information we need.
 
+Another challenge is the control group. Daniel is finding the restaurants around Laramie by hand, which can take time. 
+
+One of the last challenges has been scheduling and other personal conflicts. We have still found time to meet to talk about the project, and have communicated to each other to keep updated. We have done well in communication to eachother, and this will continue to be helpful as this will be a challenge in the future we must overcome.
+
+In speaking on help, our advisor shared helpful information on future planning on jobs and brought up potential frameworks that may help in the future of our web scraping endevours.
+
+### Pitch Changes/Deviations
+In changing on pitch document, we would like to add a higher emphasis on web scraping to show the importance of it in our project.
 
 ### Completion Confidence 
 Scale of 1-5; 1 not-confident; 3 = toss-up; 5 = confident. \
@@ -45,5 +53,6 @@ Megan: 4 \
 Group Average: 3.84
 
 ### Group Dynamics 
-Better task organization
+Better task organization?
 <!-- Is your group working or are there problems?-->
+As of now there does not seem to be any issues.
