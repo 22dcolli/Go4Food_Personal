@@ -16,7 +16,7 @@ In the past 3 weeks, we have worked on a few topics. First, we researched some w
 <!-- Descriptions of tasks completed (and by whom) -->
 - Keifer - Drafted intermediary planning document, AI document, revised status2 document
 - Daniel - Produced and compiled ChatGPT-5o output to check if AI could do our project, researched restauraunts in Laramie by hand to have a control group we can compare to
-- Megan - Revised documents, directed project, helped with Status 2 Update, researched: web scraping, docker, and potential web host
+- Megan - Revised documents, directed project, wrote draft of Status 2 Update, researched: web scraping, docker, and potential web host
 - Ishita - Worked on designs on Figma, landing page, UI elements and features
 - Assel - Demonstrated use of agent mode to produce a list of restaurants in Laramie, continuing to work on more detailed prompts
 
