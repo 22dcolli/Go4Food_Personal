@@ -10,7 +10,7 @@ Megan Rose
     
 ### Recap
 <!-- What was planned the last 3 weeks? -->
-In the past 3 weeks, we have worked on a few topics. First, we researched some web scraping techniques. Next a couple of group members were tasked with using Chat-GPT for webscraping. In using this webscraping, one member used an agent to web scrape. Another group member was also able to produce a blue print of our UI. This blueprint contianed features, some functions, and the general outline of how we want the website to look. We also met and communicated a plan for next semester, which included discussing schedules and group roles. We used the intermediate planning document to group tasks into categories to create roles. We noticed that the tasks could be grouped into databases, UI, web-scraping, and algorithms connecting those elements together, and this leaves room for a flexible director.
+In the past 3 weeks, we have worked on a few topics. First, we researched some web scraping techniques. Next a couple of group members were tasked with using Chat-GPT for webscraping. In using this webscraping, one member used an agent to web scrape. Another group member was also able to produce a blueprint of our UI. This blueprint contained features, some functions, and the general outline of how we want the website to look. We also met and communicated a plan for next semester, which included discussing schedules and group roles. We used the intermediate planning document to group tasks into categories to create roles. We noticed that the tasks could be grouped into databases, UI, web-scraping, and algorithms connecting those elements together, and this leaves room for a flexible director.
 
 ### Tasks Completed
 <!-- Descriptions of tasks completed (and by whom) -->
@@ -32,16 +32,16 @@ While we had some successes, we ran into a couple of hurdles. First we had optim
 <!-- Describe the challenges; did you overcome them or are still challenges left? Do you need help with it? -->
 One of the biggest challenges, as spoken before, was the AI prompting issue. While AI has been helpful in providing data via web scraping, the agent did miss data points. We suspect the issue may arise from AI identifying restaurants. Our solution for this is to create more detailed definitons/prompts and testing what prompts are more/less helpful to generate the best prompt for web scraping. While we have not overcome this issue, we hope to resolve this issue hopefully before next semesters implementation stage. 
 
-Another roadblock is the required AI runtime for each prompt. While the AI agents are very useful in web scraping, getting the information requested takes time orders of magnitude greater than an ideal web-scraping algorithm. Even after receiving the information, changes in the prompt must be made given missing data, taking more time and attempts. Optimistically, if we are able to find the right prompt, we will be able to recycle this prompt to find the information we need.
+Another roadblock is the required AI runtime for each prompt. While the AI agents are very useful in web scraping, getting the information requested takes orders of magnitude of time greater than an ideal web-scraping algorithm would. Even after receiving the information, changes in the prompt must be made given missing data, taking more time and attempts. Optimistically, if we are able to find the right prompt, we will be able to recycle this prompt to find the information we need.
 
-Another challenge is the control group. Daniel is finding the restaurants around Laramie by hand, which can take time. 
+Another challenge is creating a control group as a basis for our research. Daniel is currently finding the restaurants around Laramie by hand. 
 
 One of the last challenges has been scheduling and other personal conflicts. We have still found time to meet to talk about the project, and have communicated to each other to keep updated. We have done well in communication to eachother, and this will continue to be helpful as this will be a challenge in the future we must overcome.
 
 In speaking on help, our advisor shared helpful information on future planning on jobs and brought up potential frameworks that may help in the future of our web scraping endevours.
 
 ### Pitch Changes/Deviations
-In changing on pitch document, we would like to add a higher emphasis on web scraping to show the importance of it in our project.
+Given our struggles in planning the implementation of web-scraping, we have added greater emphasis on web scraping in the pitch document to highlight the component's complexity.
 
 ### Completion Confidence 
 Scale of 1-5; 1 not-confident; 3 = toss-up; 5 = confident. \
@@ -54,4 +54,4 @@ Group Average: 3.84
 
 ### Group Dynamics 
 <!-- Is your group working or are there problems?-->
-It is becoming clear that the group issues encountered this semester stem not from a lack of motivation, but from an inability to meet. We have discussed this ad nauseam, so for the sake of brevity, we will not elaborate further. Otherwise, our group has been continuously meeting when we can, and each of us has been pitching our own ideas to the table. The current barrier to overcome is organizing meetings and communication through winter break and next semester.
+It is becoming clear that the group issues encountered this semester stem not from a lack of motivation, but from an inability to meet. Otherwise, every group member has been meeting when they can, and each of them has been pitching their own ideas to the table. The current barrier to overcome is communicating and organizing meetings through winter break and next semester.
