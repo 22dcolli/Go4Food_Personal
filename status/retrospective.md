@@ -30,10 +30,10 @@ Project Questions
 
 1. We met a consistent amount, and tried to meet even when we had things going on. We all provided ideas and feedback on the project, so everyone made good contributions to this planning stage of the project.
 2. We were unable to achieve our goal of coding by November, however, we plan to start coding during winter break to stay on top of the project.
-3. ...
-4. ...
+3. Communicating any concerns and having meetings even if only a few members can attend. We also learned planning takes a good amount of time, and made us think more about the project in depth.
+4. Finding efficient and accurate web scrapers along with the AI agent. Setting up technology for each group member so we are all on the same page. 
 
 
 Recommendations for Senior Design 1
-1. 
-2.
+1. We did like the stand-ups as they allowed us to practice and become more confident in presenting, while at times presentations were close to eachother so we did not have as much to report, they were helpful in gaining presentation experience for the future presentation which we appreciate.
+2. 
