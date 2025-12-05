@@ -26,3 +26,14 @@ What went well and worked and should be continued?
 What didn't go so well and should be changed?
 
 -->
+Project Questions
+
+1. We met a consistent amount, and tried to meet even when we had things going on. We all provided ideas and feedback on the project, so everyone made good contributions to this planning stage of the project.
+2. ...
+3. ...
+4. ...
+
+
+Recommendations for Senior Design 1
+1. 
+2.
