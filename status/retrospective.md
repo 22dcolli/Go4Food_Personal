@@ -36,4 +36,4 @@ Project Questions
 
 Recommendations for Senior Design 1
 1. We did like the stand-ups as they allowed us to practice and become more confident in presenting, while at times presentations were close to eachother so we did not have as much to report, they were helpful in gaining presentation experience for the future presentation which we appreciate.
-2. 
+2. We feel the class structure went well, so as of now, we have no comments on what should change.
