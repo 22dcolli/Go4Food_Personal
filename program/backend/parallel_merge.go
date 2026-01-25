@@ -2,7 +2,7 @@
    parallel_merge.go
 
    Contributors: Keifer Buss
-   Last modified: 24 Jan 2026
+   Last modified: 25 Jan 2026
 
    TODO:
    - Add random test cases
@@ -12,8 +12,8 @@
    - https://devhints.io/go
    - https://pkg.go.dev/fmt
    - https://stackoverflow.com/questions/14155122/how-to-call-function-from-another-file-in-go
-   - https://go.dev/tour/concurrency/
-
+   - https://go.dev/tour/concurrency
+   - https://go.dev/tour/moretypes
 */
 
 // NOTE: To run everything in backend, do "go run *.go" in the terminal at CWD
@@ -30,7 +30,8 @@ func main() {
 	mergeSort(&toSort, 0, uint8((len(toSort)-1)/2), uint8(len(toSort)-1))
 	// Go is 0-indexed
 	fmt.Printf("List: %v\n", toSort)
-	parallel_merge(&toSort)
+	//parallel_merge(&toSort)
+	fmt.Printf("Split list: %v\n", split(15))
 }
 
 // Planned parallel merge-sort algorithm, basic testing involved while I figure this out
@@ -40,6 +41,10 @@ func parallel_merge(slice *[]uint8) {
 	way too many threads waiting on each other. The master thread will ensure that each thread
 	is mutually exclusive in the slice (i.e. no overlapping). This will involve an iterative approach
 	similar to Algorithms */
+	// [0 2 4 6 8 10 12 14]
+	// [0 4 8 12]
+	// [0 8]
+	// [0]
 	c := make(chan int)
 	go tsays(1, c)
 	go tsays(2, c)
@@ -47,6 +52,26 @@ func parallel_merge(slice *[]uint8) {
 	for range 30 {
 		fmt.Printf("Hello I am thread %d\n", <-c)
 	}
+}
+
+// Test function to organize lists for parallel mergesorting
+func split(l uint8) []uint8 {
+	a := make([]uint8, 0)
+	for i := uint8(0); i < l; i += 2 {
+		a = append(a, i)
+	}
+	fmt.Printf("New list: %v\n", a)
+	b := make([]uint8, 0)
+	for len(a) > 1 {
+		copy(b, a)
+		for i := 0; i < len(a); i += 2 {
+			b = append(b, a[i])
+		}
+		a = b
+		b = nil
+		fmt.Printf("New list: %v\n", a)
+	}
+	return a
 }
 
 // Basic thread example
