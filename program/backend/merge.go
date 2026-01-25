@@ -1,5 +1,3 @@
-// Code from https://go.dev/doc/tutorial/getting-started
-
 /*
    merge.go
    Getting familiar with the Go programming language by designing a mergesort algorithm.
@@ -12,25 +10,14 @@
    - Add random test cases
 
    References:
+   - https://go.dev/doc/tutorial/getting-started
    - https://devhints.io/go
    - https://pkg.go.dev/fmt
 */
 
 package main
 
-import (
-	"fmt"
-)
-
-func main() {
-	fmt.Println("Hello, world!")
-	toSort := []uint8{88, 12, 3, 2, 68, 1, 25, 5, 4, 11, 10, 6, 7, 9, 8, 0}
-	mergeSort(&toSort, 0, uint8((len(toSort)-1)/2), uint8(len(toSort)-1))
-	// Go is 0-indexed
-	fmt.Printf("List: %v\n", toSort)
-}
-
-// In-place merge sort
+// Standard merge-sort algorithm. Does everything in this function and returns early in trivial cases
 func mergeSort(slice *[]uint8, left uint8, center uint8, right uint8) {
 	// fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
 	var length uint8 = (right - left + 1)
