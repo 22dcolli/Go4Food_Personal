@@ -26,7 +26,7 @@ import (
 
 func main() {
 	fmt.Println("Hello, world!")
-	toSort := []uint8{4, 3, 12, 11, 16, 15, 20, 19, 0, 1, 6, 5, 17, 1, 8, 7, 18, 10, 9, 2}
+	toSort := []uint8{107, 4, 3, 12, 11, 16, 15, 23, 20, 19, 37, 0, 1, 6, 5, 17, 1, 8, 7, 18, 10, 9, 2, 24, 3, 13, 14, 26}
 	parallel_merge(&toSort)
 	// Go is 0-indexed
 	fmt.Printf("Sorted list: %v\n", toSort)
@@ -49,14 +49,24 @@ func parallel_merge(slice *[]uint8) {
 			r = pos + step - 1
 			// Start threads Here (tmerge calls)
 			tmerge(slice, pos, (pos+r)/2, r)
+			fmt.Printf("slice: %v\n", *slice)
 			pos += step
 		}
 		// Also start one below (cut off by stringlen)
-		tmerge(slice, pos, (pos+slicelen-1)/2, slicelen-1)
+		// fmt.Printf("interval: %d, step/2 val: %d\n", slicelen-1-pos, step/2)
+
+		// OMG I can't believe I figured this out!! DO NOT TOUCH BELOW
+		if step/2 < slicelen-1-pos {
+			tmerge(slice, pos, pos+step/2-1, slicelen-1)
+		}
+		// DANGER ZONE ABOVE //
+
+		// fmt.Printf("slice: %v\n", *slice)
 		step *= 2
 	}
 	// Once all threads finish, complete final pass through in one go
 	tmerge(slice, 0, step/2-1, slicelen-1)
+	fmt.Printf("slice: %v\n", *slice)
 
 	/* c := make(chan int)
 	go tsays(1, c)
@@ -65,26 +75,6 @@ func parallel_merge(slice *[]uint8) {
 	for range 30 {
 		fmt.Printf("Hello I am thread %d\n", <-c)
 	} */
-}
-
-// Test function to organize lists for parallel mergesorting
-func split(l uint8) []uint8 {
-	a := make([]uint8, 0)
-	for i := uint8(0); i < l; i += 2 {
-		a = append(a, i)
-	}
-	fmt.Printf("New list: %v\n", a)
-	b := make([]uint8, 0)
-	for len(a) > 1 {
-		copy(b, a)
-		for i := 0; i < len(a); i += 2 {
-			b = append(b, a[i])
-		}
-		a = b
-		b = nil
-		//fmt.Printf("New list: %v\n", a)
-	}
-	return a
 }
 
 // Basic thread example
