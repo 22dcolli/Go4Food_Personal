@@ -13,3 +13,11 @@ Megan Rose
      
   
   5. What are you planning to do for next 2 weeks
+
+Daniel Collins
+
+Keifer Buss
+
+Ishita Patel
+
+Assel Aljazwe
