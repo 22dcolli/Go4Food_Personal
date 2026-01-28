@@ -1,0 +1,275 @@
+restuarant_name,food_item,item_cost
+Cactus Java Co,Cajun Pulled Pork Plate,20.00
+Cactus Java Co,Cajun Ribs Plate,20.00
+Cactus Java Co,Jambalaya Plate,20.00
+Cactus Java Co,Southern Tacos Plate,20.00
+Cactus Java Co,Pulled Pork Nachos Plate,20.00
+Cactus Java Co,Cajun Pulled Pork Half Plate,10.00
+Cactus Java Co,Cajun Ribs  Half Plate,10.00
+Cactus Java Co,Jambalaya  Half Plate,10.00
+Cactus Java Co,Southern Tacos Half Plate,10.00
+Cactus Java Co,Pulled Pork Nachos Half Plate,10.00
+Cactus Java Co,Potato Salad,6.80
+Cactus Java Co,Jambalaya,6.80
+Cactus Java Co,Cajun Seasoned Green Beans,6.80
+Cactus Java Co,Corn On The Cob,6.80
+Cactus Java Co,Loaded Potato,6.80
+Cactus Java Co,Mild Cajun BBQ,6.80
+Cactus Java Co,Medium Cayenne Pepper BBQ,6.80
+Cactus Java Co,Hot Fire Roasted Habenaro,6.80
+Cactus Java Co,Hot Ghost Pepper BBQ,6.80
+Cactus Java Co,Pepsi 12oz,3.50
+Cactus Java Co,Pepsi 16oz,4.50
+Cactus Java Co,Pepsi 20oz,6.50
+Cactus Java Co,Pepsi 32oz,8.50
+Cactus Java Co,Dr Pepper 12oz,3.50
+Cactus Java Co,Dr Pepper 16oz,4.50
+Cactus Java Co,Dr Pepper 20oz,6.50
+Cactus Java Co,Dr Pepper 32oz,8.50
+Cactus Java Co,Sprite 12oz,3.50
+Cactus Java Co,Sprite 16oz,4.50
+Cactus Java Co,Sprite 20oz,6.50
+Cactus Java Co,Sprite 32oz,8.50
+Cactus Java Co,Coca Cola 12oz,3.50
+Cactus Java Co,Coca Cola 16oz,4.50
+Cactus Java Co,Coca Cola 20oz,6.50
+Cactus Java Co,Coca Cola 32oz,8.50
+Cactus Java Co,Sunset Caramel Shot 12oz,3.50
+Cactus Java Co,Sunset Caramel Shot 16oz,4.50
+Cactus Java Co,Sunset Caramel Shot 20oz,6.50
+Cactus Java Co,Sunset Caramel Shot 32oz,8.50
+Cactus Java Co,Island Yucca Macchiato 12oz,3.50
+Cactus Java Co,Island Yucca Macchiato 16oz,4.50
+Cactus Java Co,Island Yucca Macchiato 20oz,6.50
+Cactus Java Co,Island Yucca Macchiato 32oz,8.50
+Cactus Java Co,Nut Barrel Brew 12oz,3.50
+Cactus Java Co,Nut Barrel Brew 16oz,4.50
+Cactus Java Co,Nut Barrel Brew 20oz,6.50
+Cactus Java Co,Nut Barrel Brew 32oz,8.50
+Cactus Java Co,Saguaro Cookie Latte 12oz,3.50
+Cactus Java Co,Saguaro Cookie Latte 16oz,4.50
+Cactus Java Co,Saguaro Cookie Latte 20oz,6.50
+Cactus Java Co,Saguaro Cookie Latte 32oz,8.50
+Cactus Java Co,Peach Dust Latte 12oz,3.50
+Cactus Java Co,Peach Dust Latte 16oz,4.50
+Cactus Java Co,Peach Dust Latte 20oz,6.50
+Cactus Java Co,Peach Dust Latte 32oz,8.50
+Cactus Java Co,Dusty Trail Hazelnut 12oz,3.50
+Cactus Java Co,Dusty Trail Hazelnut 16oz,4.50
+Cactus Java Co,Dusty Trail Hazelnut 20oz,6.50
+Cactus Java Co,Dusty Trail Hazelnut 32oz,8.50
+Cactus Java Co,Cholla Cup Espresso12oz,3.50
+Cactus Java Co,Cholla Cup Espresso16oz,4.50
+Cactus Java Co,Cholla Cup Espresso20oz,6.50
+Cactus Java Co,Cholla Cup Espresso32oz,8.50
+Cactus Java Co,Desert Bloom Buzz 12oz,3.50
+Cactus Java Co,Desert Bloom Buzz 16oz,4.50
+Cactus Java Co,Desert Bloom Buzz 20oz,6.50
+Cactus Java Co,Desert Bloom Buzz 32oz,8.50
+Cactus Java Co,Blackberry Cactus Fog 12oz,3.50
+Cactus Java Co,Blackberry Cactus Fog 16oz,4.50
+Cactus Java Co,Blackberry Cactus Fog 20oz,6.50
+Cactus Java Co,Blackberry Cactus Fog 32oz,8.50
+Cactus Java Co,Citrus Mirage 12oz,3.50
+Cactus Java Co,Citrus Mirage 16oz,4.50
+Cactus Java Co,Citrus Mirage 20oz,6.50
+Cactus Java Co,Citrus Mirage 32oz,8.50
+Cactus Java Co,Mango Sol Macchiato 12oz,3.50
+Cactus Java Co,Mango Sol Macchiato 16oz,4.50
+Cactus Java Co,Mango Sol Macchiato 20oz,6.50
+Cactus Java Co,Mango Sol Macchiato 32oz,8.50
+Cactus Java Co,White Sands Mocha 12oz,3.50
+Cactus Java Co,White Sands Mocha 16oz,4.50
+Cactus Java Co,White Sands Mocha 20oz,6.50
+Cactus Java Co,White Sands Mocha 32oz,8.50
+Cactus Java Co,Blue Agame Shock 12oz,3.50
+Cactus Java Co,Blue Agame Shock 16oz,4.50
+Cactus Java Co,Blue Agame Shock 20oz,6.50
+Cactus Java Co,Blue Agame Shock 32oz,8.50
+Cactus Java Co,Coconut Coyote Cold Brew 12oz,3.50
+Cactus Java Co,Coconut Coyote Cold Brew 16oz,4.50
+Cactus Java Co,Coconut Coyote Cold Brew 20oz,6.50
+Cactus Java Co,Coconut Coyote Cold Brew 32oz,8.50
+Pizza Hut,Cheese Pizza Small,7.39
+Pizza Hut,Cheese Pizza Medium,13.99
+Pizza Hut,Cheese Pizza Large,16.09
+Pizza Hut,Pepperoni Pizza Small,8.49
+Pizza Hut,Pepperoni Pizza Medium,16.89
+Pizza Hut,Pepperoni Pizza Large,19.29
+Pizza Hut,Supreme Pizza Small,10.69
+Pizza Hut,Supreme Pizza Medium,22.59
+Pizza Hut,Supreme Pizza Large,25.99
+Pizza Hut,Super Supreme Pizza Small,11.19
+Pizza Hut,Super Supreme Pizza Medium,25.09
+Pizza Hut,Super Supreme Pizza Large,29.49
+Pizza Hut,Meat Lover's  Pizza Small,10.69
+Pizza Hut,Meat Lover's  Pizza Medium,22.59
+Pizza Hut,Meat Lover's  Pizza Large,25.99
+Pizza Hut,Pepperoni Lover's Pizza Small,10.69
+Pizza Hut,Pepperoni Lover's Pizza Medium,22.59
+Pizza Hut,Pepperoni Lover's Pizza Large,25.99
+Pizza Hut,Veggie Lover's Pizza Small,10.69
+Pizza Hut,Veggie Lover's Pizza Medium,22.59
+Pizza Hut,Veggie Lover's Pizza Large,25.99
+Pizza Hut,Buffalo Chicken Pizza Small,10.69
+Pizza Hut,Buffalo Chicken Pizza Medium,22.59
+Pizza Hut,Buffalo Chicken Pizza Large,25.99
+Pizza Hut,Fiesta Taco Chicken Pizza Small,10.69
+Pizza Hut,Fiesta Taco Chicken Pizza Medium,22.59
+Pizza Hut,Fiesta Taco Chicken Pizza Large,25.99
+Pizza Hut,Backyard BBQ Chicken Pizza Small,10.69
+Pizza Hut,Backyard BBQ Chicken Pizza Medium,22.59
+Pizza Hut,Backyard BBQ Chicken Pizza Large,25.99
+Pizza Hut,Fiesta Taco Beef Pizza Small,10.69
+Pizza Hut,Fiesta Taco Beef Pizza Medium,22.59
+Pizza Hut,Fiesta Taco Beef Pizza Large,25.99
+Pizza Hut,Hawaiian Chicken Pizza Small,10.69
+Pizza Hut,Hawaiian Chicken Pizza Medium,22.59
+Pizza Hut,Hawaiian Chicken Pizza Large,25.99
+Pizza Hut,Hawaiian Luau Pizza Small,10.69
+Pizza Hut,Hawaiian Luau Pizza Medium,22.59
+Pizza Hut,Hawaiian Luau Pizza Large,25.99
+Pizza Hut,Ultimate Tavern Style Pizza Small,10.69
+Pizza Hut,Ultimate Tavern Style Pizza Medium,22.59
+Pizza Hut,Ultimate Tavern Style Pizza Large,25.99
+Pizza Hut,Pepperoni Duo Tavern Style Pizza Small,10.69
+Pizza Hut,Pepperoni Duo Tavern Style Pizza Medium,22.59
+Pizza Hut,Pepperoni Duo Tavern Style Pizza Large,25.99
+Pizza Hut,Pesto Margherita Tavern Style Pizza Small,10.69
+Pizza Hut,Pesto Margherita Tavern Style Pizza Medium,22.59
+Pizza Hut,Pesto Margherita Tavern Style Pizza Large,25.99
+Pizza Hut,Spicy Chicken Sausage Tavern Style Pizza Small,10.69
+Pizza Hut,Spicy Chicken Sausage Tavern Style Pizza Medium,22.59
+Pizza Hut,Spicy Chicken Sausage Tavern Style Pizza Large,25.99
+Pizza Hut,Buffalo Chicken Melt ,7.99
+Pizza Hut,Chicken Bacon Parmesan Melt,7.99
+Pizza Hut,Meat Lover's Melt,7.99
+Pizza Hut,Pepperoni Lover's Melt,7.99
+Pizza Hut,8 Piece Honey BBQ Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Honey BBQ Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Honey BBQ Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Nashville Hot Seasoning Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Nashville Hot Seasoning Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Nashville Hot Seasoning Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Garlic Parmesan Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Garlic Parmesan Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Garlic Parmesan Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Naked Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Naked Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Naked Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Lemon Pepper Dry Rub Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Lemon Pepper Dry Rub Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Lemon Pepper Dry Rub Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Buffalo Mild Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Buffalo Mild Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Buffalo Mild Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Buffalo Medium Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Buffalo Medium Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Buffalo Medium Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Buffalo Burnin' Hot Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Buffalo Burnin' Hot Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Buffalo Burnin' Hot Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Cajun Style Dry Rub Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Cajun Style Dry Rub Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Cajun Style Dry Rub Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Spicy Garlic Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Spicy Garlic Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Spicy Garlic Breaded Boneless Wings,28.39
+Pizza Hut,8 Piece Sweet Chili Breaded Boneless Wings,11.39
+Pizza Hut,16 Piece Sweet Chili Breaded Boneless Wings,19.89
+Pizza Hut,24 Piece Sweet Chili Breaded Boneless Wings,28.39
+Pizza Hut,6 Piece Honey BBQ Traditional Wings,14.39
+Pizza Hut,12 Piece Honey BBQ Traditional Wings,27.39
+Pizza Hut,18 Piece Honey BBQ Traditional Wings,40.39
+Pizza Hut,6 Piece Nashville Hot Seasoning Traditional Wings,14.39
+Pizza Hut,12 Piece Nashville Hot Seasoning Traditional Wings,27.39
+Pizza Hut,18 Piece Nashville Hot Seasoning Traditional Wings,40.39
+Pizza Hut,6 Piece Garlic Parmesan Traditional Wings,14.39
+Pizza Hut,12 Piece Garlic Parmesan Traditional Wings,27.39
+Pizza Hut,18 Piece Garlic Parmesan Traditional Wings,40.39
+Pizza Hut,6 Piece Naked Traditional Wings,14.39
+Pizza Hut,12 Piece Naked Traditional Wings,27.39
+Pizza Hut,18 Piece Naked Traditional Wings,40.39
+Pizza Hut,6 Piece Lemon Pepper Dry Rub Traditional Wings,14.39
+Pizza Hut,12 Piece Lemon Pepper Dry Rub Traditional Wings,27.39
+Pizza Hut,18 Piece Lemon Pepper Dry Rub Traditional Wings,40.39
+Pizza Hut,6 Piece Buffalo Mild Traditional Wings,14.39
+Pizza Hut,12 Piece Buffalo Mild Traditional Wings,27.39
+Pizza Hut,18 Piece Buffalo Mild Traditional Wings,40.39
+Pizza Hut,6 Piece Buffalo Medium Traditional Wings,14.39
+Pizza Hut,12 Piece Buffalo Medium Traditional Wings,27.39
+Pizza Hut,18 Piece Buffalo Medium Traditional Wings,40.39
+Pizza Hut,6 Piece Buffalo Burnin' Hot Traditional Wings,14.39
+Pizza Hut,12 Piece Buffalo Burnin' Hot Traditional Wings,27.39
+Pizza Hut,18 Piece Buffalo Burnin' Hot Traditional Wings,40.39
+Pizza Hut,6 Piece Cajun Style Dry Rub Traditional Wings,14.39
+Pizza Hut,12 Piece Cajun Style Dry Rub Traditional Wings,27.39
+Pizza Hut,18 Piece Cajun Style Dry Rub Traditional Wings,40.39
+Pizza Hut,6 Piece Spicy Garlic Traditional Wings,14.39
+Pizza Hut,12 Piece Spicy Garlic Traditional Wings,27.39
+Pizza Hut,18 Piece Spicy Garlic Traditional Wings,40.39
+Pizza Hut,6 Piece Sweet Chili Traditional Wings,14.39
+Pizza Hut,12 Piece Sweet Chili Traditional Wings,27.39
+Pizza Hut,18 Piece Sweet Chili Traditional Wings,40.39
+Pizza Hut,My Hut Box: Entree & Side,6.99
+Pizza Hut,"My Hut Box: Entree, Side & 20oz Drink",8.49
+Pizza Hut,Bacon Cheddar Cheese Sticks,8.99
+Pizza Hut,Roasted Garlic Cheese Sticks,8.89
+Pizza Hut,Crushed Red Pepper Mini Shaker,1.29
+Pizza Hut,Parmesan & Romano Grated Cheese Mini Shaker,1.29
+Pizza Hut,Breadsticks,7.79
+Pizza Hut,Breadsticks Double Order,12.29
+Pizza Hut,Cheese Sticks,8.79
+Pizza Hut,Cheese Sticks Double Order,14.29
+Pizza Hut,Fries,4.99
+Pizza Hut,Fried Mozzarella Sticks,5.99
+Pizza Hut,Oven-Baked Chicken Alfredo Pasta with Breadsticks,11.99
+Pizza Hut,Oven-Baked Chicken Alfredo Pasta with Cheese Sticks,11.99
+Pizza Hut,Oven-Baked Italian Meats Pasta with Breadsticks,11.99
+Pizza Hut,Oven-Baked Italian Meats Pasta with Cheese Sticks,11.99
+Pizza Hut,Oven-Baked Cheesy Alfredo Pasta with Breadsticks,11.99
+Pizza Hut,Oven-Baked Cheesy Alfredo Pasta with Cheese Sticks,11.99
+Pizza Hut,Oven-Baked Veggie Pasta with Breadsticks,11.99
+Pizza Hut,Oven-Baked Veggie Pasta with Cheese Sticks,11.99
+Pizza Hut,Chicken Garden Salad,10.99
+Pizza Hut,Lite Italian Chicken Garden Salad,10.99
+Pizza Hut,Creamy Italian Chicken Garden Salad,10.99
+Pizza Hut,Caesar Chicken Garden Salad,10.99
+Pizza Hut,Ranch Chicken Garden Salad,10.99
+Pizza Hut,Thousand Island Chicken Garden Salad,10.99
+Pizza Hut,French Chicken Garden Salad,10.99
+Pizza Hut,Blue Cheese Chicken Garden Salad,10.99
+Pizza Hut,Side Garden Salad,6.49
+Pizza Hut,Lite Italian Side Garden Salad,6.49
+Pizza Hut,Creamy Italian Side Garden Salad,6.49
+Pizza Hut,Caesar Side Garden Salad,6.49
+Pizza Hut,Ranch Side Garden Salad,6.49
+Pizza Hut,Thousand Island Side Garden Salad,6.49
+Pizza Hut,French Side Garden Salad,6.49
+Pizza Hut,Blue Cheese Side Garden Salad,6.49
+Pizza Hut,Triple Chocolate Brownie,8.99
+Pizza Hut,Cinnabon Mini Rolls,8.49
+Pizza Hut,Cinnamon Sticks,7.49
+Pizza Hut,Cinnamon Sticks Double Order,12.49
+Pizza Hut,Ultimate Chocolate Chip Cookie,8.89
+Pizza Hut,Apple Pies,5.29
+Pizza Hut,Cinnabon Signature Cream Cheese Frosting Dip,1.19
+Pizza Hut,Garlic Dip,0.99
+Pizza Hut,Blue Cheese Dip,0.99
+Pizza Hut,Sweet Chili Dip,0.99
+Pizza Hut,Icing Dip,0.99
+Pizza Hut,Marinara Dip,0.99
+Pizza Hut,Honey BBQ Dip,0.99
+Pizza Hut,Ranch Dip,0.99
+Pizza Hut,Buffalo Medium Dip,0.99
+Pizza Hut,Aquafina ,3.09
+Pizza Hut,Diet Pepsi 20oz bottle,3.09
+Pizza Hut,Diet Pepsi Two Liter,4.29
+Pizza Hut,MTN DEW 20oz bottle,3.09
+Pizza Hut,MTN DEW Two Liter,4.29
+Pizza Hut,Mug Root Beer 20oz bottle,3.09
+Pizza Hut,Mug Root Beer Two Liter,4.29
+Pizza Hut,Pepsi 20oz bottle,3.09
+Pizza Hut,Pepsi Two Liter,4.29
+Pizza Hut,7UP 20oz bottle,3.09
+Pizza Hut,7UP Two Liter,4.29
