@@ -1,6 +1,14 @@
+Assel Aljazwe
+
+Daniel Collins
+
+Keifer Buss
+
+Ishita Patel
+
 Megan Rose
   1. Recap of what was planned for the last 2 weeks
-     I planned 
+     I planned on 
   
   3. Tasks Completed What was done during the last 2 weeks
      A. Description
@@ -13,11 +21,3 @@ Megan Rose
      
   
   5. What are you planning to do for next 2 weeks
-
-Daniel Collins
-
-Keifer Buss
-
-Ishita Patel
-
-Assel Aljazwe
