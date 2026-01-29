@@ -9,6 +9,8 @@ Ishita Patel
 Megan Rose
 
 ## By Members:
+### Assel Alijazwe
+### Daniel Collins
 ### Keifer Buss
 1. My plans included:
 - Defining scoring parameters
@@ -26,6 +28,20 @@ In total, maybe around 5-6 hours of work spread across 2 weeks. Final line count
 C: It turns out that taking 5 other upper-division STEM classes also bottlenecks time for me to work on the project. Also, the search bar is going to make scoring a complete pain unless we manage to miraculously work machine learning into prompts, so the scoring algorithm is going to be very convoluted 
 3. For the next two weeks, I'm planning on figuring out Go regex, implementing input sanitization, and implementing a (basic) filter-based scoring algorithm.
 
+### Ishita Patel
+1. Recap:
+- The plan for the last two weeks was mainly to get a basic website set up to start adding functionality to it. Alongside that, we discussed getting docker set up and running correctly to allow us to run the frontend and the backend. We also discussed working on the budget separately to come together.
+2. Tasks Completed:
+  
+   A) The installation of docker with a successful attempt at running the current frontend and backend were completed with the help of Megan. Something that wasn't initially part of the plan, but we ended up discussing were some discrepancies with how the sorting of items will occur. We decided to use exclusion when using the main page filters and then sorting by distance as a default. This lead to the need of a sort by button, which put us back to the UI prototype and resulted in some button rearranging ideas for where to best put a sort by button. Additionally, we also had some confusion about the dietary restriction and allergen filters, so I was thinking about ways to change the filters. I changed a little bit about how the filters would be displayed such as creating a filter that is specifically no meat rather than pescatarian as it is a dietary restriction that is not very commonly known. Lastly, I did some research into a budget for the donor funding, by looking into some Web Scrapping applications and usage of Google API's, which we further discussed together.
+
+   B) Meeting count of 3 with the whole group and 1 additional one where I met with Megan to discuss a little about the UI. Hours put in excluding the meetings would be approximately 3 hours.
+
+   C) The portion of the initial task that remains to be completed would be just adding the features to the frontend like the filters button and the search bar. This part is incomplete at the time of writing this as the initial website and docker set up was just completed and now the next steps can be started.
+3. Next 2 Weeks:
+- Within the next 2 weeks the task is to get a basic landing page completed as well as starting some of the other pages in the UI.
+
+### Megan Rose
 As a group:
 
 1. There are no major changes, however, one deviation which is good is we recently have been told about potential funding that may open more doors for our project since we have been looking into API's, webscraping tools, and web hosting.
