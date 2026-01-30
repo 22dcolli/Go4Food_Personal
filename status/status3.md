@@ -52,7 +52,16 @@ C: It turns out that taking 5 other upper-division STEM classes also bottlenecks
 - Within the next 2 weeks the task is to get a basic landing page completed as well as starting some of the other pages in the UI.
 
 ### Megan Rose
-As a group:
+1. I planned on creating a very basic program that contains a working Go backend, a working React frontend, and Docker up and running to run images. I also investigated budget information related to web hosting, specifically looking into AWS. 
+Tasks Completed What was done during the last 2 weeks   
+2. a) I developed a simple application with a functional backend and frontend. The backend, written in Go, runs inside a Docker container and is accessible via localhost on port 8080. This includes two endpoints: /hello, which returns a simple Hello World message and /health which returns the app’s health status. For the frontend, I used Vite to create a basic React application. When running, it displays the default components provided by the initial React setup. Initially, I created separate Dockerfiles for the frontend and backend so I could test each component independently. After verifying that both worked correctly, I added a Docker Compose file to allow both services to run together as Docker images. The Dockerfiles are still in each service to allow for future testing of each one. In addition, I researched web hosting services, specifically AWS, and attempted to find pricing, although it was difficult to find a set price. 
+b) I spent approximately 5-6 hours working these past 2 weeks. Much of this time was spent learning how the different components fit together, reading documentation, setting up the React application, and installing/updating what I needed to start. We also had 3 group meetings within the past 2 weeks to talk about a plan, our tasks for the week, and other miscellaneous items related to our project and schedules. Ishita and I also met and talked about a UI component. 
+c) I feel I worked on the tasks planned. 
+3. Over the next two weeks, I plan to focus on integrating the frontend with the backend, creating a very basic homepage, and helping group members with their tasks if needed. 
+
+
+
+### As a group:
 
 1. There are no major changes, however, one deviation which is good is we recently have been told about potential funding that may open more doors for our project since we have been looking into API's, webscraping tools, and web hosting.
 
