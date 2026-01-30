@@ -10,6 +10,16 @@ Megan Rose
 
 ## By Members:
 ### Assel Alijazwe
+1. Tasks Completed:
+  - Started building the Wyoming restaurant + menu datasets, focusing heavily on Laramie and also Cheyenne
+  - Researched which APIs best fit Go4Food to replace/limit scraping and improve reliability
+    - Found Google Places/Maps as the main API for: restaurant discovery from user search/location, distance, hours, contact info, and place data
+    - Searched for menu-provider sources/APIs such as Toast and SinglePlatform for menu inputs
+  - Started estimating costs and budget for APIs, webhosting, webscraping, and any subscriptions
+2. My hopes/plans:
+  - Use Google Places/Maps to find restaurants from the user’s search.
+  - Use scrapers + AI parsing to collect menus and store them in MySQL.
+  - Host everything on AWS Lightsail. Keep costs controlled with caching.
 ### Daniel Collins
 ### Keifer Buss
 1. My plans included:
