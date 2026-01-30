@@ -20,7 +20,25 @@ Megan Rose
   - Use Google Places/Maps to find restaurants from the user’s search.
   - Use scrapers + AI parsing to collect menus and store them in MySQL.
   - Host everything on AWS Lightsail. Keep costs controlled with caching.
+
 ### Daniel Collins
+1. Recap
+* Researched Data Storage of other members pertaining to the industry(i.e looking at how other industry leaders store their data) and plan a database around that information. Additionally construct an initial data set to use during the introductory stages of development. 
+2. Tasks Completed
+* Completed a small set of data from two Laramie restaurants to use as a test data set.
+    * Spent 4-5 hours initially constructing a partial data set. During the first meeting, we talked about different parameters and after consultation, spent another 2-3 hours refining the data into a 3 column structure of (`restaurant_name`, `item_name`, and `price`) with 275 entries from just 2 restaurants.
+* Completed research into data storage by the industry.
+    * Spent 2 hours researching the different schemas used by open source developers (which is the closest you can get to the industry standard. 
+    * During this time, there was also lots of information collected about various APIs used to collect the data to go into the various databases, so that is bonus information collected. Currently waiting to see what kind of data we can get through data acquisition methods, however I now have a good idea of what our database should look like in practice.
+* #### Bonus:
+    * Additionally completed discussions and research into budgeting due to unforeseen funding opportunities. 
+        * This took about 2-3 hours of combined research and group meeting time.
+3. Plans for Next Two Weeks
+* Wait to hear back about funding, but in the mean time, update local codebase to match the most current version from github (as there was some restructuring that happened).
+* Begin constructing the actual database based on the plans done this week using both the small data set that is being used for experimentation in addition to manually looking up data on the internet.
+    * Note: The manual lookup is only temporary until we can get rudenentary information collect going.
+* Potentially help implement a structure for data collection using some of the free methods we have to work with currently.
+
 ### Keifer Buss
 1. My plans included:
 - Defining scoring parameters
