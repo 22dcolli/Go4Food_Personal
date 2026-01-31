@@ -2,7 +2,7 @@
    parallel_merge.go
 
    Contributors: Keifer Buss
-   Last modified: 25 Jan 2026
+   Last modified: 31 Jan 2026
 
    TODO:
    - Add the parallel
@@ -24,14 +24,14 @@ import (
 	"fmt"
 )
 
-func main() {
+/* func main() {
 	fmt.Println("Hello, world!")
 	toSort := []uint8{107, 4, 3, 12, 11, 16, 15, 23, 20, 19, 37, 0, 1, 6, 5, 17, 1, 8, 7, 18, 10, 9, 2, 24, 3, 13, 14, 26}
 	parallel_merge(&toSort)
 	// Go is 0-indexed
 	fmt.Printf("Sorted list: %v\n", toSort)
 	//parallel_merge(&toSort)
-}
+} */
 
 // Planned parallel merge-sort algorithm, basic testing involved while I figure this out
 func parallel_merge(slice *[]uint8) {
