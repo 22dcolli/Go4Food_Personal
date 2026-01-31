@@ -1,14 +1,14 @@
-Assel Aljazwe
+# Senior Design Project
+## Status Update \#3
+30 January 2025
 
-Daniel Collins
-
-Keifer Buss
-
-Ishita Patel
-
+Assel Aljazwe \
+Keifer Buss \
+Daniel Collins \
+Ishita Patel \
 Megan Rose
 
-## By Members:
+## For each group member:
 ### Assel Alijazwe
 1. Tasks Completed:
   - Started building the Wyoming restaurant + menu datasets, focusing heavily on Laramie and also Cheyenne
@@ -40,21 +40,26 @@ Megan Rose
 * Potentially help implement a structure for data collection using some of the free methods we have to work with currently.
 
 ### Keifer Buss
-1. My plans included:
+1.) My plans included:
 - Defining scoring parameters
 - Adding a scoring algorithm
 - Learning Go
 - Implementing parallel mergesort
-2. Tasks completed:
-A: Descriptions
-- Obtained beginner understanding of Go by implementing recursive merge-sort (~2 hours)
-- Realized the recursive implementation was infeasible for threads 20 seconds afterwards
-- Re-implemented mergesort iteratively, preparing it for basic thread implementation (~2 hours)
-- Learned how to start threads and basic countdown blocking in Go: 1 hour
-B: Metrics:
-In total, I contributed maybe around 5-6 hours of work spread across 2 weeks. Final line count of code/comments to prepare parallel iterative mergesort is ~130.
-C: It turns out that taking 5 other upper-division STEM classes also bottlenecks time for me to work on the project. The search bar is going to make scoring a complete pain unless we manage to miraculously work machine learning into prompts, so the scoring algorithm is going to be rather convoluted.
-3. For the next two weeks, I'm planning on figuring out Go regex, implementing input sanitization, and implementing a (basic) filter-based scoring algorithm.
+
+2.) Tasks completed:
+
+  A: Descriptions
+  - Obtained beginner understanding of Go by implementing recursive merge-sort (~2 hours)
+  - Realized the recursive implementation was infeasible for threads 20 seconds afterwards
+  - Re-implemented mergesort iteratively, preparing it for basic thread implementation (~2 hours)
+  - Learned how to start threads and basic countdown blocking in Go: 1 hour
+
+  B: Metrics:
+  In total, I contributed maybe around 5-6 hours of work spread across 2 weeks. Final line count of code/comments to prepare parallel iterative mergesort is ~130.
+
+  C: It turns out that taking 5 other upper-division STEM classes also bottlenecks time for me to work on the project. The search bar is going to make scoring a complete pain unless we manage to miraculously work machine learning into prompts, so the scoring algorithm is going to be rather convoluted.
+
+3.) For the next two weeks, I'm planning on figuring out Go regex, implementing input sanitization, and implementing a (very basic) filter-based scoring algorithm.
 
 ### Ishita Patel
 1. Recap:
