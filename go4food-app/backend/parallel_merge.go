@@ -22,6 +22,7 @@ package main
 
 import (
 	"fmt"
+	"sync"
 )
 
 /* func main() {
@@ -72,21 +73,29 @@ func parallel_merge(slice *[]uint8) {
 	go tsays(1, c)
 	go tsays(2, c)
 	go tsays(3, c)
-	for range 30 {
-		fmt.Printf("Hello I am thread %d\n", <-c)
-	} */
+	*/
+	var countdown sync.WaitGroup
+	for i := 0; i < 3; i++ {
+		countdown.Add(1)
+		go func() {
+			defer countdown.Done()
+			tsays(i)
+		}()
+	}
+	countdown.Wait()
+	println("All done")
 }
 
 // Basic thread example
-func tsays(val int, c chan int) {
+func tsays(val int) {
 	for range 10 {
-		c <- val
+		fmt.Println("Hello from thread ", val)
 	}
 }
 
 // Reused from merge.go; recursive cases aren't used
 func tmerge(slice *[]uint8, left uint8, center uint8, right uint8) {
-	//fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
+	fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
 	var length uint8 = (right - left + 1)
 
 	// Trivial cases
@@ -113,18 +122,18 @@ func tmerge(slice *[]uint8, left uint8, center uint8, right uint8) {
 			newlist = append(newlist, (*slice)[rightIter])
 			rightIter++
 		}
-		// fmt.Printf("newlist: %v\n", newlist)
+		fmt.Printf("newlist: %v\n", newlist)
 	}
 	for rightIter <= right {
 		newlist = append(newlist, (*slice)[rightIter])
 		rightIter++
-		// fmt.Printf("newlist: %v\n", newlist)
+		fmt.Printf("newlist: %v\n", newlist)
 	}
 
 	// Set piece of list as new list
 	for i := range length {
 		(*slice)[left] = newlist[i]
-		//fmt.Printf("slice: %v\n", (*slice))
+		fmt.Printf("slice: %v\n", (*slice))
 		left++ // So we don't do (left + i) every time
 	}
 }
