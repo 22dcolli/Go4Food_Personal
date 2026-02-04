@@ -1,5 +1,6 @@
 #https://www.geeksforgeeks.org/devops/docker-compose/
-version: '3.8'
+# Added some extra code to help with live reloading of frontend
+version: "3.8"
 
 services:
   backend:
@@ -11,3 +12,7 @@ services:
     build: ./frontend
     ports:
       - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
