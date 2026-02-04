@@ -28,6 +28,10 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
+      // Added this code to see if changes were happening live
+      // Feel free to mess with the words to see if changes
+      // live for you as well to make sure its working correctly.
+      <p>Welcome to Go4Food App! Testing changes!</p>
     </>
   )
 }
