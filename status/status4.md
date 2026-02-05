@@ -1,6 +1,6 @@
 # Senior Design Project
 ## Status Update \#4
-13  2025 February
+13 February 2025
 
 Assel Aljazwe \
 Keifer Buss \
