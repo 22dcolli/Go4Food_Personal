@@ -16,6 +16,19 @@ mode which would just be our main page style */
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+  color: #213547;
+  background-color: #ffffff;
+}
+a:hover {
+  color: #747bff;
+}
+button {
+  background-color: #f9f9f9;
+}
+
+/*
+Code from intial start up
 a {
   font-weight: 500;
   color: #646cff;
@@ -57,15 +70,7 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+*/
 
-:root {
-  color: #213547;
-  background-color: #ffffff;
-}
-a:hover {
-  color: #747bff;
-}
-button {
-  background-color: #f9f9f9;
-}
+
 
