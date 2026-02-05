@@ -9,12 +9,13 @@ Ishita Patel \
 Megan Rose
 
 ## For each group member:
+
 ### Assel Alijazwe
 
 ### Daniel Collins
 
 ### Keifer Buss
-Feb
+
 ### Ishita Patel
 
 ### Megan Rose
