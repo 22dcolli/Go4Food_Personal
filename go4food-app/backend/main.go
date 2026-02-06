@@ -1,6 +1,7 @@
 package main
 
 import (
+	"backend/routes"
 	"log"
 	"net/http"
 	"os"
@@ -9,21 +10,17 @@ import (
 )
 
 func main() {
+	// Create router
 	router := gin.Default()
 
+	// Get port from environment variable, 8080 is the default
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 
-	// Health and hello endpoints
-	router.GET("/health", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"status": "healthy"})
-	})
-
-	router.GET("/hello", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"message": "Hello, World!"})
-	})
+	// Setup the routes
+	routes.SetupRoutes(router)
 
 	log.Printf("Starting server on port %s", port)
 	log.Fatal(http.ListenAndServe(":"+port, router))

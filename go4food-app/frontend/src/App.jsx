@@ -2,22 +2,42 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import { submitFoodItem } from './api/client';
 
 
 function App() {
   const [item, setItem] = useState("");
   const [mytxt, setMytxt] = useState("");
+  const [backendResponse, setBackendResponse] = useState("");
+  const[loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
   function handleChange(e) {
     setItem(e.target.value);
 
     if(e.target.value === "") {
+      setBackendResponse("");
+      setError(null);
       setMytxt("");
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setMytxt(item);
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await submitFoodItem(item);
+      setBackendResponse(response.message);
+      console.log("Backend response:", response);
+    } catch (err) {
+      setError(err.message);
+      console.error("Error submitting food item:", err);
+    } finally {
+      setLoading(false);
+    }
   }
   return (
     <>
@@ -32,43 +52,9 @@ function App() {
       <input type="submit" />
     </form>
     {mytxt && (<p>Food You Typed: {mytxt}</p>)}
+    {backendResponse && (<p>Backend Response: {backendResponse}</p>)}
     </>
   )
 }
 
 export default App
-
-/*
-function AppPrevious() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-      Added this code to see if changes were happening live
-      Feel free to mess with the words to see if changes
-       live for you as well to make sure its working correctly. 
-      <p>Welcome to Go4Food App! Testing changes!</p>
-    </>
-  )
-}
-*/
