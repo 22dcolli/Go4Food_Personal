@@ -12,6 +12,8 @@ function App() {
   const[loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   function handleChange(e) {
     setItem(e.target.value);
 
@@ -40,21 +42,42 @@ function App() {
     }
   }
   return (
-    <>
-    <form onSubmit={handleSubmit}>
-      <label>
-        <input className = "bar"
-          type="text" 
-          value={item}
-          onChange={handleChange}
-        />
-      </label>
-      <input type="submit" />
-    </form>
-    {mytxt && (<p>Food You Typed: {mytxt}</p>)}
-    {backendResponse && (<p>Backend Response: {backendResponse}</p>)}
-    </>
-  )
+    <div className="app">
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+        <h3>Sidebar</h3>
+        <p>Future options here</p>
+      </aside>
+
+      {/* Main content */}
+      <main className={`main ${sidebarOpen ? "shifted" : ""}`}>
+        <div className="test">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)}>
+          Toggle Sidebar
+        </button>
+        </div>
+        
+
+        <form onSubmit={handleSubmit}>
+          <label>
+            <input
+              className="bar"
+              type="text"
+              value={item}
+              onChange={handleChange}
+            />
+          </label>
+          <input type="submit" />
+        </form>
+      {/* 
+        {loading && <p>Loading...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
+      */}
+        {mytxt && <p>Food You Typed: {mytxt}</p>}
+        {backendResponse && <p>Backend Response: {backendResponse}</p>}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
