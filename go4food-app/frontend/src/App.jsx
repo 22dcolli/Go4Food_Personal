@@ -51,12 +51,12 @@ function App() {
 
       {/* Main content */}
       <main className={`main ${sidebarOpen ? "shifted" : ""}`}>
-        <div className="test">
-          <button onClick={() => setSidebarOpen(!sidebarOpen)}>
-          Toggle Sidebar
+  
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} 
+            className={sidebarOpen ? "filters-back" : "filters-button"}>
+          {sidebarOpen ? "<- Filters" : "Filters"}
         </button>
-        </div>
-        
+
 
         <form onSubmit={handleSubmit}>
           <label>

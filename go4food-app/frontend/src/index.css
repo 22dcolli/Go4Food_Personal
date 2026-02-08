@@ -7,7 +7,7 @@ mode which would just be our main page style */
   font-weight: 400;
 
   color-scheme: light;
-  color: #213547;
+  color: #6AD7E5;
   background-color: #ffffff;
 
   font-synthesis: none;
@@ -18,13 +18,28 @@ mode which would just be our main page style */
 
 :root {
   color: #213547;
-  background-color: #ffffff;
+  background-color: #6AD7E5;
 }
 a:hover {
   color: #747bff;
 }
 button {
   background-color: #8ec3dc;
+}
+body::before {
+  content: ""; 
+  position: fixed;
+  inset: 0;
+
+  background-image: url("./Food-Wallpaper.png");
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.4;      
+}
+
+input:focus {
+  outline: none;
 }
 
 /*
