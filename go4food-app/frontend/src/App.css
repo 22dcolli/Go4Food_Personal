@@ -31,6 +31,14 @@
   border: none;
   font-weight: bold;
 }
+.apply-button {
+  position: absolute;
+  top: 0.60rem;
+  right: 0.5rem;
+  background-color:#D9D9D9;
+  border: none;
+  font-weight: bold;
+}
 
 .filters-button {
   position: fixed;
@@ -43,7 +51,6 @@
   border: none;
   font-weight: bold;
   z-index:5;
-
 }
 
 .sidebar {
@@ -81,6 +88,8 @@
 .slider-group input[type="range"] {
   width: 100%;
 }
+
+
 
 /*
 .logo {

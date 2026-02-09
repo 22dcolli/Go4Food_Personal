@@ -26,6 +26,11 @@ function App() {
     }
   }
 
+  function applyButtonLogic(){
+    setSidebarOpen(false);
+    alert(`distance = ${distance} miles, price = $${price}`);
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setMytxt(item);
@@ -50,9 +55,12 @@ function App() {
         <button onClick={() => setSidebarOpen(false)} className="close-button">
           Back
         </button>
+        <button onClick={()=> applyButtonLogic()} className="apply-button">
+          Apply Filters
+        </button>
         <div className="slider-group">
           <label>
-            Within This Distance: {distance}
+            Within This Distance: {distance} miles
           </label>
           <input
             type="range"
@@ -62,7 +70,7 @@ function App() {
             onChange={(e) => setDistance(Number(e.target.value))}
           />
           <label>
-            Max Price: {price}
+            Max Price: ${price} 
           </label>
           <input
             type="range"
