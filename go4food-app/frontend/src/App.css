@@ -20,29 +20,30 @@
   display: flex;
 }
 
-.filters-button {
- position: absolute;
- top: 0.25rem;
- right: 0.5rem;
- font-size: 20px;
- border-radius: 20px;
- padding: 8px 15px;
- background-color: #D9D9D9;
- border: none;
- font-weight: bold;
- transition: transform 0.4s ease;
-}
-
-.filters-back {
+.close-button {
   position: absolute;
   top: 0.60rem;
-  right: 0;
-  border: none;
+  left: 0.5rem;
   font-size: 20px;
-  transform: translateX(10%);
-  background-color: transparent;
-  padding-left: 50px;
+  border-radius: 20px;
+  padding: 8px 15px;
+  background-color: #D9D9D9;
+  border: none;
   font-weight: bold;
+}
+
+.filters-button {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  font-size: 20px;
+  border-radius: 20px;
+  padding: 8px 15px;
+  background-color: #D9D9D9;
+  border: none;
+  font-weight: bold;
+  z-index:5;
+
 }
 
 .sidebar {
@@ -54,6 +55,7 @@
   background-color: #D9D9D9;
   color: black;
   padding: 1rem;
+  z-index: 10;
   transform: translateX(100%);
   transition: transform 0.3s ease;
 }
@@ -72,6 +74,13 @@
   margin-right: 250px;
 }
 
+.slider-group {
+  margin-top: 4rem;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+}
 
 /*
 .logo {

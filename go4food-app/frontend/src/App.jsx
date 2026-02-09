@@ -13,6 +13,8 @@ function App() {
   const [error, setError] = useState(null);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [distance, setDistance] = useState(0);
+  const [price, setPrice] = useState(0);
 
   function handleChange(e) {
     setItem(e.target.value);
@@ -45,18 +47,43 @@ function App() {
     <div className="app">
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-        <h3>Sidebar</h3>
-        <p>Future options here</p>
+        <button onClick={() => setSidebarOpen(false)} className="close-button">
+          Back
+        </button>
+        <div className="slider-group">
+          <label>
+            Within This Distance: {distance}
+          </label>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+          />
+          <label>
+            Max Price: {price}
+          </label>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={price}
+            onChange={(e) => setPrice(Number(e.target.value))}
+          />
+        </div>
       </aside>
 
       {/* Main content */}
       <main className={`main ${sidebarOpen ? "shifted" : ""}`}>
-  
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} 
-            className={sidebarOpen ? "filters-back" : "filters-button"}>
+       {/* old button logic} <button onClick={() => setSidebarOpen(!sidebarOpen)} 
+        className={sidebarOpen ? "filters-back" : "filters-button"}>
           {sidebarOpen ? "<- Filters" : "Filters"}
+        </button> */}
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} 
+        className="filters-button">
+          Filters
         </button>
-
 
         <form onSubmit={handleSubmit}>
           <label>
@@ -69,10 +96,6 @@ function App() {
           </label>
           <input type="submit" />
         </form>
-      {/* 
-        {loading && <p>Loading...</p>}
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      */}
         {mytxt && <p>Food You Typed: {mytxt}</p>}
         {backendResponse && <p>Backend Response: {backendResponse}</p>}
       </main>

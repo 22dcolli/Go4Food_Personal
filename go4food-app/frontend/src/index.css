@@ -34,8 +34,8 @@ body::before {
   background-image: url("./Food-Wallpaper.png");
   background-size: cover;
   background-position: center;
-
-  opacity: 0.4;      
+  pointer-events: none;
+  opacity: 0.25;      
 }
 
 input:focus {
