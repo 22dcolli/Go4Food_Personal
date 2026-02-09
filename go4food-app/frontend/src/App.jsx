@@ -12,6 +12,10 @@ function App() {
   const[loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [distance, setDistance] = useState(0);
+  const [price, setPrice] = useState(0);
+
   function handleChange(e) {
     setItem(e.target.value);
 
@@ -20,6 +24,11 @@ function App() {
       setError(null);
       setMytxt("");
     }
+  }
+
+  function applyButtonLogic(){
+    setSidebarOpen(false);
+    alert(`distance = ${distance} miles, price = $${price}`);
   }
 
   async function handleSubmit(e) {
@@ -40,21 +49,66 @@ function App() {
     }
   }
   return (
-    <>
-    <form onSubmit={handleSubmit}>
-      <label>
-        <input className = "bar"
-          type="text" 
-          value={item}
-          onChange={handleChange}
-        />
-      </label>
-      <input type="submit" />
-    </form>
-    {mytxt && (<p>Food You Typed: {mytxt}</p>)}
-    {backendResponse && (<p>Backend Response: {backendResponse}</p>)}
-    </>
-  )
+    <div className="app">
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+        <button onClick={() => setSidebarOpen(false)} className="close-button">
+          Back
+        </button>
+        <button onClick={()=> applyButtonLogic()} className="apply-button">
+          Apply Filters
+        </button>
+        <div className="slider-group">
+          <label>
+            Within This Distance: {distance} miles
+          </label>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+          />
+          <label>
+            Max Price: ${price} 
+          </label>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={price}
+            onChange={(e) => setPrice(Number(e.target.value))}
+          />
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <main className={`main ${sidebarOpen ? "shifted" : ""}`}>
+       {/* old button logic} <button onClick={() => setSidebarOpen(!sidebarOpen)} 
+        className={sidebarOpen ? "filters-back" : "filters-button"}>
+          {sidebarOpen ? "<- Filters" : "Filters"}
+        </button> */}
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} 
+        className="filters-button">
+          Filters
+        </button>
+
+        <form onSubmit={handleSubmit}>
+          <label>
+            <input
+              className="bar"
+              type="text"
+              value={item}
+              onChange={handleChange}
+            />
+          </label>
+          <input type="submit" />
+        </form>
+        {mytxt && <p>Food You Typed: {mytxt}</p>}
+        {backendResponse && <p>Backend Response: {backendResponse}</p>}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
