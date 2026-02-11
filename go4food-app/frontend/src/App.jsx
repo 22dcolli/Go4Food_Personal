@@ -2,13 +2,14 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { submitFoodItem } from './api/client';
+import { submitFilters, submitFoodItem } from './api/client';
 
 
 function App() {
   const [item, setItem] = useState("");
   const [mytxt, setMytxt] = useState("");
-  const [backendResponse, setBackendResponse] = useState("");
+  const [backendResponseFoodItem, setBackendResponseFoodItem] = useState("");
+  const[backendResponseFilters, setBackendResponseFilters] = useState("");
   const[loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -20,15 +21,27 @@ function App() {
     setItem(e.target.value);
 
     if(e.target.value === "") {
-      setBackendResponse("");
+      setBackendResponseFoodItem("");
+      setBackendResponseFilters("");
       setError(null);
       setMytxt("");
     }
   }
 
-  function applyButtonLogic(){
+  async function applyButtonLogic(){
     setSidebarOpen(false);
     alert(`distance = ${distance} miles, price = $${price}`);
+
+    try {
+      const response = await submitFilters(distance, price);
+      setBackendResponseFilters(response.message);
+      console.log("Backend response:", response);
+    } catch (err) {
+      setError(err.message);
+      console.error("Error submitting filters:", err);
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function handleSubmit(e) {
@@ -39,7 +52,7 @@ function App() {
 
     try {
       const response = await submitFoodItem(item);
-      setBackendResponse(response.message);
+      setBackendResponseFoodItem(response.message);
       console.log("Backend response:", response);
     } catch (err) {
       setError(err.message);
@@ -105,7 +118,9 @@ function App() {
           <input type="submit" />
         </form>
         {mytxt && <p>Food You Typed: {mytxt}</p>}
-        {backendResponse && <p>Backend Response: {backendResponse}</p>}
+        {}
+        {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
+        {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
       </main>
     </div>
   );
