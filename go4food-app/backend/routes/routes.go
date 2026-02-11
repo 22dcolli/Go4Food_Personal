@@ -34,7 +34,7 @@ func SetupRoutes(router *gin.Engine) {
 			return
 		}
 
-		// Future -- possibly save the food item to a database here
+		// Future -- get item to parse what the user is looking for, query database, and return results
 		log.Printf("Received food item: %s", req.Item)
 
 		// Just telling us the item was recieved by the backend
@@ -43,5 +43,25 @@ func SetupRoutes(router *gin.Engine) {
 			Item:    req.Item,
 		}
 		c.JSON(http.StatusOK, resp)
+	})
+
+	// Submitted filter endpoint
+	router.POST("/api/filters", func(c *gin.Context) {
+		var req models.FilterRequest
+		if err := c.ShouldBindJSON(&req); err != nil {
+			log.Printf("Error binding JSON: %v", err)
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+
+		log.Printf("Received filters: distance=%f, price=%f", req.Distance, req.Price)
+
+		resp := models.FilterResponse{
+			Message:  "Filter submitted successfully",
+			Distance: req.Distance,
+			Price:    req.Price,
+		}
+		c.JSON(http.StatusOK, resp)
+
 	})
 }

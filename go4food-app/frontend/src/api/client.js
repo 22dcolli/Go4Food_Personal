@@ -19,3 +19,17 @@ export const submitFoodItem = async (foodItem) => {
     return response.json();
 
 };
+
+export const submitFilters = async (distance, price) => {
+    const response = await fetch(`${API_BASE_URL}/api/filters`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ distance, price })
+    });
+
+    if(!response.ok) {
+        throw new Error('Failed to submit selected filters');
+    }
+
+    return response.json();
+}
