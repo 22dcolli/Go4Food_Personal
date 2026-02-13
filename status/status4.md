@@ -65,7 +65,15 @@ Megan Rose
 - Within the next 2 weeks, the goal is to most definitely finish the landing page, in terms of all the necessary components, and start progress on some of the other UI pages, preferrably the profile as that is where the dietary restrictions and allergen filters are located.
 
 ### Megan Rose
+1. I planned to focus on developing a basic home page and integrating the frontend and backend.
+2. 
+    a.) During the past two weeks, I worked with Ishita on creating the home page, with my role being in helping implement the functionality behind some of the components she added, such as the submit and apply filter button. I used API calls so that the user input from the frontend would be sent to the backend. The application now sends user input as JSON through HTTP requests to the backend, so the information can be used for further use. I also added CORS to the Go backend to enable secure communication between the services. Additionally, I reviewed pull requests by running proposed changes locally before approving them or glancing through the pull request.
+   
+    b.) Overall, I spent approximately 10-12 hours completing these tasks. Integrating the React frontend with the Go backend required additional research, particularly with CORS configuration. Reviewing pull requests also took time. We have met as a group I believe a couple times which has been helpful, and Ishita and I have communicated frequently working together.
+   
+    c.) I do feel I worked on the tasks I planned on working on. Although I did not contribute to the implementation of the UI visually, Ishita and I collaborated effectively so I could apply the backend logic.  
 
+3. Over the next few weeks, I plan to continue looking at pull requests, assist where needed, collaborate with Daniel on database planning, and further work on the application with Ishita specifically with backend logic. 
 
 
 ### As a group:
