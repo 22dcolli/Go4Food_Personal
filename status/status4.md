@@ -29,6 +29,27 @@ Megan Rose
 
 ### Daniel Collins
 
+1. Recap
+    1. The original plan this week was to begin construction of the database and give assistance to Assel in creating a pipeline for collecting data.
+2. Tasks Completed
+    1. a) Tasks
+        * Completed last status update's goal of synchronizing all my active workstations to the latest version of our project.
+        * Based on the complexity of tasks in addition to not fully knowing what the data would look like, switched focus to assisting with the creation of the data collection pipeline.
+        * Received the information about funding, so completed work on rudimentary API calls using the free versions of the paid APIs we will eventually use. Compared results with Assel as we both progressed.
+        * Happened to meet with an industry professional to discuss proper design techniques for databases in general
+    2. b) Metrics
+        * All systems are up to date and have properly run all the code we have so far so this was a complete success
+        * Helped create the idea of what the data collection would look like end to end. While Assel worked with more of an example of every stage of the pipeline, I worked solely on API calls at the highest level (which is used to find if locations exist).
+            * I measure this as a success because it took about 5 hours and it resulted in Assel and I having data to compare
+            * Additionally this plays into the information we got about funding, so for now knowing that free versions of the paid APIs we were planning on using can be considered a success as well.
+    3. c) Blockers
+        * This week the full creation of the database was not achieved as planned.
+            * This is primarily because at the start of the two week period we still did not know fully what data could be collected (both in general and in terms of consistency).
+            * Additionally having met with a professional who works with a large database, I became unsure if the plan for our database was optimal, so I determined my time was better spent moving forward with the collection pipeline while I discuss with Megan about the plans for the database moving forward and a potential switch from MySQL to PostgreSQL
+3. Plan for next two week
+    1. The main plan for the next two weeks is to assist Assel in flushing out the pipeline for collecting data. As soon as it works somewhat consistently then I can turn focus back onto the optimization of a database with Megan's help.
+
+
 ### Keifer Buss
 
 1.) My plans included:
