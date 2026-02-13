@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 import { submitFilters, submitFoodItem } from './api/client';
+import Hamburger from './Hamburger';
 
 
 function App() {
@@ -14,6 +13,7 @@ function App() {
   const [error, setError] = useState(null);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [distance, setDistance] = useState(0);
   const [price, setPrice] = useState(0);
 
@@ -95,15 +95,26 @@ function App() {
         </div>
       </aside>
 
+      <div className={`settingsBar ${settingsOpen ? "open" : ""}`}>
+        <button onClick={()=> setSettingsOpen(false)} 
+        className = "settings-close-button">
+          Back
+        </button>
+        <p style = {{padding: "1rem"}}>Settings</p>
+      </div>
+
       {/* Main content */}
-      <main className={`main ${sidebarOpen ? "shifted" : ""}`}>
-       {/* old button logic} <button onClick={() => setSidebarOpen(!sidebarOpen)} 
-        className={sidebarOpen ? "filters-back" : "filters-button"}>
-          {sidebarOpen ? "<- Filters" : "Filters"}
-        </button> */}
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} 
-        className="filters-button">
+      <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
+            ${settingsOpen ? "right-shifted" : ""}`}>
+        <button onClick={() => {setSidebarOpen(!sidebarOpen); 
+                setSettingsOpen(false);}} 
+                className="filters-button">
           Filters
+        </button>
+        <button onClick={() => {setSettingsOpen(!settingsOpen);
+                setSidebarOpen(false);}}
+                className="settings-button">
+          <Hamburger />
         </button>
 
         <form onSubmit={handleSubmit}>
@@ -115,7 +126,7 @@ function App() {
               onChange={handleChange}
             />
           </label>
-          <input type="submit" />
+          <input type="submit" /> {/* We can use value to change the title */}
         </form>
         {mytxt && <p>Food You Typed: {mytxt}</p>}
         {}
