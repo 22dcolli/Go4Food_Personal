@@ -36,6 +36,17 @@ Megan Rose
 3.) For the next two weeks, I plan to implement more keywords in the search bar via regex and capture the relevant subpatterns. Building from that, I plan on completing the scoring algorithm. If time permits, I would like to find a way to parse the sample data Daniel submitted and to research Assel's formatted data from the free Gemini trial. To put it bluntly, I plan to work on lots of regex and subpattern extraction.
 
 ### Ishita Patel
+1. Recap:
+  - The main plan was to work on a basic landing page and get started on some of the other UI pages if possible.
+2. Tasks Completed: 
+
+    A) Since the general idea was to work on the landing page, that was where I accomplished most of my tasks. I was able to add a search bar, a filters button that opens the filters side bar, back button associated with the filters side bar, an apply filters button, sliding bars for distance and price, a hamburger menu icon for the settings sidebar, and a back button associated with the settings side bar. The plan was to just implement those basic components, but I got carried away since I wanted things to look pretty, so I started engaging in the CSS to set our background color, add the food floating in the background as a wallpaper, changed the color and sizing of the search bar, and edited the style of the filter, hamburger icon, both back buttons, and the apply filters button to make them resemble our prototype. Some of the styling is accurate, and some will be adjusted a little more later as more components get added first as that takes a little more priority. I also started some research on components that we may need or use in the near future for the UI as well as some research on methods for page rendering without refresh as we will be needing that very shortly.
+
+    B) Meeting wise, I believe we have just met the one time this week for a short time to recap what we have done, but we all know our general roles and what needs to get done. Megan and I have been communicated a lot regarding pull requests as she has been working on connecting many of the buttons I have implemented to the backend to make sure the users inputs are recieved. For hours put in, I would estimate around 10 hours (could maybe be a little more), as some of that time was spent understanding React a little better and what was possible, and the rest go to implementation, styling (as trying to fiddle with CSS to get the desired appearance takes longer than expected), and logic adjustments, especially since I kept breaking the UI, creating deadzones, or logic decided not to be universal. The part that took the longest and caused the most frustration was the button logic strangely as trying to implement two side bars, where only one can be open at a time caused a lot of code readjustment and transition logic adjustment.
+
+    C) From status update 3, the portion of the task left incomplete from the goal set for these 2 weeks was to finish the basic landing page and although it is mostly complete, the icons/buttons on the side bar for the settings needs to be completed, which is a goal for this weekend. I started research into the possibility of adding icons, as linked text is not terrible difficult to implement, but the icons might take some research. I was unable to get that implemented because of the button logic as mentioned previosuly, because the original button logic for the side bar was causing issues when adding a second side bar, so creating new logic that still functioned as needed took some time as well as a busy week that didn't provide enough time to add the icons. Additionally, adding the CSS styling wasn't part of my intial plan, but I felt like looking at a landing page that looked closer to our goal provided more reassurance and a little bit more enjoyment when struggling through the button logic. That took some time away from finishing the landing page, but seeing how most of the componenets are placed, it feels like a worthwhile tradeoff!
+4. Next 2 Weeks:
+- Within the next 2 weeks, the goal is to most definitely finish the landing page, in terms of all the necessary components, and start progress on some of the other UI pages, preferrably the profile as that is where the dietary restrictions and allergen filters are located.
 
 ### Megan Rose
 
@@ -43,7 +54,7 @@ Megan Rose
 
 ### As a group:
 
-1. 
+1. There seem to be no changes or deviations from the plan currently as we seem to be pacing well towards the MVP.
 2. Confidence Levels:
 
    Assel: 4.5/5
