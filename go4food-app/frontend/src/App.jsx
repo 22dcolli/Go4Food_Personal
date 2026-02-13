@@ -95,18 +95,14 @@ function App() {
         </div>
       </aside>
 
-      <div className={`settingsBar ${settingsOpen ? "open" : ""}`}>
+      <aside className={`settingsBar ${settingsOpen ? "open" : ""}`}>
         <button onClick={()=> setSettingsOpen(false)} 
         className = "settings-close-button">
           Back
         </button>
         <p style = {{padding: "1rem"}}>Settings</p>
-      </div>
-
-      {/* Main content */}
-      <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
-            ${settingsOpen ? "right-shifted" : ""}`}>
-        <button onClick={() => {setSidebarOpen(!sidebarOpen); 
+      </aside>
+      <button onClick={() => {setSidebarOpen(!sidebarOpen); 
                 setSettingsOpen(false);}} 
                 className="filters-button">
           Filters
@@ -117,6 +113,9 @@ function App() {
           <Hamburger />
         </button>
 
+      {/* Main content */}
+      <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
+            ${settingsOpen ? "right-shifted" : ""}`}>
         <form onSubmit={handleSubmit}>
           <label>
             <input

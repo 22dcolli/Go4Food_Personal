@@ -18,20 +18,21 @@
 
 .app {
   display: flex;
+  overflow-x:hidden;
 }
 
 .main {
   flex: 1;
   position: relative;
-  transition: margin 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .main.left-shifted {
-  margin-right: 200px;
+  transform: translateX(-190px);
 }
 
 .main.right-shifted {
-  margin-left: 160px;
+  transform: translateX(130px);
 }
 
 /* Filters side bar styling */
