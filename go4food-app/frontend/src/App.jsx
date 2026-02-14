@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { submitFilters, submitFoodItem } from './api/client';
 import Hamburger from './Hamburger';
+import { FaUser } from 'react-icons/fa';
 
 
 function App() {
@@ -64,6 +65,10 @@ function App() {
   return (
     <div className="app">
       {/* Sidebar */}
+      <div style={{display: 'flex', alignItems: 'center'}}>
+        <FaUser size={24} style={{ marginRight: '0.5rem' }} />
+        <span>Profile</span>
+      </div>
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <button onClick={() => setSidebarOpen(false)} className="close-button">
           Back
