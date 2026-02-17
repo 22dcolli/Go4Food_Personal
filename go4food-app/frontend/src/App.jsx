@@ -2,6 +2,10 @@ import { useState } from 'react'
 import './App.css'
 import { submitFilters, submitFoodItem } from './api/client';
 import Hamburger from './Hamburger';
+import { FaUser } from 'react-icons/fa';
+import { FaHeart } from "react-icons/fa";
+import { FaTriangleExclamation } from "react-icons/fa6";
+import { FaEnvelope } from "react-icons/fa";
 
 
 function App() {
@@ -64,6 +68,8 @@ function App() {
   return (
     <div className="app">
       {/* Sidebar */}
+      <div style={{display: 'flex', alignItems: 'center'}}>
+      </div>
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <button onClick={() => setSidebarOpen(false)} className="close-button">
           Back
@@ -73,17 +79,17 @@ function App() {
         </button>
         <div className="slider-group">
           <label>
-            Within This Distance: {distance} miles
+            Within This Distance: {distance}{distance === 50 ? "+" : ""} miles
           </label>
           <input
             type="range"
             min="0"
-            max="100"
+            max="50"
             value={distance}
             onChange={(e) => setDistance(Number(e.target.value))}
           />
           <label>
-            Max Price: ${price} 
+            Max Price: ${price}{price === 100 ? "+" : ""}
           </label>
           <input
             type="range"
@@ -101,17 +107,21 @@ function App() {
           Back
         </button>
         <p style = {{padding: "1rem"}}>Settings</p>
+        <p> <FaUser /> Profile </p>
+        <p> <FaHeart /> Favorites </p>
+        <p> <FaTriangleExclamation /> Disclaimer </p>
+        <p> <FaEnvelope /> Contact Us </p>
       </aside>
       <button onClick={() => {setSidebarOpen(!sidebarOpen); 
                 setSettingsOpen(false);}} 
                 className="filters-button">
           Filters
-        </button>
-        <button onClick={() => {setSettingsOpen(!settingsOpen);
-                setSidebarOpen(false);}}
-                className="settings-button">
-          <Hamburger />
-        </button>
+      </button>
+      <button onClick={() => {setSettingsOpen(!settingsOpen);
+              setSidebarOpen(false);}}
+              className="settings-button">
+        <Hamburger />
+      </button>
 
       {/* Main content */}
       <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
