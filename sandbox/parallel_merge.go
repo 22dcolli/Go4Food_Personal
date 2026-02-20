@@ -18,7 +18,7 @@
 
 // NOTE: To run everything in backend, do "go run *.go" in the terminal at CWD
 
-package main
+package sandbox
 
 import (
 	"fmt"
