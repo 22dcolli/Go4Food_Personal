@@ -2,7 +2,7 @@
    search.go
 
    Contributors: Keifer Buss
-   Last modified: 16 Feb 2026
+   Last modified: 21 Feb 2026
 
    TODO:
    - Implement pseudocode (so like everything)
@@ -10,26 +10,42 @@
    References:
    - https://pkg.go.dev/strings
    - https://pkg.go.dev/regexp
+   - https://pkg.go.dev/time#Time.Format
    - https://go.dev/tour/moretypes/1
+   - https://go.dev/doc/tutorial/database-access
    - https://regex101.com
 */
 
-package sandbox
+package main
 
 import (
+	"fmt"
+	"math"
 	"regexp"
 	"strings"
+	"time"
 )
+
+//var *db/
 
 type FoodEntry struct {
 	name, restaurant string   // "hamburger" "chicken alfredo"
 	link             string   // "https://www.whatever.com"
 	rating           uint8    // "50" goes to "5.0", "32" to "3.2" etc
+	time_open        uint16   // Ranges from 0-1439 minutes, corresponding to 00:00 to 23:59
+	time_close       uint16   // Same with time open
 	score            uint16   // to sort
 	calories         uint16   // i seriously doubt any item has >65535 calories
 	price            uint32   // in terms of cents, can be truncated down
 	distance         float32  // may need conversion metric?
 	warnings         []string // allergens, dietary restrictions, etc
+}
+
+func main() {
+	var t = time.Now()
+	println("My time is " + t.Format(time.TimeOnly))
+	println("Hours: " + fmt.Sprint(t.Hour()) + "; Minutes: " + fmt.Sprint(t.Minute()))
+	println("Total number of minutes: " + fmt.Sprint(60*t.Hour()+t.Minute()))
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -95,7 +111,7 @@ func get_weights(input_text string) [5]uint8 {
 	// proximity, ratings, time, price, calories
 	// But we haven't received funding for it yet/plugged APIs yet, so we'll use regex here
 
-	scores := [5]uint8{0, 0, 0, 0, 0}
+	scores := [5]uint8{1, 0, 0, 0, 0}
 
 	return scores
 }
@@ -124,5 +140,23 @@ func dietary_restrictions(entries *[]FoodEntry, restrictions *[]string) {
 
 func get_score(entry FoodEntry, weights *[5]uint8) uint16 {
 	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
+	var score float32 = 0
+	score += 100 / float32(entry.distance) * float32(weights[0])
+	score += 100 * (float32(entry.rating) / 50) * float32(weights[1])
+	if entry.time_close != entry.time_open {
+		var t = time.Now() // Multiple time.now calls may result in different values
+		var min uint16 = uint16(t.Minute() + 60*t.Hour())
+		// Need to think about this if condition
+		if entry.time_close < min && min < entry.time_open+1440 {
+			// like whatever
+		} else {
+			// whatever 2
+		}
+	} else {
+		score += 100
+	}
+	var food_ave uint16 = 0 // ?
+	// Logistic function for calories
+	score += 100 * float32(1/(1+(4/float64(food_ave))*math.Exp(float64(entry.calories-food_ave)))) * float32(weights[4])
 	return 0
 }

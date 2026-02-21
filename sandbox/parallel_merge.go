@@ -18,21 +18,12 @@
 
 // NOTE: To run everything in backend, do "go run *.go" in the terminal at CWD
 
-package sandbox
+package main
 
 import (
 	"fmt"
 	"sync"
 )
-
-func main() {
-	fmt.Println("Hello, world!")
-	toSort := []uint8{8, 7, 6, 5, 50, 25, 18, 4, 3, 2, 1, 27, 3, 0, 10, 9, 37}
-	parallel_merge(&toSort)
-	// Go is 0-indexed
-	fmt.Printf("Sorted list: %v\n", toSort)
-	//parallel_merge(&toSort)
-}
 
 // Planned parallel merge-sort algorithm, basic testing involved while I figure this out
 func parallel_merge(slice *[]uint8) {
