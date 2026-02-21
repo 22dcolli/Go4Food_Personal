@@ -1,6 +1,8 @@
 package routes
 
 import (
+	"database/sql"
+	"fmt"
 	"log"
 	"net/http"
 
@@ -10,7 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func SetupRoutes(router *gin.Engine) {
+func SetupRoutes(router *gin.Engine, db *sql.DB) {
 
 	router.Use(cors.Default())
 
@@ -34,15 +36,20 @@ func SetupRoutes(router *gin.Engine) {
 			return
 		}
 
-		// Future -- get item to parse what the user is looking for, query database, and return results
 		log.Printf("Received food item: %s", req.Item)
 
-		// Just telling us the item was recieved by the backend
-		resp := models.FoodResponse{
-			Message: "Food item submitted successfully",
-			Item:    req.Item,
+		// Call the userItemByName function to get items from database that match the user's input
+		items, err := userItemByName(req.Item, db)
+		if err != nil {
+			log.Printf("Error querying database: %v", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to query database"})
+			return
 		}
-		c.JSON(http.StatusOK, resp)
+		c.JSON(http.StatusOK, gin.H{
+			"item":    req.Item,
+			"results": items,
+			"count":   len(items),
+		})
 	})
 
 	// Submitted filter endpoint
@@ -64,4 +71,32 @@ func SetupRoutes(router *gin.Engine) {
 		c.JSON(http.StatusOK, resp)
 
 	})
+}
+
+// Function to query the database for menu items that match the user's input
+func userItemByName(name string, db *sql.DB) ([]models.MenuItem, error) {
+
+	var items []models.MenuItem
+
+	// Query the database for items that match
+	rows, err := db.Query("SELECT id, restaurant_id, item_name, COALESCE(price, ''), COALESCE(description, '') FROM Menu_Items WHERE item_name LIKE ?", "%"+name+"%")
+	if err != nil {
+		return nil, fmt.Errorf("userItemByName %q: %v", name, err)
+	}
+	defer rows.Close()
+
+	// Go through results and add them to the list of items
+	for rows.Next() {
+		var item models.MenuItem
+		if err := rows.Scan(&item.ID, &item.RestaurantID, &item.ItemName, &item.Price, &item.Description); err != nil {
+			return nil, fmt.Errorf("userItemByName %q: %v", name, err)
+		}
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("userItemByName %q: %v", name, err)
+	}
+
+	// Return the list of items and any error that occurred
+	return items, nil
 }

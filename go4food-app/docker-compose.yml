@@ -1,6 +1,3 @@
-#https://www.geeksforgeeks.org/devops/docker-compose/
-# Added some extra code to help with live reloading of frontend
-
 services:
   backend:
     build: ./backend
@@ -8,6 +5,12 @@ services:
       - "8080:8080"
     environment:
       - PORT=8080
+      - DBUSER=${DBUSER}
+      - DBPASS=${DBPASS}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+    # Start mysql, backend uses this service
+    depends_on:
+      - mysql
 
   frontend:
     build: ./frontend
@@ -20,4 +23,19 @@ services:
       - /app/node_modules
     depends_on:
       - backend
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # This will run the SQL scripts to initialize the database
+      - ./database/go4food_schema.sql:/docker-entrypoint-initdb.d/init.sql
+# This volume will keep the MySQL data persistent even if the container is removed
+volumes:
+  mysql-data:
 
