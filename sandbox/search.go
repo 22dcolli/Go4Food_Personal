@@ -5,15 +5,20 @@
    Last modified: 21 Feb 2026
 
    TODO:
-   - Implement pseudocode (so like everything)
+   - Implement time, calories, pricing scoring
+   - Implement sorting of foodentries
+   - Implement weighting coefficients using regex
+   - Capture appropriate regex matches
 
    References:
    - https://pkg.go.dev/strings
    - https://pkg.go.dev/regexp
    - https://pkg.go.dev/time#Time.Format
+   - https://pkg.go.dev/slices#DeleteFunc
    - https://go.dev/tour/moretypes/1
    - https://go.dev/doc/tutorial/database-access
    - https://regex101.com
+   - https://www.alexedwards.net/blog/an-introduction-to-packages-imports-and-modules
 */
 
 package main
@@ -21,12 +26,22 @@ package main
 import (
 	"fmt"
 	"math"
+	"models/models"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 )
 
-//var *db/
+// var *db/
+const parameters = 5
+
+var filters = models.FilterResponse{
+	Message:  "Working",
+	Distance: 5.0,
+	Price:    12.34,
+}
+var allergens []string
 
 type FoodEntry struct {
 	name, restaurant string   // "hamburger" "chicken alfredo"
@@ -34,10 +49,10 @@ type FoodEntry struct {
 	rating           uint8    // "50" goes to "5.0", "32" to "3.2" etc
 	time_open        uint16   // Ranges from 0-1439 minutes, corresponding to 00:00 to 23:59
 	time_close       uint16   // Same with time open
-	score            uint16   // to sort
 	calories         uint16   // i seriously doubt any item has >65535 calories
 	price            uint32   // in terms of cents, can be truncated down
-	distance         float32  // may need conversion metric?
+	score            float32  // to sort
+	distance         float64  // may need conversion metric?
 	warnings         []string // allergens, dietary restrictions, etc
 }
 
@@ -50,25 +65,28 @@ func main() {
 
 // Obtains a sorted list of entries based on what the user searches for
 func search(input_text string) {
-	format(input_text)
+	// Validates and formats the string for security and easier parsing
+	input_text = strings.ToValidUTF8(input_text, "")
+	input_text = strings.ToLower(input_text)
 	// Pseudo code:
-	// - Get filters (Requires state of filters in frontend (i.e., need frontend call))
+
 	// - Get database data (Requires database implementation)
 	// - One database Query for in-memory list (RAM access vs. database query)
 	entries := []FoodEntry{}
 
 	// - Get allergens (by profile data or search query)
-	allergens := get_allergens(input_text)
+	allergens = get_allergens(input_text)
 
 	// - Exclude results based off filters, allergens
-	dietary_restrictions(&entries, &allergens)
+	entries = slices.DeleteFunc(entries, filter)
+	entries = slices.DeleteFunc(entries, dietary_restrictions)
 
 	// - Get scoring weights by parsing search terms
 	score_weights := get_weights(input_text)
 
 	// - Score the rest of entries
 	for i := range entries {
-		entries[i].score = get_score(entries[i], &score_weights)
+		entries[i].score = get_scores(entries[i], &score_weights)
 	}
 
 	// - Sort entries by score by parallel mergesorting or ORDER BY clause (may require benchmarking)
@@ -94,25 +112,24 @@ func search(input_text string) {
 // "cheap fast food"
 // "fancy restaurant within 10 miles"
 // "allergic to peanuts"
-func parse(input_text string) {
+// probably useless now but ill keep the examples
+/* func parse(input_text string) {
 	format(input_text)
-}
-
-// Validates and formats the string for security and easier parsing
-func format(input_text string) {
-	input_text = strings.ToValidUTF8(input_text, "")
-	input_text = strings.ToLower(input_text)
-}
+} */
 
 // Creates scoring weights based off of search parsing (using regex for now).
 // ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
-func get_weights(input_text string) [5]uint8 {
+func get_weights(input_text string) [parameters]uint8 {
 	// Ideally, we would want machine learning to determine strength of score based on:
 	// proximity, ratings, time, price, calories
 	// But we haven't received funding for it yet/plugged APIs yet, so we'll use regex here
 
-	scores := [5]uint8{1, 0, 0, 0, 0}
+	scores := [parameters]uint8{0, 0, 0, 0, 0}
 
+	// If nothing found, set default to distance
+	if sum(&scores) == 0 {
+		scores[0] = 1
+	}
 	return scores
 }
 
@@ -133,30 +150,91 @@ func get_allergens(input_text string) []string {
 	return alist
 }
 
-func dietary_restrictions(entries *[]FoodEntry, restrictions *[]string) {
-	// removes foodentry from list depending on if allergens
-	// or dietary restrictions collected are found in each food entry
-}
-
-func get_score(entry FoodEntry, weights *[5]uint8) uint16 {
+// Gets the score of one foodentry; dependent on scoring coefficients
+func get_scores(entry FoodEntry, weights *[parameters]uint8) float32 {
 	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
 	var score float32 = 0
-	score += 100 / float32(entry.distance) * float32(weights[0])
-	score += 100 * (float32(entry.rating) / 50) * float32(weights[1])
-	if entry.time_close != entry.time_open {
-		var t = time.Now() // Multiple time.now calls may result in different values
-		var min uint16 = uint16(t.Minute() + 60*t.Hour())
-		// Need to think about this if condition
-		if entry.time_close < min && min < entry.time_open+1440 {
-			// like whatever
-		} else {
-			// whatever 2
-		}
-	} else {
-		score += 100
+	// Distance scoring calculation
+	// sum (weights = 0) - default to minimal distance if no scoring coefficients found
+
+	if weights[0] != 0 || sum(weights) == 0 {
+		score += 100 / float32(entry.distance) * float32(weights[0])
 	}
-	var food_ave uint16 = 0 // ?
-	// Logistic function for calories
-	score += 100 * float32(1/(1+(4/float64(food_ave))*math.Exp(float64(entry.calories-food_ave)))) * float32(weights[4])
+
+	// Ratings calculation
+	if weights[1] != 0 {
+		score += 100 * (float32(entry.rating) / 50) * float32(weights[1])
+	}
+
+	// Time calculation
+	if weights[2] != 0 {
+		// Check if 24-hour open -- if open 24h, don't need to calculate time before closing and/or opening
+		if entry.time_close != entry.time_open {
+			var t = time.Now() // Multiple time.now calls may result in different values
+			var min uint16 = uint16(t.Minute() + 60*t.Hour())
+			// Need to think about this if condition
+			// TODO: Consider score for teme
+			// 0 - just closed, time until open?
+			// 100 - just opened, time until close?
+			min += 1
+		} else {
+			score += 100
+		}
+	}
+
+	// Price calculation
+	if weights[3] != 0 {
+		// Might determine logistic model for calories - see process below
+	}
+
+	// Calorie calculation
+	if weights[4] != 0 {
+		// Logistic function for calories
+		// TODO:
+		// Obtain sample points
+		/*
+			create list samples
+			append calorie counts to samples
+			get median and third quartile of samples
+			obtain linear constants of logistic function using sample median and third quartile points
+			plug constants into linear function, use for
+			(These should be calculated after all entries are excluded and scoring weights have been added
+			- we dont need to do this work if weighting coefficient is 0)
+		*/
+		var a = float64(4)       // placeholder val
+		var cal_med uint16 = 500 // placeholder val
+		score += 100 * float32(1/(1+(a/float64(cal_med))*math.Exp(float64(entry.calories-cal_med)))) * float32(weights[4])
+	}
+
 	return 0
 }
+
+// Definitely a better way to do this -- I'll look at documentation later
+func sum(mylist *[parameters]uint8) uint16 {
+	var s uint16 = 0
+	for i := range mylist {
+		s += uint16(i)
+	}
+	return s
+}
+
+// DeleteFunc functions //
+func filter(e FoodEntry) bool {
+	// Template for filters to connect from frontend
+	if filters.Distance != 0 && e.distance < filters.Distance {
+		return true
+	}
+	if filters.Price != 0 && e.price < uint32(filters.Price) {
+		return true
+	}
+
+	return false
+}
+
+func dietary_restrictions(e FoodEntry) bool {
+	// removes foodentry from list depending on if allergens
+	// or dietary restrictions collected are found in each food entry
+	return false
+}
+
+// // // // // // // // //

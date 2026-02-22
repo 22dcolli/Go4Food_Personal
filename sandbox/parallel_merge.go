@@ -26,7 +26,7 @@ import (
 )
 
 // Planned parallel merge-sort algorithm, basic testing involved while I figure this out
-func parallel_merge(slice *[]uint8) {
+func parallel_merge(slice *[]FoodEntry) {
 	/* The initial idea is to keep one master thread that controls all the other threads.
 	While it would be easy to implement a thread per recursive call, it would also create
 	way too many threads waiting on each other. This will involve an iterative approach
@@ -98,7 +98,7 @@ func tsays(val int) {
 }
 
 // Reused from merge.go; recursive cases aren't used
-func tmerge(slice *[]uint8, left uint8, center uint8, right uint8) {
+func tmerge(slice *[]FoodEntry, left uint8, center uint8, right uint8) {
 	fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
 	var length uint8 = (right - left + 1)
 
@@ -106,7 +106,7 @@ func tmerge(slice *[]uint8, left uint8, center uint8, right uint8) {
 	if (length) <= 1 {
 		return
 	} else if (length) == 2 {
-		if (*slice)[left] > (*slice)[right] {
+		if (*slice)[left].score > (*slice)[right].score {
 			(*slice)[left], (*slice)[right] = (*slice)[right], (*slice)[left]
 		}
 		//fmt.Printf("New list: %v\n", (*slice))
@@ -116,10 +116,10 @@ func tmerge(slice *[]uint8, left uint8, center uint8, right uint8) {
 	// Merging sorted halves together
 	var leftIter uint8 = left
 	var rightIter uint8 = center + 1
-	newlist := []uint8{}
+	newlist := []FoodEntry{}
 	for leftIter <= center {
 		// Go evalutates the LHS first so no need to worry about OOB error in RHS
-		if rightIter > right || (*slice)[leftIter] < (*slice)[rightIter] {
+		if rightIter > right || (*slice)[leftIter].score < (*slice)[rightIter].score {
 			newlist = append(newlist, (*slice)[leftIter])
 			leftIter++
 		} else {
