@@ -47,6 +47,15 @@ type UserAllergy struct {
 	AllergenName string `json:"allergen_name"`
 }
 
+type CreateUserRequest struct {
+	Email        string  `json:"email" binding:"required"`
+	PasswordHash string  `json:"password"`
+	FirstName    string  `json:"first_name"`
+	LastName     string  `json:"last_name"`
+	LastKnownLat float64 `json:"last_known_lat"`
+	LastKnownLon float64 `json:"last_known_lon"`
+}
+
 type Restaurant struct {
 	ID            int     `json:"id"`
 	PlaceID       string  `json:"place_id"`
