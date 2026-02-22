@@ -2,6 +2,12 @@ package models
 
 // Request and response models for the API
 
+type RestaurantRequestParameters struct {
+	SearchString string
+	Distance     float64
+	Price        float64
+}
+
 type FoodItemRequest struct {
 	Item string `json:"item" binding:"required"`
 }

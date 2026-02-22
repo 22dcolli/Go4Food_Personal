@@ -15,7 +15,7 @@ function SettingsSidebar({settingsOpen, setSettingsOpen}) {
       <p> <FaHeart /> Favorites</p>
       <p> <FaTriangleExclamation /> Disclaimer</p>
       <p> <FaEnvelope /> Contact Us</p>
-    </aside>
+    </aside> 
   );
 }
 
