@@ -6,7 +6,13 @@ import (
 	"fmt"
 )
 
+// Following functions are for user related database queries
+
+// Queries the database to create a user with the information in request with selected db connection
+// Returns the created user via the a pointer to the user struct and any error that occurs
 func CreateUser(db *sql.DB, req models.CreateUserRequest) (*models.User, error) {
+
+	// Adds new user to database by executing an insert statement with info from the request
 	result, err := db.Exec(
 		`INSERT INTO Users (email, password_hash, first_name, last_name, last_known_lat, last_known_lon) 
 		VALUES (?, ?, ?, ?, ?, ?)`,
@@ -17,23 +23,32 @@ func CreateUser(db *sql.DB, req models.CreateUserRequest) (*models.User, error) 
 		return nil, fmt.Errorf("CreateUser: %v", err)
 	}
 
+	// Get the generated ID of the new user
 	id, err := result.LastInsertId()
 	if err != nil {
 		return nil, fmt.Errorf("CreateUser: %v", err)
 	}
 
+	// Return the created user by calling function to get user by ID
 	return GetUserByID(db, id)
 
 }
 
+// Queries the database to get all users, takes in db connection
+// Returns list of users and if any errors
 func GetAllUsers(db *sql.DB) ([]models.User, error) {
+
+	// Get all users
 	rows, err := db.Query("SELECT id, email, password_hash, first_name, last_name, last_known_lat, last_known_lon, created_at FROM Users")
 	if err != nil {
 		return nil, fmt.Errorf("GetAllUsers: %v", err)
 	}
+	// Close connection to database when done with query
 	defer rows.Close()
 
+	// Initialize list of users, each user is a struct from model of User
 	var users []models.User
+	// Go through each row and append to the list of users
 	for rows.Next() {
 		var user models.User
 		if err := rows.Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FirstName, &user.LastName, &user.LastKnownLat, &user.LastKnownLon, &user.CreatedAt); err != nil {
@@ -45,11 +60,17 @@ func GetAllUsers(db *sql.DB) ([]models.User, error) {
 		return nil, fmt.Errorf("GetAllUsers: %v", err)
 	}
 
+	// Return list of users
 	return users, nil
 }
 
+// Queries the database to get a user by their ID, takes in db connection and the ID of the user to get
+// Returns the user by a pointer to the User struct and any errors
 func GetUserByID(db *sql.DB, id int64) (*models.User, error) {
+	// The user will be in the form of the User struct
 	var user models.User
+
+	// Query for the selected user by ID, when found put result in the user struct
 	err := db.QueryRow("SELECT id, email, password_hash, first_name, last_name, last_known_lat, last_known_lon, created_at FROM Users WHERE id = ?", id).
 		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FirstName, &user.LastName, &user.LastKnownLat, &user.LastKnownLon, &user.CreatedAt)
 	if err != nil {
@@ -58,19 +79,27 @@ func GetUserByID(db *sql.DB, id int64) (*models.User, error) {
 		}
 		return nil, fmt.Errorf("GetUserByID: %v", err)
 	}
+
+	// Return the user
 	return &user, nil
 }
 
+// Queries the database to update a user by their ID
+// Takes in the db connection, the ID, and the requested change of information
+// Returns the updated user by a pointer to the User struct and errors
 func UpdateUser(db *sql.DB, id int64, req models.CreateUserRequest) (*models.User, error) {
+	// Get the selected user by ID, ensuring they exist before querying the database to update
 	existingUser, err := GetUserByID(db, id)
 	if err != nil {
 		return nil, fmt.Errorf("UpdateUser: %v", err)
 	}
 
+	// If the user is not in database
 	if existingUser == nil {
 		return nil, fmt.Errorf("UpdateUser: user with id %d not found", id)
 	}
 
+	// Update the user by executing an update statement with the new information
 	_, err = db.Exec(
 		`UPDATE Users SET email = ?, password_hash = ?, first_name = ?, last_name = ?, last_known_lat = ?, last_known_lon = ? WHERE id = ?`,
 		req.Email, req.PasswordHash, req.FirstName, req.LastName, req.LastKnownLat, req.LastKnownLon, id,
@@ -80,19 +109,24 @@ func UpdateUser(db *sql.DB, id int64, req models.CreateUserRequest) (*models.Use
 		return nil, fmt.Errorf("UpdateUser: %v", err)
 	}
 
+	// Return the updated user
 	return GetUserByID(db, id)
 }
 
+// Queries the database to delete a user by selected ID, takes db connection and id
 func DeleteUser(db *sql.DB, id int64) error {
+	// Query the database to delete the user by ID
 	result, err := db.Exec("DELETE FROM Users WHERE id = ?", id)
 	if err != nil {
 		return fmt.Errorf("DeleteUser: %v", err)
 	}
 
+	// Check if the rows were affected, so if a user was actually deleted
 	n, err := result.RowsAffected()
 	if err != nil {
 		return fmt.Errorf("DeleteUser: %v", err)
 	}
+	// User was not found, since no row was deleted with the given ID
 	if n == 0 {
 		return fmt.Errorf("DeleteUser: user with id %d not found", id)
 	}
