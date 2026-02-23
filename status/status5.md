@@ -18,15 +18,6 @@ Megan Rose
 ### Ishita Patel
 
 ### Megan Rose
-1. 
-2. 
-    a.) 
-   
-    b.) 
-   
-    c.)  
-
-3. 
 
 
 ### As a group:
