@@ -26,17 +26,6 @@ a:hover {
 button {
   background-color: #8ec3dc;
 }
-body::before {
-  content: ""; 
-  position: fixed;
-  inset: 0;
-
-  background-image: url("./Food-Wallpaper.png");
-  background-size: cover;
-  background-position: center;
-  pointer-events: none;
-  opacity: 0.25;      
-}
 
 input:focus {
   outline: none;

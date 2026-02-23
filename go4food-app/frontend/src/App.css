@@ -41,6 +41,18 @@ input:focus::placeholder {
   right: 26%;
 }
 
+.homePage::before {
+  content: ""; 
+  position: fixed;
+  inset: 0;
+
+  background-image: url("./Food-Wallpaper.png");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  opacity: 0.25;      
+}
+
 .homePage {
   display: flex;
   overflow-x:hidden;
