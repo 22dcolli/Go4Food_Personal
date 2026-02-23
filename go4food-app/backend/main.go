@@ -63,6 +63,9 @@ func main() {
 	// Setup the routes
 	routes.SetupRoutes(router, db)
 
+	// Setup profile routes
+	routes.SetupProfileRoutes(router, db)
+
 	log.Printf("Starting server on port %s", port)
 	log.Fatal(http.ListenAndServe(":"+port, router))
 }
