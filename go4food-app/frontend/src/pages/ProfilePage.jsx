@@ -7,11 +7,13 @@ import { useState } from 'react';
 function ProfilePage() {
     const [filters, setFilters] = useState({});
 
+    {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
         const { name, checked } = e.target;
         setFilters((prev) => ({...prev, [name]: checked}));
     };
 
+    {/*This is used to display the selected filters, will remove later*/}
     const selectedItems = Object.keys(filters).filter(
         (key) => filters[key]
     );
@@ -22,6 +24,7 @@ function ProfilePage() {
             <Link to="/home">Go to Home</Link>
             <div className ="checkbox-section">
                 <div className ="checkbox-container">
+                    <h3>Dietary Restrictions: </h3>
                     <label>
                         <input
                             type="checkbox"
@@ -51,6 +54,118 @@ function ProfilePage() {
                         />
                         Vegan
                     </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="LactoseIntolerant"
+                        checked={filters.LactoseIntolerant}
+                        onChange={handleChange}
+                        />
+                        Lactose Intolerant
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="GlutenFree"
+                        checked={filters.GlutenFree}
+                        onChange={handleChange}
+                        />
+                        Gluten Free
+                    </label>
+
+                    <h3>Allergens: </h3>
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Peanut"
+                        checked={filters.Peanut}
+                        onChange={handleChange}
+                        />
+                        No Peanuts
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="TreeNut"
+                        checked={filters.TreeNut}
+                        onChange={handleChange}
+                        />
+                        No Tree Nuts
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Fish"
+                        checked={filters.Fish}
+                        onChange={handleChange}
+                        />
+                        No Fish
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Shellfish"
+                        checked={filters.Shellfish}
+                        onChange={handleChange}
+                        />
+                        No Shellfish
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Seasame"
+                        checked={filters.Seasame}
+                        onChange={handleChange}
+                        />
+                        No Seasame
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Milk"
+                        checked={filters.Milk}
+                        onChange={handleChange}
+                        />
+                        No Milk
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Eggs"
+                        checked={filters.Eggs}
+                        onChange={handleChange}
+                        />
+                        No Eggs
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Soybeans"
+                        checked={filters.Soybeans}
+                        onChange={handleChange}
+                        />
+                        No Soybeans
+                    </label>
+
+                    <label>
+                        <input
+                        type="checkbox"
+                        name="Wheat"
+                        checked={filters.Wheat}
+                        onChange={handleChange}
+                        />
+                        No Wheat
+                    </label>
+                       
                 </div>
             </div>
             {/*Used to display selection, will remove later*/}
