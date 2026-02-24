@@ -4,6 +4,7 @@ import '../App.css'
 import { submitFilters, submitFoodItem } from '../api/client';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
+import { FaArrowCircleUp } from "react-icons/fa";
 
 
 function HomePage() {
@@ -64,7 +65,7 @@ function HomePage() {
     }
   }
   return (
-    <div className="app">
+    <div className="homePage">
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <button onClick={() => setSidebarOpen(false)} className="close-button">
@@ -115,17 +116,23 @@ function HomePage() {
       {/* Main content */}
       <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
             ${settingsOpen ? "right-shifted" : ""}`}>
-        <form onSubmit={handleSubmit}>
-          <label>
-            <input
-              className="bar"
-              type="text"
-              value={item}
-              onChange={handleChange}
-            />
-          </label>
-          <input type="submit" /> {/* We can use value to change the title */}
-        </form>
+        <div className = "search-container">
+          <form onSubmit={handleSubmit}>
+            <label>
+              <input
+                className="bar"
+                type="text"
+                value={item}
+                onChange={handleChange}
+                placeholder = "Ex. Cheapest Milkshake Near Me..."
+              />
+            </label>
+            <button type="submit" className ="submit-button">
+              <FaArrowCircleUp  className = "arrow-icon"/>
+            </button>
+          </form>
+        </div>
+        
         {mytxt && <p>Food You Typed: {mytxt}</p>}
         {}
         {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
