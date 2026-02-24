@@ -2,10 +2,13 @@
 import { Link } from 'react-router-dom';
 import './ProfilePage.css';
 import { useState } from 'react';
+import SettingsSidebar from '../components/SettingsSidebar';
+import Hamburger from '../components/Hamburger';
 
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
+    const [settingsOpen, setSettingsOpen] = useState(false);
 
     {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
@@ -20,11 +23,19 @@ function ProfilePage() {
 
     return (
         <div className ="profilePage">
-            <h1>Profile Page</h1>
-            <Link to="/home">Go to Home</Link>
+            <h1 className = "profileGap">Profile Page</h1>
+            <SettingsSidebar
+                settingsOpen={settingsOpen}
+                setSettingsOpen={setSettingsOpen}
+                iconOption = "Finder"
+            />
+            <button onClick={() => {setSettingsOpen(!settingsOpen)}}
+                className="settings-button">
+                <Hamburger />
+            </button>
             <div className ="checkbox-section">
                 <div className ="checkbox-container">
-                    <h3>Dietary Restrictions: </h3>
+                    <h3 className ="gapReduce">Dietary Restrictions: </h3>
                     <label>
                         <input
                             type="checkbox"
@@ -75,7 +86,7 @@ function ProfilePage() {
                         Gluten Free
                     </label>
 
-                    <h3>Allergens: </h3>
+                    <h3 className ="gapReduce">Allergens: </h3>
                     <label>
                         <input
                         type="checkbox"
@@ -146,7 +157,7 @@ function ProfilePage() {
                         No Eggs
                     </label>
 
-                    <label>
+                    <label className ="boldText">
                         <input
                         type="checkbox"
                         name="Soybeans"
