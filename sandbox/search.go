@@ -2,7 +2,7 @@
    search.go
 
    Contributors: Keifer Buss
-   Last modified: 21 Feb 2026
+   Last modified: 25 Feb 2026
 
    TODO:
    - Implement time, calories, pricing scoring
@@ -10,15 +10,22 @@
    - Implement weighting coefficients using regex
    - Capture appropriate regex matches
 
-   References:
+   REFERENCES
+   Packages
    - https://pkg.go.dev/strings
    - https://pkg.go.dev/regexp
    - https://pkg.go.dev/time#Time.Format
    - https://pkg.go.dev/slices#DeleteFunc
+
+   Misc
    - https://go.dev/tour/moretypes/1
    - https://go.dev/doc/tutorial/database-access
    - https://regex101.com
    - https://www.alexedwards.net/blog/an-introduction-to-packages-imports-and-modules
+
+   Health
+   - https://www.who.int/docs/default-source/wpro---documents/posters/food-safety/dietary-restrictions-infographic---digital---english-wpro.pdf?sfvrsn=5b52bc9f_3
+   - https://www.healthline.com/nutrition/most-common-dietary-restrictions
 */
 
 package main
@@ -34,7 +41,7 @@ import (
 )
 
 // var *db/
-const parameters = 5
+const parameters = 6
 
 var filters = models.FilterResponse{
 	Message:  "Working",
@@ -57,10 +64,8 @@ type FoodEntry struct {
 }
 
 func main() {
-	var t = time.Now()
-	println("My time is " + t.Format(time.TimeOnly))
-	println("Hours: " + fmt.Sprint(t.Hour()) + "; Minutes: " + fmt.Sprint(t.Minute()))
-	println("Total number of minutes: " + fmt.Sprint(60*t.Hour()+t.Minute()))
+	get_allergens("vegetarian vegan no yolk halal no eggs dairy-free intolerance to eggs no dairy or eggs lactose kosher keto no fish intolerant" +
+		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts")
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -103,28 +108,68 @@ func search(input_text string) {
 	// But what happens when filters are reapplied?
 }
 
-// Parses what the user actually wants from the search bar.
-// Examples on what the user could type in:
-// "Best ice cream near me"
-// "lactose-free milkshake"
-// "\(whatever the escape seq is for quotes) DROP TABLE IF EXISTS RESTAURANTS"
-// "chicken alfredo"
-// "cheap fast food"
-// "fancy restaurant within 10 miles"
-// "allergic to peanuts"
-// probably useless now but ill keep the examples
-/* func parse(input_text string) {
-	format(input_text)
-} */
-
 // Creates scoring weights based off of search parsing (using regex for now).
 // ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
 func get_weights(input_text string) [parameters]uint8 {
 	// Ideally, we would want machine learning to determine strength of score based on:
-	// proximity, ratings, time, price, calories
+	// proximity, ratings, time until closing, time open, price, calories
 	// But we haven't received funding for it yet/plugged APIs yet, so we'll use regex here
 
-	scores := [parameters]uint8{0, 0, 0, 0, 0}
+	// Examples on what the user could type in:
+	// "Best ice cream near me"
+	// "lactose-free milkshake"
+	// "\(whatever the escape seq is for quotes) DROP TABLE IF EXISTS RESTAURANTS"
+	// "chicken alfredo"
+	// "cheap fast food"
+	// "fancy restaurant within 10 miles"
+	// "allergic to peanuts"
+	// probably useless now but ill keep the examples
+
+	scores := [parameters]uint8{0, 0, 0, 0, 0, 0}
+	//https://regex101.com/r/pncQRY/1
+
+	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
+	// TODO: Find
+	// Distance ascending
+	var re = regexp.MustCompile(`(near|close\s+to)\s+me|(near|close)by`)
+	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Ratings ascending
+	re = regexp.MustCompile(`(best|greatest|highest)\s+(rated|reviewed)`)
+	fmt.Printf("Ratings ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Time until closing ascending
+	// What is meant by time? Longest open or time until close/open? might add another parameter
+	re = regexp.MustCompile(`clos(es|ing)\s+(soon|short(ly)?|early)`)
+	fmt.Printf("Time until closing ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Time until closing descending
+	re = regexp.MustCompile(``)
+	fmt.Printf("Time until closing descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Open time ascending
+	re = regexp.MustCompile(`exclusive`)
+	fmt.Printf("Open time ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Open time descending
+	re = regexp.MustCompile(``)
+	fmt.Printf("Open time descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Price ascending
+	re = regexp.MustCompile(``)
+	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Price descending
+	re = regexp.MustCompile(``)
+	fmt.Printf("Price descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Calories ascending
+	re = regexp.MustCompile(`(non?|small|low)(-|\s+)calori(c|es?)|slim(ming)?`)
+	fmt.Printf("Calories ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Calories descending
+	re = regexp.MustCompile(`(great|high)(-|\s+)calori(c|es?)|fatty|fattening`)
+	fmt.Printf("Calories descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// If nothing found, set default to distance
 	if sum(&scores) == 0 {
@@ -138,11 +183,18 @@ func get_weights(input_text string) [parameters]uint8 {
 func get_allergens(input_text string) []string {
 	alist := []string{}
 	// This should probably be separated for easier substring access but this is a later thing
-	var re = regexp.MustCompile(`(no\s+(\S+)(\s+or\s+(\S+))*)|(allerg(ic|y)\s+to\s+(\S+))|(\S+\s+allergy)|(\S+(-|\s+)intolerant)`)
-	re.FindAllStringSubmatch(input_text, 1)
-	// re.MatchString(input_text)
-	// https://regex101.com/r/1rnQiY/1
-	// (no\s+(\S+)(\s+or\s+(\S+))*)|(allerg(ic|y)\s+to\s+(\S+))|(\S+\s+allergy)|(\S+(-|\s+)intolerant)
+	var re = regexp.MustCompile(`no\s+(\S+)(?:\s+or\s+(\S+))*`)
+	fmt.Printf("No [____]: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	re = regexp.MustCompile(`(?:(\S+)\s+allergy)|(?:allerg(?:ic|y)\s+to\s+(\S+))`)
+	fmt.Printf("Allergic to: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	re = regexp.MustCompile(`(?:(\S+)(?:-|\s+)intolerant)|(?:intoleran(?:ce|t)\s+to\s+(\S+))|(?:(\S+)[-\s]free)`)
+	fmt.Printf("Intolerant: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	re = regexp.MustCompile(`veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`)
+	fmt.Printf("Restrictions: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
 	// "no peanuts or lactose"
 	// "allergic to peanuts"
 	// "lactose-intolerant" "lactose intolerant"
