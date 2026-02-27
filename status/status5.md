@@ -14,6 +14,23 @@ Megan Rose
 ### Daniel Collins
 
 ### Keifer Buss
+1.) Recap of my plans:
+- Implementing keyword regex
+- Researching formatted data
+- Subpattern extraction
+- Completing scoring algorithm
+
+2.) Tasks completed:
+
+  A: Description
+  The work completed these two weeks focused on organization and implementation of the pseudocode. First, I started by organizing an idea of a food entry struct of a that the database could pull from. This also helped in developing prototypes of the functions outlined in the pseudocode. Afterwards, I began to work on the scoring algorithm for combined attributes and promptly realize this algorithm would be much more complicated than initially anticipated. This is because each category needs to be scored differently. For example, scoring hours of a facility open will fundamentally be different from scoring number of calories as hours in the day are bounded by the next closing time whereas calories or not. Since we desire to bound values from $0$ to $100$ per category, I ended up deciding to use a logistic model that is calculated from sample points. This has been implemented in pseudocode for real-valued traits. Finally, I delivered on my promise to work on the regular expressions (which was not pretty). In addition to the initial regex to identify allergens, I have began working on regex for desired sorting metrics (e.g. "near me", "best", "closing soon"). The allergen regex has also been separated and implements capturing syntax so that obtaining said allergens/restrictions is trivial.
+
+  B: Metrics:
+  In total, I contributed around 7 hours of work spread across 2 weeks. Final line count of code/comments is ~150.
+
+  C: During our meeting after class, we developed a database model to develop database consistency. Moreover, Megan created and linked structs to the database, so she unintentionally cut my intended research of formatted data. My plans were once more not fulfilled to absolute completion given the high amount of workload in other classes and the unforeseen scope of said plans. However, what was lost in implementation this week was made up in extensive planning for the next two-week tribulation. I am still happy with the work I have put in between this status update and the last.
+
+3.) I plan on completing, refining, and testing my algorithms in scoring, weighting, filtering algorithms in the next two weeks. We have also run into the issue of handling missing data, so I will also need to consider how to handle null values in the search algorithm. If time permits, I want to figure out the logistics of sorting entries versus reapplying filters. 
 
 ### Ishita Patel
 1. Recap:
