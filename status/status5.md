@@ -10,6 +10,19 @@ Megan Rose
 
 ## For each group member:
 ### Assel Alijazwe
+1. **Tasks Completed**:
+    - **Database & Planning**: Set up the MySQL database, exported the blueprint to GitHub for the team, and established project deadlines.
+    - **Exhaustive Discovery**: Upgraded the Google Places search script to bypass the 60-result limit, successfully finding all 131 restaurants in Laramie.
+    - **Pipeline Upgrades**: Improved the data extraction script with Smart Resume (to recover from crashes) and deep-crawling to specifically target menu pages.
+
+2. **Current Blockers**:
+    - **API Limits**: Hit credit limits with ScraperAPI. Relying on just one scraping tool is preventing us from processing all 131 restaurants at once.
+
+3. **Future Steps**:
+    - **Multi-API Setup**: Integrate additional scraping APIs to bypass credit limits and distribute the workload.
+    - **Batch Processing**: Run all 131 restaurants through the newly upgraded pipeline to generate the master data file.
+    - **Database Ingestion**: Write a script to automatically load the finalized restaurant data into the MySQL database.
+    - **Image/PDF Menus**: Develop a strategy to extract menu data from restaurants that only use images or PDFs instead of text.
 
 ### Daniel Collins
 
