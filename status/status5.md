@@ -25,6 +25,26 @@ Megan Rose
     - **Image/PDF Menus**: Develop a strategy to extract menu data from restaurants that only use images or PDFs instead of text.
 
 ### Daniel Collins
+1. Recap
+    * The original plan for the last two weeks was to assist Assel in development of the data acquisition pipeline. Additionally it was planned to manage the group funding and purchase all the services and softwares that the group needed.
+2. Tasks Completed
+    * Helped create a contact email for the group.
+        * As of now this is considered a success as the email is online and functioning.
+            * HOWEVER, this is considered a top blocker during the past few weeks, because it took about 5 different attempts to create an account that was not flagged and disabled by google within the first few days. Additionally the account currently active was deactivated, which caused significant stress because at that point we believed it was working ok and had made purchases linked to that account. As of now the appeal was granted and there have been no further issues.
+    * Additionally met our group advisor Jim Ward at the CEPS Business Office to meet with Shannon Kay Stevens who is our groups primary contact for purchasing and financial information.
+        * The most important of the purchases were made so this can be considered a success.
+            * Some of the services we budgeted for require the contact of a sales associate, which means we are actively waiting on responses from some. Additionally this ties back to the account issue, as for a time it was believed all purchases were lost.
+    * Worked with Ms.Stevens to purchase the highest priority items from our created budget.
+        * This is a success as after a few meetings the purchasing process has been practiced and reviewed to be correct.
+    * Continued to sandbox a version of the data acquisition pipeline in efforts to get more accurate data in addition to setting a foundation for multiple APIs to be used in conjunction.
+        * Limited Success as the APIs still do not work together smoothly.
+    * Drafted a letter of thanks to the Bauer Organization for the funding.
+    * Unrelated Blocker:
+        * Within the past business week I was unable to complete as much work as I wanted because of a personal tragedy which required me to leave Laramie for a few days.
+3. Plan for the next 2 Weeks
+    * Hopefully make the final purchases.
+    * Make a Microsoft Email as a backup to the google email.
+    * Work with Assel to combine our 2 Pipelines to function together.
 
 ### Keifer Buss
 1.) Recap of my plans:
