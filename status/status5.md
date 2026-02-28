@@ -93,7 +93,7 @@ c. I don't feel I had tasks that were planned that I did not complete.
 
 ### As a group:
 
-1. 
+1. No further deviation from plan.
 2. Confidence Levels:
 
    Assel: 4.5/5
