@@ -93,7 +93,7 @@ c. I don't feel I had tasks that were planned that I did not complete.
 
 ### As a group:
 
-1. No further deviation from plan.
+1. We decided for accessibility and usage to change the filters, so that everyone can use them without creating a sign in within the profile section. We took this one step further by deciding to add the profile filters to the filter tab for ease of use and have decided to write a small message that informs the user if they want to save their filters, to head to the profile and create an account! No further deviations from the plan.
 2. Confidence Levels:
 
    Assel: 4.5/5
