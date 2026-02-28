@@ -1,0 +1,45 @@
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 15;
+}
+
+.popup-inner.create {
+    position: relative;
+    width: 100%;
+    height: 75%;
+    padding: 32px;
+    max-width: 600px;
+    background-color: #d9d9d9;
+    border: black solid 1px;
+    border-radius: 12px;
+   /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);*/
+}
+.popup-inner.sign-in {
+    position: relative;
+    width: 100%;
+    height: 25%;
+    padding: 32px;
+    max-width: 600px;
+    background-color: #d9d9d9;
+    border: black solid 1px;
+    border-radius: 12px;
+   /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);*/
+}
+
+.close-pop {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}

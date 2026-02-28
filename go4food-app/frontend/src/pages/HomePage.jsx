@@ -133,8 +133,8 @@ function HomePage() {
           </form>
         </div>
         
+        {/* Remove this line after testing */}
         {mytxt && <p>Food You Typed: {mytxt}</p>}
-        {}
         {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
         {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
       </main>
