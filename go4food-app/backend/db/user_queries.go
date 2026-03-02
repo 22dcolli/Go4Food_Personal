@@ -132,3 +132,57 @@ func DeleteUser(db *sql.DB, id int64) error {
 	}
 	return nil
 }
+
+// Queries the database to get all restaurants that have menu items that match parameters, takes in db connection
+// Returns list of restaurants and if any errors
+func GetAllRestaurants(db *sql.DB, item string) ([]models.Restaurant, error) {
+
+	// Get all restaurants that have the item in their menu, by using a join the link menu item and restaurant id,
+	//  and match menu item to then return list of restaurants
+	rows, err := db.Query(`SELECT DISTINCT Restaurants.id, Restaurants.place_id, Restaurants.name, Restaurants.address, Restaurants.latitude, Restaurants.longitude 
+							FROM Restaurants 
+							JOIN Menu_Items menuItems ON Restaurants.id = menuItems.restaurant_id 
+							WHERE menuItems.item_name LIKE ?`, "%"+item+"%")
+	if err != nil {
+		return nil, fmt.Errorf("GetAllRestaurants: %v", err)
+	}
+	// Close connection to database when done with query
+	defer rows.Close()
+
+	// Initialize list of restaurants, each restaurant is a struct from model of Restaurant
+	var restaurants []models.Restaurant
+	// Go through each row and append to the list of restaurants
+	for rows.Next() {
+		var restaurant models.Restaurant
+		if err := rows.Scan(&restaurant.ID, &restaurant.PlaceID, &restaurant.Name, &restaurant.Address, &restaurant.Latitude, &restaurant.Longitude); err != nil {
+			return nil, fmt.Errorf("GetAllRestaurants: %v", err)
+		}
+		restaurants = append(restaurants, restaurant)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("GetAllRestaurants: %v", err)
+	}
+
+	// Return list of restaurants
+	return restaurants, nil
+}
+
+// Queries the database to get a restaurant by their ID, takes in db connection and the ID of the restaurant to get
+// Returns the restaurant by a pointer to the Restaurant struct and any errors
+func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
+	// The restaurant will be in the form of the Restaurant struct
+	var restaurant models.Restaurant
+
+	// Query for the selected restaurant by ID, when found put result in the restaurant struct
+	err := db.QueryRow("SELECT id, place_id, name, address, latitude, longitude FROM Restaurants WHERE id = ?", id).
+		Scan(&restaurant.ID, &restaurant.PlaceID, &restaurant.Name, &restaurant.Address, &restaurant.Latitude, &restaurant.Longitude)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil // No restaurant found with the given ID
+		}
+		return nil, fmt.Errorf("GetRestaurantByID: %v", err)
+	}
+
+	// Return the restaurant
+	return &restaurant, nil
+}
