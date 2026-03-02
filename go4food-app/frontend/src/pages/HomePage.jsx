@@ -1,7 +1,7 @@
 /* File contains the HomePage */
 import { useState } from 'react'
 import '../App.css'
-import { submitFilters, submitFoodItem } from '../api/client';
+import { userParameters } from '../api/client';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
 import { FaArrowCircleUp } from "react-icons/fa";
@@ -34,19 +34,7 @@ function HomePage() {
   async function applyButtonLogic(){
     setSidebarOpen(false);
     alert(`distance = ${distance} miles, price = $${price}`);
-
-    try {
-      const response = await submitFilters(distance, price);
-      setBackendResponseFilters(response.message);
-      console.log("Backend response:", response);
-    } catch (err) {
-      setError(err.message);
-      console.error("Error submitting filters:", err);
-    } finally {
-      setLoading(false);
-    }
   }
-
   async function handleSubmit(e) {
     e.preventDefault();
     setMytxt(item);
@@ -54,7 +42,7 @@ function HomePage() {
     setError(null);
 
     try {
-      const response = await submitFoodItem(item);
+      const response = await userParameters(item, distance, price);
       setBackendResponseFoodItem(response.message);
       console.log("Backend response:", response);
     } catch (err) {
