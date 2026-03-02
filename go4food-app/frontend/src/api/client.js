@@ -5,7 +5,7 @@ const API_BASE_URL = 'http://localhost:8080';
 export const userParameters = async (food, distance, price) => {
     // Create a URLSearchParams object so the food, distance, price passes as a query parameter
     const parameters = new URLSearchParams({ item: food, distance, price });
-    const response = await fetch(`${API_BASE_URL}/v1/api/food?${parameters}`);
+    const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters}`);
 
     // If the response was not received successfully, throw an error
     if (!response.ok) {

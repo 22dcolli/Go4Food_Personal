@@ -12,12 +12,12 @@ func SetupRoutes(r *gin.Engine, db *sql.DB) {
 	// Initialize restaurant handler
 	restHandler := handlers.NewRestHandler(db)
 
-	v1 := r.Group("/v1")
+	v1 := r.Group("/api/v1")
 	{
-		food := v1.Group("/api")
+		food := v1.Group("/food")
 		{
-			food.GET("/food", restHandler.GetAllRestaurants)
-			food.GET("/food/:id", restHandler.GetRestaurantByID)
+			food.GET("/", restHandler.GetAllRestaurants)
+			food.GET("/:id", restHandler.GetRestaurantByID)
 		}
 	}
 }
