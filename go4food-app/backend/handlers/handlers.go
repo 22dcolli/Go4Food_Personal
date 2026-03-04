@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
 	"net/http"
 	"strconv"
@@ -134,29 +133,52 @@ func (h *UserHandler) DeleteUser(c *gin.Context) {
 
 }
 
-func GetRestaurants(name string, db *sql.DB) ([]models.MenuItem, error) {
+// Get all restaurants that match the user's food search
+func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
 
-	var items []models.MenuItem
+	// Define query parameters
+	item := c.Query("item")
+	distance := c.Query("distance")
+	price := c.Query("price")
 
-	// Query the database for items that match
-	rows, err := db.Query("SELECT id, restaurant_id, item_name, COALESCE(price, ''), COALESCE(description, '') FROM Menu_Items WHERE item_name LIKE ?", "%"+name+"%")
+	// See if there is an item query parameter, if not return error
+	if item == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Missing required query parameter: item"})
+		return
+	}
+
+	log.Printf("Received query parameters: item=%s, distance=%s, price=%s", item, distance, price)
+
+	// Call the GetAllRestaurants function to get restaurants from database that match the user's input
+	items, err := db.GetAllRestaurants(h.db, item)
 	if err != nil {
-		return nil, fmt.Errorf("getRestaurants %q: %v", name, err)
+		log.Printf("Error querying database: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to query database"})
+		return
 	}
-	defer rows.Close()
+	c.JSON(http.StatusOK, gin.H{
+		"item":    item,
+		"results": items,
+		"count":   len(items),
+	})
+}
 
-	// Go through results and add them to the list of items
-	for rows.Next() {
-		var item models.MenuItem
-		if err := rows.Scan(&item.ID, &item.RestaurantID, &item.ItemName, &item.Price, &item.Description); err != nil {
-			return nil, fmt.Errorf("getRestaurants %q: %v", name, err)
-		}
-		items = append(items, item)
+// Gets the restaurant by a specific ID
+func (h *RestHandler) GetRestaurantByID(c *gin.Context) {
+	// Get the ID from URL
+	id := c.Param("id")
+	// Convert the ID to an int64 for use in the database query
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid restaurant ID"})
+		return
 	}
-	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("getRestaurants %q: %v", name, err)
+	// Query database by calling function in db package
+	user, err := db.GetRestaurantByID(h.db, idInt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve restaurant"})
+		return
 	}
 
-	// Return the list of items and any error that occurred
-	return items, nil
+	c.JSON(http.StatusOK, user)
 }
