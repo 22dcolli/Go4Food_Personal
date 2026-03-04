@@ -1,6 +1,6 @@
 /* File contains the Profile page, so everthing to show the user their profile */
 import './ProfilePage.css';
-import { useState } from 'react';
+import { useState, useEffect, use } from 'react';
 import SettingsSidebar from '../components/SettingsSidebar';
 import Hamburger from '../components/Hamburger';
 import PopUp from '../components/PopUp';
@@ -11,6 +11,7 @@ function ProfilePage() {
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [buttonPopup, setButtonPopup] = useState(false);
     const [signInPopup, setSignInPopup] = useState(false);
+    const [timedPopup, setTimedPopup] = useState(false);
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [emailCreate, setCreateEmail] = useState("");
@@ -80,6 +81,12 @@ function ProfilePage() {
         (key) => filters[key]
     );
 
+    useEffect(() => {
+        setTimeout(() => {
+            setTimedPopup(true);
+        }, 1000);
+    }, []);
+
     return (
         <div className ="profilePage">
             <h1 className = "profileGap">Profile Page</h1>
@@ -94,10 +101,14 @@ function ProfilePage() {
             </button>
 
             <button onClick={() => {setButtonPopup(true); setSignInPopup(false);}} 
-                className={`create-account-button ${buttonPopup ? "" : "active"}`}>
+                className={`create-account-button 
+                ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
                 Create Account
             </button>
 
+            <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
+                <h3>Sign in or Create an Account to use Preset Filter Preferences</h3>
+            </PopUp>
             {/* PopUp for creating an account */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
                 <form onSubmit={handleCreateSubmit}>
@@ -155,7 +166,8 @@ function ProfilePage() {
             </PopUp>
 
             <button onClick={() => {setSignInPopup(true); setButtonPopup(false);}} 
-                className={`sign-in-button ${signInPopup ? "" : "active"}`}>
+                className={`sign-in-button 
+                ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
                 Sign in
             </button>
 

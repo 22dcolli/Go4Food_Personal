@@ -69,7 +69,7 @@ function HomePage() {
           <input
             type="range"
             min="0"
-            max="100"
+            max="50"
             value={distance}
             onChange={(e) => setDistance(Number(e.target.value))}
           />

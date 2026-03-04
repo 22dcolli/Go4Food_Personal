@@ -34,6 +34,18 @@
    /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);*/
 }
 
+.popup-inner.prompt {
+    position: relative;
+    width: 100%;
+    height: 25%;
+    padding: 32px;
+    max-width: 600px;
+    background-color: #d9d9d9;
+    border: black solid 1px;
+    border-radius: 12px;
+   /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);*/
+}
+
 .close-pop {
     position: absolute;
     top: 16px;
@@ -43,3 +55,18 @@
     font-size: 24px;
     cursor: pointer;
 }
+
+.close-pop.prompt {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* change to this once we have the sign in stuff figured out
+.close-pop.prompt {
+    display: none;
+} */

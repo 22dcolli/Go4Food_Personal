@@ -76,8 +76,16 @@
   z-index:20;
 }
 
+.sign-in-button.hidden {
+  display: none;
+}
+
 .create-account-button.active {
   z-index:20;
+}
+
+.create-account-button.hidden {
+  display: none;
 }
 
 .hamburger.active {
