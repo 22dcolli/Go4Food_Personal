@@ -13,9 +13,12 @@ function ProfilePage() {
     const [signInPopup, setSignInPopup] = useState(false);
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
-    const [email, setEmail] = useState("");
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
+    const [emailCreate, setCreateEmail] = useState("");
+    const [usernameCreate, setCreateUsername] = useState("");
+    const [passwordCreate, setCreatePassword] = useState("");
+
+    const [identifier, setIdentifier] = useState("");
+    const [passwordSignIn, setSignInPassword] = useState("");
 
     {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
@@ -34,25 +37,42 @@ function ProfilePage() {
         setLastName(value);
     }
 
-    const handleEmail = (e) => {
+    const handleCreateEmail = (e) => {
         const { value } = e.target;
-        setEmail(value);
+        setCreateEmail(value);
     }
 
-    const handleUsername = (e) => {
+    const handleCreateUsername = (e) => {
         const { value } = e.target;
-        setUsername(value);
+        setCreateUsername(value);
     }
 
-    const handlePassword = (e) => {
+    const handleCreatePassword = (e) => {
         const { value } = e.target;
-        setPassword(value);
+        setCreatePassword(value);
     }
 
-    {/*Handle submit is to send the form data to the backend when user deems info fit*/}
-    function handleSubmit() {  
+    {/*Handle submit for creating an account is to send the form data 
+        to the backend when user deems info fit*/}
+    function handleCreateSubmit() {  
         alert(`First Name: ${firstName}, Last Name: ${lastName},
-             Email: ${email}, Username: ${username}, Password: ${password}`);
+             Email: ${emailCreate}, Username: ${usernameCreate}, Password: ${passwordCreate}`);
+    }
+
+    {/* These functions are used for sign in purposes*/}
+    const handleSignInIdentifier = (e) => {
+        const { value } = e.target;
+        setIdentifier(value);
+    }
+
+    const handleSignInPassword = (e) => {
+        const { value } = e.target;
+        setSignInPassword(value);
+    }
+
+    {/* Send info to the backend when user tries to sign in */}
+    function handleSignInSubmit() {
+        alert(`Identifier: ${identifier}, Password: ${passwordSignIn}`);
     }
 
     {/*This is used to display the selected filters, will remove later*/}
@@ -72,63 +92,99 @@ function ProfilePage() {
                 className="settings-button">
                 <Hamburger />
             </button>
+
             <button onClick={() => {setButtonPopup(true); setSignInPopup(false);}} 
                 className={`create-account-button ${buttonPopup ? "" : "active"}`}>
                 Create Account
             </button>
+
+            {/* PopUp for creating an account */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
-                <h2>Create an Account</h2>
-                <label>
-                    First Name:
-                    <input
-                        type="text"
-                        value={firstName}
-                        onChange={handleFirstName}
-                    />
-                </label>
-                <label>
-                    Last Name:
-                    <input
-                        type="text"
-                        value={lastName}
-                        onChange={handleLastName}
-                    />
-                </label>
-                <label>
-                    Email:
-                    <input
-                        type="text"
-                        value={email}
-                        onChange={handleEmail}
-                    />
-                </label>
-                <label>
-                    Username:
-                    <input
-                        type="text"
-                        value={username}
-                        onChange={handleUsername}
-                    />
-                </label>
-                <label>
-                    Password:
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={handlePassword}
-                    />
-                </label>
-                <button onClick={() => {handleSubmit()}}>
-                    Submit
-                </button>
-                {firstName && lastName && <p>Info: {firstName} {lastName}</p>}
+                <form onSubmit={handleCreateSubmit}>
+                    <h2>Create an Account</h2>
+                    <label>
+                        <input
+                            type="text"
+                            value={firstName}
+                            placeholder = "First Name"
+                            onChange={handleFirstName}
+                        />
+                    </label>
+                    <label>
+                        <input
+                            type="text"
+                            value={lastName}
+                            placeholder = "Last Name"
+                            onChange={handleLastName}
+                        />
+                    </label>
+                    <label>
+                        <input
+                            type="text"
+                            required
+                            value={emailCreate}
+                            placeholder = "Email"
+                            onChange={handleCreateEmail}
+                        />
+                    </label>
+                    <label>
+                        <input
+                            type="text"
+                            required
+                            value={usernameCreate}
+                            placeholder = "Username"
+                            onChange={handleCreateUsername}
+                        />
+                    </label>
+                    <label>
+                        <input
+                            type="password"
+                            required
+                            value={passwordCreate}
+                            placeholder = "Password"
+                            onChange={handleCreatePassword}
+                        />
+                    </label>
+                    <button type="submit">
+                        Submit
+                    </button>
+                    {/* Remove later, just to show what is being inputted in the form */}
+                    {firstName && lastName && email && username && password && 
+                    <p>Info: {firstName} {lastName} {email} {username} {password}</p>}
+                </form>
             </PopUp>
+
             <button onClick={() => {setSignInPopup(true); setButtonPopup(false);}} 
                 className={`sign-in-button ${signInPopup ? "" : "active"}`}>
                 Sign in
             </button>
+
+            {/* PopUp for signing in */}
             <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
-                <h2>Sign in to your Account</h2>
+                <form onSubmit={handleSignInSubmit}>
+                    <h2>Sign in to your Account</h2>
+                    <label>
+                        <input
+                            type="text"
+                            required
+                            value={identifier}
+                            placeholder = "Username or Email"
+                            onChange={handleSignInIdentifier}
+                        />
+                    </label>
+                        <label>
+                            <input
+                                type="password"
+                                required
+                                value={passwordSignIn}
+                                placeholder = "Password"
+                                onChange={handleSignInPassword}
+                            />
+                    </label>
+                    <button type="submit">
+                        Submit
+                    </button>
+                </form>
             </PopUp>
             <div className ="checkbox-section">
                 <div className ="column">
