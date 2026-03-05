@@ -20,7 +20,10 @@ function ProfilePage() {
 
     const [usernameSignIn, setSignInUsername] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
-    const [isloggedIn, setIsLoggedIn] = useState(false);
+    {/* Stored in session storage to keep the user logged in*/}
+    const [isLoggedIn, setIsLoggedIn] = useState(
+        sessionStorage.getItem("isLoggedIn") === "true"
+    );
 
     {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
@@ -60,8 +63,10 @@ function ProfilePage() {
         e.preventDefault();
         alert(`First Name: ${firstName}, Last Name: ${lastName},
              Email: ${emailCreate}, Username: ${usernameCreate}, Password: ${passwordCreate}`);
-        setTimedPopup(false);
+       
         setIsLoggedIn(true);
+        sessionStorage.setItem("isLoggedIn", "true");
+        setTimedPopup(false);
         setButtonPopup(false);
     }
 
@@ -81,6 +86,8 @@ function ProfilePage() {
         e.preventDefault();
         alert(`Username: ${usernameSignIn}, Password: ${passwordSignIn}`);
         setIsLoggedIn(true);
+        sessionStorage.setItem("isLoggedIn", "true");
+        setTimedPopup(false);
         setSignInPopup(false);
         
     }
@@ -104,18 +111,18 @@ function ProfilePage() {
     }
 
     useEffect(() => {
-        if (!isloggedIn) {
+        if (!isLoggedIn) {
             const timer = setTimeout(() => {
                 setTimedPopup(true);
             }, 500);
             return () => clearTimeout(timer);
         }
-    }, [isloggedIn]);
+    }, [isLoggedIn]);
 
     return (
         <div className ="profilePage">
 
-            {!isloggedIn && <div className="locked-overlay" />}
+            {!isLoggedIn && <div className="locked-overlay" />}
             <h1 className = "profileGap">Profile Page</h1>
             <button onClick= {preference1} className ="preference-button">
                 Preference 1
@@ -204,8 +211,8 @@ function ProfilePage() {
                         Submit
                     </button>
                     {/* Remove later, just to show what is being inputted in the form */}
-                    {firstName && lastName && email && username && password && 
-                    <p>Info: {firstName} {lastName} {email} {username} {password}</p>}
+                    {firstName && lastName && emailCreate && usernameCreate && passwordCreate && 
+                    <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate} {passwordCreate}</p>}
                 </form>
             </PopUp>
 
