@@ -18,8 +18,9 @@ function ProfilePage() {
     const [usernameCreate, setCreateUsername] = useState("");
     const [passwordCreate, setCreatePassword] = useState("");
 
-    const [identifier, setIdentifier] = useState("");
+    const [usernameSignIn, setSignInUsername] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
+    const [isloggedIn, setIsLoggedIn] = useState(false);
 
     {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
@@ -55,15 +56,19 @@ function ProfilePage() {
 
     {/*Handle submit for creating an account is to send the form data 
         to the backend when user deems info fit*/}
-    function handleCreateSubmit() {  
+    function handleCreateSubmit(e) {  
+        e.preventDefault();
         alert(`First Name: ${firstName}, Last Name: ${lastName},
              Email: ${emailCreate}, Username: ${usernameCreate}, Password: ${passwordCreate}`);
+        setTimedPopup(false);
+        setIsLoggedIn(true);
+        setButtonPopup(false);
     }
 
     {/* These functions are used for sign in purposes*/}
-    const handleSignInIdentifier = (e) => {
+    const handleSignInUsername = (e) => {
         const { value } = e.target;
-        setIdentifier(value);
+        setSignInUsername(value);
     }
 
     const handleSignInPassword = (e) => {
@@ -72,8 +77,12 @@ function ProfilePage() {
     }
 
     {/* Send info to the backend when user tries to sign in */}
-    function handleSignInSubmit() {
-        alert(`Identifier: ${identifier}, Password: ${passwordSignIn}`);
+    function handleSignInSubmit(e) {
+        e.preventDefault();
+        alert(`Username: ${usernameSignIn}, Password: ${passwordSignIn}`);
+        setIsLoggedIn(true);
+        setSignInPopup(false);
+        
     }
 
     {/*This is used to display the selected filters, will remove later*/}
@@ -81,22 +90,49 @@ function ProfilePage() {
         (key) => filters[key]
     );
 
+    {/* Use these functions to handle preference selections */}
+    function preference1() {
+        alert("Preference 1");
+    }
+
+    function preference2() {
+        alert("Preference 2");
+    }
+
+    function preference3() {
+        alert("Preference 3");
+    }
+
     useEffect(() => {
-        setTimeout(() => {
-            setTimedPopup(true);
-        }, 1000);
-    }, []);
+        if (!isloggedIn) {
+            const timer = setTimeout(() => {
+                setTimedPopup(true);
+            }, 500);
+            return () => clearTimeout(timer);
+        }
+    }, [isloggedIn]);
 
     return (
         <div className ="profilePage">
+
+            {!isloggedIn && <div className="locked-overlay" />}
             <h1 className = "profileGap">Profile Page</h1>
+            <button onClick= {preference1} className ="preference-button">
+                Preference 1
+            </button>
+            <button onClick= {preference2} className ="preference-button">
+                Preference 2
+            </button>
+            <button onClick= {preference3} className ="preference-button">
+                Preference 3
+            </button>
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
                 iconOption = "Finder"
             />
             <button onClick={() => {setSettingsOpen(!settingsOpen)}}
-                className="settings-button">
+                className={"settings-button"}>
                 <Hamburger />
             </button>
 
@@ -107,7 +143,15 @@ function ProfilePage() {
             </button>
 
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
-                <h3>Sign in or Create an Account to use Preset Filter Preferences</h3>
+                <h3>Sign in or Create an Account to use save filter preferences</h3>
+                <button onClick={() => {setButtonPopup(true); setSignInPopup(false); setTimedPopup(false);}} 
+                    className="prompt-account-button">
+                    Create Account
+                </button>
+                <button onClick={() => {setSignInPopup(true); setButtonPopup(false); setTimedPopup(false);}} 
+                    className={"prompt-sign-button"}>
+                    Sign in
+                </button>
             </PopUp>
             {/* PopUp for creating an account */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
@@ -179,9 +223,9 @@ function ProfilePage() {
                         <input
                             type="text"
                             required
-                            value={identifier}
-                            placeholder = "Username or Email"
-                            onChange={handleSignInIdentifier}
+                            value={usernameSignIn}
+                            placeholder = "Username"
+                            onChange={handleSignInUsername}
                         />
                     </label>
                         <label>
