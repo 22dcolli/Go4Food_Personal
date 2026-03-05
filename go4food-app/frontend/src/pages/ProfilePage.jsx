@@ -21,9 +21,9 @@ function ProfilePage() {
     const [usernameSignIn, setSignInUsername] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
     {/* Stored in session storage to keep the user logged in*/}
-    const [isLoggedIn, setIsLoggedIn] = useState(
+    const [isLoggedIn, setIsLoggedIn] = useState( () => {
         sessionStorage.getItem("isLoggedIn") === "true"
-    );
+    });
 
     {/* This function is used to keep track of what filters are selected */}
     const handleChange = (e) => {
