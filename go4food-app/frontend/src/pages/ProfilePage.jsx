@@ -62,7 +62,7 @@ function ProfilePage() {
     function handleCreateSubmit(e) {  
         e.preventDefault();
         alert(`First Name: ${firstName}, Last Name: ${lastName},
-             Email: ${emailCreate}, Username: ${usernameCreate}, Password: ${passwordCreate}`);
+             Email: ${emailCreate}, Username: ${usernameCreate}`);
        
         setIsLoggedIn(true);
         sessionStorage.setItem("isLoggedIn", "true");
@@ -84,7 +84,7 @@ function ProfilePage() {
     {/* Send info to the backend when user tries to sign in */}
     function handleSignInSubmit(e) {
         e.preventDefault();
-        alert(`Username: ${usernameSignIn}, Password: ${passwordSignIn}`);
+        alert(`Username: ${usernameSignIn}`);
         setIsLoggedIn(true);
         sessionStorage.setItem("isLoggedIn", "true");
         setTimedPopup(false);
@@ -211,8 +211,8 @@ function ProfilePage() {
                         Submit
                     </button>
                     {/* Remove later, just to show what is being inputted in the form */}
-                    {firstName && lastName && emailCreate && usernameCreate && passwordCreate && 
-                    <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate} {passwordCreate}</p>}
+                    {firstName && lastName && emailCreate && usernameCreate &&
+                    <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate}</p>}
                 </form>
             </PopUp>
 
