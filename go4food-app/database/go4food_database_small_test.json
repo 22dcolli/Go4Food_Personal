@@ -1,0 +1,784 @@
+[
+    {
+        "place_id": "ChIJBeaYN_yRaIcRuf5nW1u7kyQ",
+        "name": "The Railyard Laramie",
+        "address": "301 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3111646,
+        "longitude": -105.5934015,
+        "website_url": "https://www.railyardrestaurants.com/",
+        "menu": [
+            {
+                "item_name": "Bang Bang Shrimp",
+                "price": "null",
+                "description": "Spicy shrimp dish.",
+                "allergens": [
+                    "Shellfish"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bison Rigatoni",
+                "price": "null",
+                "description": "Hearty rigatoni dish with bison.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "PB&J Bacon Cheeseburger",
+                "price": "null",
+                "description": "Bacon cheeseburger with spicy jelly and creamy peanut butter.",
+                "allergens": [
+                    "Peanut",
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Jumbo Wings",
+                "price": "null",
+                "description": "1 lb of Jumbo Chicken Wings or Chicken Tenders tossed in your choice of sauce or dry rub.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Duck Bacon Wontons",
+                "price": "null",
+                "description": "Duck Bacon, charred sweet corn, & cream cheese stuffed wonton wrappers fried crispy and served with pomegranate.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Railyard Chopped Salad",
+                "price": "null",
+                "description": "Grilled chicken, tomatoes, red onions, bacon, avocado, and blue cheese crumbles with your choice of dressing.",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mozzarella Logs",
+                "price": "null",
+                "description": "Ginormous and amazing appetizer.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Bacon Mac n Cheese Burger",
+                "price": "null",
+                "description": "Burger topped with bacon and mac n cheese.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp Street Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Shellfish",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Brussel Sprouts",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Pepperoni Pizza",
+                "price": "null",
+                "description": "Very good pizza with pepperoni.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Walleye Tacos",
+                "price": "null",
+                "description": "Tacos with walleye fish.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Chicken Sandwich",
+                "price": "null",
+                "description": "Spicy chicken sandwich with honey.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Asian Chicken Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Egg Burger",
+                "price": "null",
+                "description": "Burger topped with a fried egg.",
+                "allergens": [
+                    "Eggs",
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Smoke Stack",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Smoked Bison Short Ribs",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Dry Aged Ribeye",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Raviolis",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chicken Tenders",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sirloin Steak",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJZ4aEBgCRaIcRtqDIVqJ3veE",
+        "name": "Hawaiian BBQ House",
+        "address": "305 S 17th St, Laramie, WY 82070, USA",
+        "latitude": 41.3095886,
+        "longitude": -105.5746807,
+        "website_url": "https://www.hawaiianbbqhousewy.com/",
+        "menu": [
+            {
+                "item_name": "Teriyaki Chicken Bowl",
+                "price": "$13.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "BBQ Beef Bowl",
+                "price": "$14.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Teriyaki Chicken and BBQ Beef Bowl",
+                "price": "$16.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Veggie Bowl",
+                "price": "$10.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Luau Little Bites",
+                "price": "$9.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ Chicken",
+                "price": "$16.99",
+                "description": "Grilled all-natural, (NAE) never frozen, boneless and skinless chicken marinated with our special Hawaiian BBQ house sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Teriyaki Chicken",
+                "price": "$17.99",
+                "description": "Grilled all-natural, (NAE) never frozen, boneless and skinless chicken served with our signature Island Teriyaki Sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Katsu Chicken",
+                "price": "$18.99",
+                "description": "Japonese style panko breaded crispy tender chicken fillets served with our Katsu dipping sauce.",
+                "allergens": [
+                    "Gluten",
+                    "Soy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ Beef",
+                "price": "$20.99",
+                "description": "Grilled slices of lean and tender Ribeye steak, marinated with a traditional Bulgogi sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kalbi Short Ribs",
+                "price": "$24.99",
+                "description": "Juicy tender beef short ribs marinated in our Korean Style BBQ sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ House Mix",
+                "price": "$24.99",
+                "description": "A blend of our three famous BBQ mixed: BBQ Beef, BBQ Chicken and Kalbi Short Ribs.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Half and Half Plate",
+                "price": "$21.99",
+                "description": "A popular pairing of two of our most popular items: BBQ beef and BBQ Chicken.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Combo",
+                "price": "$22.99",
+                "description": "Best of both words. We served our famous Katsu Chicken and BBQ Chicken together for out Chicken lovers.",
+                "allergens": [
+                    "Gluten",
+                    "Soy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Beef Combo",
+                "price": "$23.99",
+                "description": "A meat lover\u2019s favorite: Kalbi Short Ribs and BBQ Beef.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Garden Plate",
+                "price": "$12.99",
+                "description": "Vegans Dream! All green and no meat. Double veggies and double fresh salad.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Steamed White Rice",
+                "price": "$2.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Macaroni Salad",
+                "price": "$3.99",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Yaki-Soba Noodles",
+                "price": "$8.00",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Side Salad",
+                "price": "$3.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Mixed Vegetables",
+                "price": "$4.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Seasonal Fresh Fruit",
+                "price": "$5.00",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Half- Avocado",
+                "price": "$2.50",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Grilled Pineapple",
+                "price": "$1.00",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJV-425eGPaIcRzm_lTUmLMDI",
+        "name": "Altitude Chophouse & Brewery",
+        "address": "320 S 2nd St, Laramie, WY 82070, USA",
+        "latitude": 41.3103531,
+        "longitude": -105.5953695,
+        "website_url": "http://www.altitudechophouse.com/",
+        "menu": [
+            {
+                "item_name": "Chicken Piccata",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cedar Plank Salmon",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Center Cut Ribeye",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "signature burgers",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJF4fPEeKPaIcRq5gWKnVlrlg",
+        "name": "Born In A Barn",
+        "address": "100 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3119868,
+        "longitude": -105.5959334,
+        "website_url": "http://borninabarn307.com/",
+        "menu": [
+            {
+                "item_name": "Barnchos",
+                "price": "null",
+                "description": "World famous dish approved by Diners, Drive-Ins and Dives.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Popper burger",
+                "price": "null",
+                "description": "A burger approved by Diners, Drive-Ins and Dives, and highly praised by customers.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "naughty burger",
+                "price": "null",
+                "description": "A delicious burger; lettuce, tomatoes, onions and pickles are served on request.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "traditional wings",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "smoked wings",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJRd4RROeRaIcRapDCER21pus",
+        "name": "MrBeast Burger",
+        "address": "204 S 30th St, Laramie, WY 82070, USA",
+        "latitude": 41.3103163,
+        "longitude": -105.5583829,
+        "website_url": "https://www.mrbeastburger.com/?utm_source=Yext&utm_medium=Yext&utm_campaign=1051112187",
+        "menu": [
+            {
+                "item_name": "Beast Style Burger Combo",
+                "price": "null",
+                "description": "Smashed crispy beef patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun served with your choice of fries and a drink.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Sandwich Combo",
+                "price": "null",
+                "description": "A Crispy Chicken Tender Sandwich or Nashville Hot Chicken Tender Sandwich with your choice of Crinkle Fries or Beast Style fries and a drink.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Beast Style",
+                "price": "null",
+                "description": "Smashed crispy beef patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chandler Style",
+                "price": "null",
+                "description": "Two smashed crispy beef patties with house seasoning, served plain with American cheese on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Karl\u2019s Deluxe",
+                "price": "null",
+                "description": "A patty melt served Karl\u2019s Style with a crispy seasoned beef patty, caramelized onions and cheese on a toasted inverted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Impossible\u2122 Beast Style Combo",
+                "price": "null",
+                "description": "Smashed crispy Impossible\u2122 patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun served with your choice of fries and a drink.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Beast Style",
+                "price": "null",
+                "description": "Smashed crispy Impossible\u2122 patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Chandler Style",
+                "price": "null",
+                "description": "Two smashed crispy Impossible\u2122 patties with house seasoning, served plain with American cheese on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Karl\u2019s Deluxe",
+                "price": "null",
+                "description": "A patty melt served Karl\u2019s Style with a crispy seasoned Impossible\u2122 patty, caramelized onions and cheese on a toasted inverted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Karl\u2019s Grilled Cheese",
+                "price": "null",
+                "description": "3 slices of American cheese griddled crisp on an inverted bun",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Crispy Chicken Tender Sandwich",
+                "price": "null",
+                "description": "with mayo, shredded lettuce and pickles on a toasted bun.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nashville Hot Chicken Tender Sandwich",
+                "price": "null",
+                "description": "with mayo, ketchup, shredded lettuce and pickles on a toasted bun.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crinkle Fries",
+                "price": "null",
+                "description": "Crinkle fries lightly seasoned with salt.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Signature Crinkle Fries",
+                "price": "null",
+                "description": "Crinkle fries seasoned with spicy red pepper, garlic, paprika, sugar, and a hint of lime.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Beast Style Fries",
+                "price": "null",
+                "description": "Seasoned crinkle fries loaded with caramelized onions, American cheese, pickles, mayo, ketchup and mustard.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chocolate Chip Cookie",
+                "price": "null",
+                "description": "Freshly baked chocolate chip cookie",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Canned Pepsi",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Canned Diet Pepsi",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Canned Starry",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Aquafina Bottled Water",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            }
+        ]
+    }
+]

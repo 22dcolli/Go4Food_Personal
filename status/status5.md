@@ -10,14 +10,6 @@ Megan Rose
 
 ## For each group member:
 ### Assel Alijazwe
-<<<<<<< HEAD
-
-### Daniel Collins
-
-### Keifer Buss
-
-1.) My plans included:
-=======
 1. **Tasks Completed**:
     - **Database & Planning**: Set up the MySQL database, exported the blueprint to GitHub for the team, and established project deadlines.
     - **Exhaustive Discovery**: Upgraded the Google Places search script to bypass the 60-result limit, successfully finding all 131 restaurants in Laramie.
@@ -56,7 +48,6 @@ Megan Rose
 
 ### Keifer Buss
 1.) Recap of my plans:
->>>>>>> 06ed1d64b0102609860f1b706591f07381de14ec
 - Implementing keyword regex
 - Researching formatted data
 - Subpattern extraction
@@ -64,24 +55,6 @@ Megan Rose
 
 2.) Tasks completed:
 
-<<<<<<< HEAD
-  A: Descriptions
-  - Completed (rough) parallel mergesort in Go with the sync package (https://pkg.go.dev/sync) (~1 hour)
-  - Found the go regex package documentation (https://pkg.go.dev/regexp) and learned some matching calls (~1 hour)
-  - Prepared search implementation by stuffing functions with pseudocode (~1 hour)
-  - Played with [regex101](https://regex101.com) to determine ssome allergen keywords ("no __") (~1 hour)
-
-  B: Metrics:
-  In total, I contributed around 7 hours of work spread across 2 weeks. Final line count of code/comments is ~120.
-
-  C: The workload in conjunction to this is at its most extreme. In addition to the career fair and the 17 credit hours I'm taking this semester, I'm in the process of applying to an undergraduate research opportunity with several requirements (one of which is a 1000-1500 word statement). Once I finish applying, I expect to pick up my pace slightly.
-
-3.) For the next two weeks, I plan to 
-
-### Ishita Patel
-
-### Megan Rose
-=======
   A: Description:
   The work completed these two weeks focused on organization and implementation of the pseudocode. First, I started by organizing an idea of a food entry struct of a that the database could pull from. This also helped in developing prototypes of the functions outlined in the pseudocode. Afterwards, I began to work on the scoring algorithm for combined attributes and promptly realize this algorithm would be much more complicated than initially anticipated. This is because each category can be distributed differently and thus needs to have a different scoring algorithm. For example, the hours until a restaurant closes differs in distribution compared to that of calories. Also, time is bounded within a 24-hour or 7-day interval whereas calories do not have a general upper bound (although high-valued items may be infeasible for consumption). Since we desire to bound values from $0$ to $100$ per category, I ended up deciding to use a logistic model that is calculated from sample points. This has been implemented in pseudocode for real-valued traits. Finally, I delivered on my promise to work on the regular expressions (which started out.. not pretty). In addition to the initial regex to identify allergens, I have began working on regex for desired sorting metrics (e.g. "near me", "best", "closing soon"). The allergen regex has also been separated and implements capturing syntax so that obtaining said allergens/restrictions is trivial.
 
@@ -118,27 +91,10 @@ b. Overall, I have spent about 18 hours working over the past couple of weeks. O
 c. I don't feel I had tasks that were planned that I did not complete.
 
 3. Over the next couple of weeks, I hope to get a few more things done. I plan on working on how to give the information via query parameters to the backend. I also hope to figure out a way to have admin access related to the page.
->>>>>>> 06ed1d64b0102609860f1b706591f07381de14ec
 
 
 ### As a group:
 
-<<<<<<< HEAD
-1. 
-2. Confidence Levels:
-
-   Assel: /5
-
-   Daniel: /5
-
-   Keifer: /5
-
-   Ishita: /5
-
-   Megan: /5
-
-   Average: /5
-=======
 1. We decided for accessibility and usage to change the filters, so that everyone can use them without creating a sign in within the profile section. We took this one step further by deciding to add the profile filters to the filter tab for ease of use and have decided to write a small message that informs the user if they want to save their filters, to head to the profile and create an account! No further deviations from the plan.
 2. Confidence Levels:
 
@@ -153,4 +109,3 @@ c. I don't feel I had tasks that were planned that I did not complete.
    Megan: 4.5/5
 
    Average: 4.16/5
->>>>>>> 06ed1d64b0102609860f1b706591f07381de14ec

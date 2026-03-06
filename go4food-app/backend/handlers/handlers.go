@@ -1,0 +1,184 @@
+package handlers
+
+import (
+	"database/sql"
+	"log"
+	"net/http"
+	"strconv"
+
+	"backend/db"
+	"backend/models"
+
+	"github.com/gin-gonic/gin"
+)
+
+// Holds database connected for user functions
+type UserHandler struct {
+	db *sql.DB
+}
+
+// Constructor for UserHandler, establishes connection to database and returns the handler with that connection
+func NewUserHandler(db *sql.DB) *UserHandler {
+	return &UserHandler{db: db}
+}
+
+// Holds database connection for restaurant functions
+type RestHandler struct {
+	db *sql.DB
+}
+
+// Constructor for RestHandler, establishes connection to database and returns the handler with that connection
+func NewRestHandler(db *sql.DB) *RestHandler {
+	return &RestHandler{db: db}
+}
+
+// Following functions are handlers for users, will get the request and use the struct, h, to access the db connection
+
+// Creates user
+func (h *UserHandler) CreateUser(c *gin.Context) {
+	// Get the model to create the user from the request body
+	var req models.CreateUserRequest
+	// Check if request is valid
+	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Printf("Error binding JSON: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Then call the CreateUser in the db package to create user in database passing in the db connection and the request
+	user, err := db.CreateUser(h.db, req)
+	// Check if there was an error
+	if err != nil {
+		log.Printf("Error creating user: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create user"})
+		return
+	}
+
+	// If no error, return the created user and a status update of 200 OK
+	c.JSON(http.StatusOK, user)
+}
+
+// Gets all users
+func (h *UserHandler) GetAllUsers(c *gin.Context) {
+	users, err := db.GetAllUsers(h.db)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve users"})
+		return
+	}
+	// Returns the list of users and status update
+	c.JSON(http.StatusOK, users)
+}
+
+// Gets the user by a specific ID
+func (h *UserHandler) GetUserByID(c *gin.Context) {
+	// Get the ID from URL
+	id := c.Param("id")
+	// Convert the ID to an int64 for use in the database query
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+	// Query database by calling function in db package
+	user, err := db.GetUserByID(h.db, idInt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user"})
+		return
+	}
+
+	c.JSON(http.StatusOK, user)
+}
+
+// Updates the specific user by ID
+func (h *UserHandler) UpdateUser(c *gin.Context) {
+	// Get id and convert to int64
+	id := c.Param("id")
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+	// Get the model so you can update the user with the new info
+	var req models.CreateUserRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Tell the db to update by calling function in db package
+	updatedUser, err := db.UpdateUser(h.db, idInt, req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update user"})
+		return
+	}
+
+	c.JSON(http.StatusOK, updatedUser)
+}
+
+// Deletes the user in db by ID
+func (h *UserHandler) DeleteUser(c *gin.Context) {
+	id := c.Param("id")
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+	if err := db.DeleteUser(h.db, idInt); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete user"})
+		return
+	}
+
+	// Return that user was deleted if no errors, and a status
+	c.JSON(http.StatusOK, gin.H{"message": "User deleted successfully"})
+
+}
+
+// Get all restaurants that match the user's food search
+func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
+
+	// Define query parameters
+	item := c.Query("item")
+	distance := c.Query("distance")
+	price := c.Query("price")
+
+	// See if there is an item query parameter, if not return error
+	if item == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Missing required query parameter: item"})
+		return
+	}
+
+	log.Printf("Received query parameters: item=%s, distance=%s, price=%s", item, distance, price)
+
+	// Call the GetAllRestaurants function to get restaurants from database that match the user's input
+	items, err := db.GetAllRestaurants(h.db, item)
+	if err != nil {
+		log.Printf("Error querying database: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to query database"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"item":    item,
+		"results": items,
+		"count":   len(items),
+	})
+}
+
+// Gets the restaurant by a specific ID
+func (h *RestHandler) GetRestaurantByID(c *gin.Context) {
+	// Get the ID from URL
+	id := c.Param("id")
+	// Convert the ID to an int64 for use in the database query
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid restaurant ID"})
+		return
+	}
+	// Query database by calling function in db package
+	user, err := db.GetRestaurantByID(h.db, idInt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve restaurant"})
+		return
+	}
+
+	c.JSON(http.StatusOK, user)
+}
