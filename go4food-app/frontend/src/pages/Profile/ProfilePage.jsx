@@ -4,7 +4,7 @@ import { useState, useEffect, use } from 'react';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
-import { userCredentials } from '../../api/client';
+import { userCredentials, createUser } from '../../api/client';
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -65,15 +65,20 @@ function ProfilePage() {
 
     {/*Handle submit for creating an account is to send the form data 
         to the backend when user deems info fit*/}
-    function handleCreateSubmit(e) {  
+    async function handleCreateSubmit(e) {  
         e.preventDefault();
-        alert(`First Name: ${firstName}, Last Name: ${lastName},
-             Email: ${emailCreate}, Username: ${usernameCreate}`);
-       
-        setIsLoggedIn(true);
-        sessionStorage.setItem("isLoggedIn", "true");
-        setTimedPopup(false);
-        setButtonPopup(false);
+        //alert(`First Name: ${firstName}, Last Name: ${lastName},
+        //     Email: ${emailCreate}, Username: ${usernameCreate}`);
+        try {
+            // Send the info to the backend to create
+            await createUser(emailCreate, passwordCreate, firstName, lastName);
+            setIsLoggedIn(true);
+            sessionStorage.setItem("isLoggedIn", "true");
+            setTimedPopup(false);
+            setButtonPopup(false);
+        } catch (err) {
+            alert("Failed to create account. Please try again.");
+        }
     }
 
     {/* These functions are used for sign in purposes*/}
