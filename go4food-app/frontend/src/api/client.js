@@ -19,7 +19,7 @@ export const userParameters = async (food, distance, price) => {
 
 // Function to send user credentials for authentication in the backend
 export const userCredentials = async (username, password) => {
-    const response = await fetch(`${API_BASE_URL}/api/v1/users/login`, {
+    const response = await fetch(`${API_BASE_URL}/api/v1/login`, {
         // Giving the response the HTTP verb, content type, and using the JSON model to send the username and password
         method: 'POST',
         headers: {

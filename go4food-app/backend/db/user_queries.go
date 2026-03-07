@@ -90,12 +90,12 @@ func GetUserByEmail(db *sql.DB, email string) (*models.User, error) {
 	// The user will be in the form of the User struct
 	var user models.User
 
-	// Query for the selected user by ID, when found put result in the user struct
+	// Query for the selected user by email, when found put result in the user struct
 	err := db.QueryRow("SELECT id, email, password_hash, first_name, last_name, last_known_lat, last_known_lon, created_at FROM Users WHERE email = ?", email).
 		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FirstName, &user.LastName, &user.LastKnownLat, &user.LastKnownLon, &user.CreatedAt)
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return nil, nil // No user found with the given ID
+			return nil, nil // No user found with the given email
 		}
 		return nil, fmt.Errorf("GetUserByEmail: %v", err)
 	}

@@ -103,7 +103,7 @@ func (h *UserHandler) GetUserByID(c *gin.Context) {
 	c.JSON(http.StatusOK, user)
 }
 
-// Gets the user by a specific ID
+// Gets the user by email
 func (h *UserHandler) GetUserByEmail(c *gin.Context) {
 	// Get the email from URL
 	email := c.Param("email")
@@ -136,13 +136,13 @@ func (h *UserHandler) LoginValidation(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user"})
 		return
 	}
-	// If email or password doesn't exist
+	// If email doesn't exist
 	if user == nil {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
 		return
 	}
 
-	// Compare the hashed password in the datbase with the one given by the user
+	// Compare the hashed password in the database with the one given by the user
 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password));
 	// Does not match
 	err != nil {
@@ -156,7 +156,7 @@ func (h *UserHandler) LoginValidation(c *gin.Context) {
 		"email":   user.Email,
 		"exp":     time.Now().Add(time.Hour * 72).Unix(),
 	})
-	// Creates a signature for the JWT token with the key, this allows for verification of the toke later to see if the signature was changed
+	// Creates a signature for the JWT token with the key, this allows for verification of the token later to see if the signature was changed
 	tokenString, err := token.SignedString([]byte(os.Getenv("JWT_SECRET")))
 	if err != nil {
 		log.Printf("Error signing token: %v", err)
