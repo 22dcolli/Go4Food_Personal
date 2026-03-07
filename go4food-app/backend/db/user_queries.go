@@ -84,6 +84,26 @@ func GetUserByID(db *sql.DB, id int64) (*models.User, error) {
 	return &user, nil
 }
 
+// Queries the database to get a user by their email, takes in db connection and the email of the user to get
+// Returns the user by a pointer to the User struct and any errors
+func GetUserByEmail(db *sql.DB, email string) (*models.User, error) {
+	// The user will be in the form of the User struct
+	var user models.User
+
+	// Query for the selected user by ID, when found put result in the user struct
+	err := db.QueryRow("SELECT id, email, password_hash, first_name, last_name, last_known_lat, last_known_lon, created_at FROM Users WHERE email = ?", email).
+		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FirstName, &user.LastName, &user.LastKnownLat, &user.LastKnownLon, &user.CreatedAt)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil // No user found with the given ID
+		}
+		return nil, fmt.Errorf("GetUserByEmail: %v", err)
+	}
+
+	// Return the user
+	return &user, nil
+}
+
 // Queries the database to update a user by their ID
 // Takes in the db connection, the ID, and the requested change of information
 // Returns the updated user by a pointer to the User struct and errors

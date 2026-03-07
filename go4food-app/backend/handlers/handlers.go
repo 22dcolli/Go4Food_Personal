@@ -4,12 +4,16 @@ import (
 	"database/sql"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
+	"time"
 
 	"backend/db"
 	"backend/models"
 
 	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
+	"golang.org/x/crypto/bcrypt"
 )
 
 // Holds database connected for user functions
@@ -44,6 +48,16 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+
+	// Hash the password before storing
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.PasswordHash), bcrypt.DefaultCost)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to hash password"})
+		return
+	}
+
+	// Update the request with the newly hashed password
+	req.PasswordHash = string(hashedPassword)
 
 	// Then call the CreateUser in the db package to create user in database passing in the db connection and the request
 	user, err := db.CreateUser(h.db, req)
@@ -87,6 +101,71 @@ func (h *UserHandler) GetUserByID(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, user)
+}
+
+// Gets the user by a specific ID
+func (h *UserHandler) GetUserByEmail(c *gin.Context) {
+	// Get the email from URL
+	email := c.Param("email")
+
+	// Query database by calling function in db package
+	user, err := db.GetUserByEmail(h.db, email)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user"})
+		return
+	}
+
+	c.JSON(http.StatusOK, user)
+}
+
+// Validate login credentials with the email and password hash
+func (h *UserHandler) LoginValidation(c *gin.Context) {
+	// Get the model to create the user from the request body
+	var req models.LoginRequest
+	// Check if request is valid
+	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Printf("Error binding JSON: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Get the user by email to see if they are a user and to check password
+	user, err := db.GetUserByEmail(h.db, req.Email)
+	if err != nil {
+		log.Printf("Error retrieving user: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user"})
+		return
+	}
+	// If email or password doesn't exist
+	if user == nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
+		return
+	}
+
+	// Compare the hashed password in the datbase with the one given by the user
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password));
+	// Does not match
+	err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
+		return
+	}
+
+	// Get JWT token to provide to client for authentication, saying this user has valid login credentials
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+		"user_id": user.ID,
+		"email":   user.Email,
+		"exp":     time.Now().Add(time.Hour * 72).Unix(),
+	})
+	// Creates a signature for the JWT token with the key, this allows for verification of the toke later to see if the signature was changed
+	tokenString, err := token.SignedString([]byte(os.Getenv("JWT_SECRET")))
+	if err != nil {
+		log.Printf("Error signing token: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"token": tokenString})
+
 }
 
 // Updates the specific user by ID

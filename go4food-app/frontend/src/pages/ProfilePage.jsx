@@ -4,6 +4,7 @@ import { useState, useEffect, use } from 'react';
 import SettingsSidebar from '../components/SettingsSidebar';
 import Hamburger from '../components/Hamburger';
 import PopUp from '../components/PopUp';
+import { userCredentials } from '../api/client';
 
 
 function ProfilePage() {
@@ -22,7 +23,7 @@ function ProfilePage() {
     const [passwordSignIn, setSignInPassword] = useState("");
     {/* Stored in session storage to keep the user logged in*/}
     const [isLoggedIn, setIsLoggedIn] = useState( () => {
-        sessionStorage.getItem("isLoggedIn") === "true"
+        return sessionStorage.getItem("isLoggedIn") === "true"
     });
 
     {/* This function is used to keep track of what filters are selected */}
@@ -82,13 +83,18 @@ function ProfilePage() {
     }
 
     {/* Send info to the backend when user tries to sign in */}
-    function handleSignInSubmit(e) {
+    async function handleSignInSubmit(e) {
         e.preventDefault();
-        alert(`Username: ${usernameSignIn}`);
-        setIsLoggedIn(true);
-        sessionStorage.setItem("isLoggedIn", "true");
-        setTimedPopup(false);
-        setSignInPopup(false);
+        try {
+            const data = await userCredentials(usernameSignIn, passwordSignIn);
+            sessionStorage.setItem("token", data.token);
+            sessionStorage.setItem("isLoggedIn", "true");
+            setIsLoggedIn(true);
+            setSignInPopup(false);
+            setTimedPopup(false);
+        } catch (err) {
+            alert("Failed to sign in. Please check your credentials and try again.");
+        }
         
     }
 

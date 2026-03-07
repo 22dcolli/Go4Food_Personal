@@ -28,5 +28,7 @@ func SetupProfileRoutes(r *gin.Engine, db *sql.DB) {
 			// Deleting a user by ID
 			users.DELETE("/:id", userHandler.DeleteUser)
 		}
+		// Login a user
+		v1.POST("/login", userHandler.LoginValidation)
 	}
 }
