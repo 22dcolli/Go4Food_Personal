@@ -1,9 +1,9 @@
 /* File contains the Profile page, so everthing to show the user their profile */
 import './ProfilePage.css';
 import { useState, useEffect, use } from 'react';
-import SettingsSidebar from '../components/SettingsSidebar';
-import Hamburger from '../components/Hamburger';
-import PopUp from '../components/PopUp';
+import SettingsSidebar from '../../components/SettingsSidebar';
+import Hamburger from '../../components/Hamburger';
+import PopUp from '../../components/PopUp';
 
 
 function ProfilePage() {

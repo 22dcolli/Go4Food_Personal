@@ -1,0 +1,31 @@
+
+import './FavoritesPage.css';
+import SettingsSidebar from '../../components/SettingsSidebar';
+import Hamburger from '../../components/Hamburger';
+import { useState } from 'react';
+
+function FavoritesPage() {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  return (
+    <div>
+        <div className="favorites-background" />
+        <SettingsSidebar
+            settingsOpen={settingsOpen}
+            setSettingsOpen={setSettingsOpen}
+            iconOption={"Finder3"}
+        />
+        <button onClick={() => {setSettingsOpen(!settingsOpen)}}
+            className={"settings-button"}>
+            <Hamburger />
+        </button>
+        <div className="favorites-text">
+            <h1>Favorites Page</h1>
+            <p>This is where your favorite searches will be displayed.</p>
+            <p>Coming Soon!</p>
+        </div>
+    </div>
+  );
+}
+
+export default FavoritesPage;
