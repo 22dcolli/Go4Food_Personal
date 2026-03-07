@@ -3,3 +3,9 @@
   text-decoration: none;
   color: inherit;
 }
+
+.settings-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

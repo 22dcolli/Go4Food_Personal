@@ -1,11 +1,10 @@
 /* File contains the Profile page, so everthing to show the user their profile */
 import './ProfilePage.css';
 import { useState, useEffect, use } from 'react';
-import SettingsSidebar from '../components/SettingsSidebar';
-import Hamburger from '../components/Hamburger';
-import PopUp from '../components/PopUp';
-import { userCredentials } from '../api/client';
-
+import SettingsSidebar from '../../components/SettingsSidebar';
+import Hamburger from '../../components/Hamburger';
+import PopUp from '../../components/PopUp';
+import { userCredentials } from '../../api/client';
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -18,6 +17,7 @@ function ProfilePage() {
     const [emailCreate, setCreateEmail] = useState("");
     const [usernameCreate, setCreateUsername] = useState("");
     const [passwordCreate, setCreatePassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
 
     const [usernameSignIn, setSignInUsername] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
@@ -56,6 +56,11 @@ function ProfilePage() {
     const handleCreatePassword = (e) => {
         const { value } = e.target;
         setCreatePassword(value);
+    }
+
+    const handleConfirmPassword = (e) => {
+        const { value } = e.target;
+        setConfirmPassword(value);
     }
 
     {/*Handle submit for creating an account is to send the form data 
@@ -211,6 +216,15 @@ function ProfilePage() {
                             value={passwordCreate}
                             placeholder = "Password"
                             onChange={handleCreatePassword}
+                        />
+                    </label>
+                    <label>
+                        <input
+                            type="password"
+                            required
+                            value={confirmPassword}
+                            placeholder = "Confirm Password"
+                            onChange={handleConfirmPassword}
                         />
                     </label>
                     <button type="submit">
