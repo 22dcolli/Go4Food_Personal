@@ -5,6 +5,7 @@ import { userParameters } from '../api/client';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
 import { FaArrowCircleUp } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom';
 
 
 function HomePage() {
@@ -14,6 +15,7 @@ function HomePage() {
   const[backendResponseFilters, setBackendResponseFilters] = useState("");
   const[loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -51,6 +53,7 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
+    navigate("/list");
   }
   return (
     <div className="homePage">
