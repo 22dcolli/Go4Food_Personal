@@ -2,13 +2,7 @@
    search.go
 
    Contributors: Keifer Buss
-   Last modified: 25 Feb 2026
-
-   TODO:
-   - Implement time, calories, pricing scoring
-   - Implement sorting of foodentries
-   - Implement weighting coefficients using regex
-   - Capture appropriate regex matches
+   Last modified: 07 Mar 2026
 
    REFERENCES
    Packages
@@ -66,13 +60,20 @@ type FoodEntry struct {
 func main() {
 	get_allergens("vegetarian vegan no yolk halal no eggs dairy-free intolerance to eggs no dairy or eggs lactose kosher keto no fish intolerant" +
 		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts")
+
+	print(median([]int{1, 2, 3, 4, 5, 6, 7, 8}))
+	print(median([]int{7, 3, 4, 5, 6, 2, 1}))
+	var c, _ = get_coefs(&[]int{1, 5, 3, 4, 6, 7, 8, 2}, false)
+	fmt.Println(c)
+	//ys =
 }
 
 // Obtains a sorted list of entries based on what the user searches for
-func search(input_text string) {
+func search(input_text string) error {
 	// Validates and formats the string for security and easier parsing
 	input_text = strings.ToValidUTF8(input_text, "")
 	input_text = strings.ToLower(input_text)
+	var err error
 	// Pseudo code:
 
 	// - Get database data (Requires database implementation)
@@ -80,14 +81,20 @@ func search(input_text string) {
 	entries := []FoodEntry{}
 
 	// - Get allergens (by profile data or search query)
-	allergens = get_allergens(input_text)
+	allergens, err = get_allergens(input_text)
+	if err != nil {
+		return err
+	}
 
 	// - Exclude results based off filters, allergens
 	entries = slices.DeleteFunc(entries, filter)
 	entries = slices.DeleteFunc(entries, dietary_restrictions)
 
 	// - Get scoring weights by parsing search terms
-	score_weights := get_weights(input_text)
+	score_weights, err := get_weights(input_text)
+	if err != nil {
+		return err
+	}
 
 	// - Score the rest of entries
 	for i := range entries {
@@ -98,19 +105,18 @@ func search(input_text string) {
 	//			Note: score differs between searches, so cache unsorted list because inserting values
 	// 				  because inserting scores into db would require another db access
 	// 				  (1 access to cache list then sort, 2 to insert score and then query by sorting)
-
-	// TODO: find a way to sort modify mergesort to account for data struct
-	//parallel_merge(&scores)
+	parallel_merge(&entries)
 
 	// - Display sorted entries in front end (requires frontend call) (may be separated into different method)
 	// RESULTING ENTRIES SHOULD NOT BE DELETED! They can be used for sorting by price, distance, etc
 	//
 	// But what happens when filters are reapplied?
+	return nil
 }
 
 // Creates scoring weights based off of search parsing (using regex for now).
 // ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
-func get_weights(input_text string) [parameters]uint8 {
+func get_weights(input_text string) ([parameters]uint8, error) {
 	// Ideally, we would want machine learning to determine strength of score based on:
 	// proximity, ratings, time until closing, time open, price, calories
 	// But we haven't received funding for it yet/plugged APIs yet, so we'll use regex here
@@ -126,80 +132,128 @@ func get_weights(input_text string) [parameters]uint8 {
 	// probably useless now but ill keep the examples
 
 	scores := [parameters]uint8{0, 0, 0, 0, 0, 0}
+	var err error
+	var re *regexp.Regexp
 	//https://regex101.com/r/pncQRY/1
 
 	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
 	// TODO: Find
 	// Distance ascending
-	var re = regexp.MustCompile(`(near|close\s+to)\s+me|(near|close)by`)
+	re, err = regexp.Compile(`(near|close\s+to)\s+me|(near|close)by`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Ratings ascending
-	re = regexp.MustCompile(`(best|greatest|highest)\s+(rated|reviewed)`)
+	re, err = regexp.Compile(`(best|greatest|highest)\s+(rated|reviewed)`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Ratings ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Time until closing ascending
 	// What is meant by time? Longest open or time until close/open? might add another parameter
-	re = regexp.MustCompile(`clos(es|ing)\s+(soon|short(ly)?|early)`)
+	re, err = regexp.Compile(`clos(es|ing)\s+(soon|short(ly)?|early)`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Time until closing ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Time until closing descending
-	re = regexp.MustCompile(``)
+	re, err = regexp.Compile(``)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Time until closing descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Open time ascending
-	re = regexp.MustCompile(`exclusive`)
+	re, err = regexp.Compile(`exclusive`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Open time ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Open time descending
-	re = regexp.MustCompile(``)
+	re, err = regexp.Compile(``)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Open time descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Price ascending
-	re = regexp.MustCompile(``)
+	re, err = regexp.Compile(``)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Price descending
-	re = regexp.MustCompile(``)
+	re, err = regexp.Compile(``)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Price descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Calories ascending
-	re = regexp.MustCompile(`(non?|small|low)(-|\s+)calori(c|es?)|slim(ming)?`)
+	re, err = regexp.Compile(`(non?|small|low)(-|\s+)calori(c|es?)|slim(ming)?`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Calories ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Calories descending
-	re = regexp.MustCompile(`(great|high)(-|\s+)calori(c|es?)|fatty|fattening`)
+	re, err = regexp.Compile(`(great|high)(-|\s+)calori(c|es?)|fatty|fattening`)
+	if err != nil {
+		return scores, err
+	}
 	fmt.Printf("Calories descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// If nothing found, set default to distance
 	if sum(&scores) == 0 {
 		scores[0] = 1
 	}
-	return scores
+	return scores, err
 }
 
 // Compiles a list of allergens based off regex matches.
 // If food entry contains any allergens in this list, it will be removed
-func get_allergens(input_text string) []string {
+func get_allergens(input_text string) ([]string, error) {
 	alist := []string{}
-	// This should probably be separated for easier substring access but this is a later thing
-	var re = regexp.MustCompile(`no\s+(\S+)(?:\s+or\s+(\S+))*`)
-	fmt.Printf("No [____]: %s\n", re.FindAllStringSubmatch(input_text, -1))
+	var err error = nil
+	var re *regexp.Regexp
 
-	re = regexp.MustCompile(`(?:(\S+)\s+allergy)|(?:allerg(?:ic|y)\s+to\s+(\S+))`)
+	// "No ____" may be a problematic string; leaving it out for now
+	/*
+		re, err = regexp.Compile(`no\s+(\S+)(?:\s+or\s+(\S+))*`)
+		if err != nil {
+			return alist, err
+		}
+		fmt.Printf("No [____]: %s\n", re.FindAllStringSubmatch(input_text, -1)) */
+
+	re, err = regexp.Compile(`(?:(\S+)\s+allergy)|(?:allerg(?:ic|y)\s+to\s+(\S+))`)
+	if err != nil {
+		return alist, err
+	}
 	fmt.Printf("Allergic to: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
-	re = regexp.MustCompile(`(?:(\S+)(?:-|\s+)intolerant)|(?:intoleran(?:ce|t)\s+to\s+(\S+))|(?:(\S+)[-\s]free)`)
+	re, err = regexp.Compile(`(?:(\S+)(?:-|\s+)intolerant)|(?:intoleran(?:ce|t)\s+to\s+(\S+))|(?:(\S+)[-\s]free)`)
+	if err != nil {
+		return alist, err
+	}
 	fmt.Printf("Intolerant: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
-	re = regexp.MustCompile(`veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`)
+	re, err = regexp.Compile(`veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`)
+	if err != nil {
+		return alist, err
+	}
 	fmt.Printf("Restrictions: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// "no peanuts or lactose"
 	// "allergic to peanuts"
 	// "lactose-intolerant" "lactose intolerant"
 
-	return alist
+	return alist, err
 }
 
 // Gets the score of one foodentry; dependent on scoring coefficients
@@ -258,7 +312,7 @@ func get_scores(entry FoodEntry, weights *[parameters]uint8) float32 {
 		score += 100 * float32(1/(1+(a/float64(cal_med))*math.Exp(float64(entry.calories-cal_med)))) * float32(weights[4])
 	}
 
-	return 0
+	return score
 }
 
 // Definitely a better way to do this -- I'll look at documentation later
