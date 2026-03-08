@@ -4,7 +4,7 @@ import { useState, useEffect, use } from 'react';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
-
+import { userCredentials, createUser } from '../../api/client';
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -23,7 +23,7 @@ function ProfilePage() {
     const [passwordSignIn, setSignInPassword] = useState("");
     {/* Stored in session storage to keep the user logged in*/}
     const [isLoggedIn, setIsLoggedIn] = useState( () => {
-        sessionStorage.getItem("isLoggedIn") === "true"
+        return sessionStorage.getItem("isLoggedIn") === "true"
     });
 
     {/* This function is used to keep track of what filters are selected */}
@@ -65,15 +65,20 @@ function ProfilePage() {
 
     {/*Handle submit for creating an account is to send the form data 
         to the backend when user deems info fit*/}
-    function handleCreateSubmit(e) {  
+    async function handleCreateSubmit(e) {  
         e.preventDefault();
-        alert(`First Name: ${firstName}, Last Name: ${lastName},
-             Email: ${emailCreate}, Username: ${usernameCreate}`);
-       
-        setIsLoggedIn(true);
-        sessionStorage.setItem("isLoggedIn", "true");
-        setTimedPopup(false);
-        setButtonPopup(false);
+        //alert(`First Name: ${firstName}, Last Name: ${lastName},
+        //     Email: ${emailCreate}, Username: ${usernameCreate}`);
+        try {
+            // Send the info to the backend to create
+            await createUser(emailCreate, passwordCreate, firstName, lastName);
+            setIsLoggedIn(true);
+            sessionStorage.setItem("isLoggedIn", "true");
+            setTimedPopup(false);
+            setButtonPopup(false);
+        } catch (err) {
+            alert("Failed to create account. Please try again.");
+        }
     }
 
     {/* These functions are used for sign in purposes*/}
@@ -88,13 +93,18 @@ function ProfilePage() {
     }
 
     {/* Send info to the backend when user tries to sign in */}
-    function handleSignInSubmit(e) {
+    async function handleSignInSubmit(e) {
         e.preventDefault();
-        alert(`Username: ${usernameSignIn}`);
-        setIsLoggedIn(true);
-        sessionStorage.setItem("isLoggedIn", "true");
-        setTimedPopup(false);
-        setSignInPopup(false);
+        try {
+            const data = await userCredentials(usernameSignIn, passwordSignIn);
+            sessionStorage.setItem("token", data.token);
+            sessionStorage.setItem("isLoggedIn", "true");
+            setIsLoggedIn(true);
+            setSignInPopup(false);
+            setTimedPopup(false);
+        } catch (err) {
+            alert("Failed to sign in. Please check your credentials and try again.");
+        }
         
     }
 
