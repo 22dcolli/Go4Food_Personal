@@ -12,9 +12,10 @@ function HomePage() {
   const [item, setItem] = useState("");
   const [mytxt, setMytxt] = useState("");
   const [backendResponseFoodItem, setBackendResponseFoodItem] = useState("");
-  const[backendResponseFilters, setBackendResponseFilters] = useState("");
-  const[loading, setLoading] = useState(false);
+  const [backendResponseFilters, setBackendResponseFilters] = useState("");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -24,6 +25,7 @@ function HomePage() {
 
   function handleChange(e) {
     setItem(e.target.value);
+    setSearch(e.target.value);
 
     if(e.target.value === "") {
       setBackendResponseFoodItem("");
@@ -35,7 +37,7 @@ function HomePage() {
 
   async function applyButtonLogic(){
     setSidebarOpen(false);
-    alert(`distance = ${distance} miles, price = $${price}`);
+    /*alert(`distance = ${distance} miles, price = $${price}`);*/
   }
   async function handleSubmit(e) {
     e.preventDefault();
@@ -53,7 +55,7 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
-    navigate("/list");
+    navigate(`/list?search=${item}`);
   }
   return (
     <div className="homePage">
@@ -108,7 +110,7 @@ function HomePage() {
       <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
             ${settingsOpen ? "right-shifted" : ""}`}>
         <div className = "search-container">
-          <form onSubmit={handleSubmit}>
+          <form className = "search-form" onSubmit={handleSubmit}>
             <label>
               <input
                 className="bar"
@@ -124,10 +126,11 @@ function HomePage() {
           </form>
         </div>
         
-        {/* Remove this line after testing */}
-        {mytxt && <p>Food You Typed: {mytxt}</p>}
-        {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
-        {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
+        {/* Remove this line after testing 
+          {mytxt && <p>Food You Typed: {mytxt}</p>}
+          {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
+          {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
+        */}
       </main>
     </div>
   );
