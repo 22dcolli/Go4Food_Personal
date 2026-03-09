@@ -16,3 +16,39 @@ export const userParameters = async (food, distance, price) => {
     return response.json();
 
 };
+
+// Function to send user credentials for authentication in the backend
+export const userCredentials = async (username, password) => {
+    const response = await fetch(`${API_BASE_URL}/api/v1/login`, {
+        // Giving the response the HTTP verb, content type, and using the JSON model to send the username and password
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: username, password }),
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to submit user credentials');
+    }   
+
+    return response.json();
+};
+
+// Function to send user credentials for creating the user
+export const createUser = async (email, password, firstName, lastName) => {
+    const response = await fetch(`${API_BASE_URL}/api/v1/users`, {
+        // Giving the response the HTTP verb, content type, and using the JSON model to send the email, password, first name, and last name
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password, firstName, lastName }),
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to create user');
+    }
+
+    return response.json();
+};
