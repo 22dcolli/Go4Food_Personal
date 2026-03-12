@@ -3,8 +3,20 @@ const API_BASE_URL = 'http://localhost:8080';
 
 // Function to send user parameters (food, distance, price) to the backend
 export const userParameters = async (food, distance, price) => {
-    // Create a URLSearchParams object so the food, distance, price passes as a query parameter
-    const parameters = new URLSearchParams({ item: food, distance, price });
+    const token = sessionStorage.getItem("token");
+    let allergens = [];
+    // If there is a token, get the user id and then retrieve the user's allergens
+    // Token means user is logged in
+    // If user not logged in, allergens will just be passes as an empty array
+    // FUTURE: May need to change this if we had allergen selection for not logged in users
+    if (token) {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        const allergenData = await getUserAllergens(payload.user_id);
+        // Add any allergens to the array, if none, array is empty
+        allergens = allergenData.allergens || [];
+    }
+    // Create a URLSearchParams object so the food, distance, price, and allergens passes as a query parameter
+    const parameters = new URLSearchParams({ item: food, distance, price, allergens });
     const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters}`);
 
     // If the response was not received successfully, throw an error
