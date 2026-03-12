@@ -1,18 +1,22 @@
 /* File contains the HomePage */
 import { useState } from 'react'
 import '../App.css'
-import { submitFilters, submitFoodItem } from '../api/client';
+import { userParameters } from '../api/client';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
+import { FaArrowCircleUp } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom';
 
 
 function HomePage() {
   const [item, setItem] = useState("");
   const [mytxt, setMytxt] = useState("");
   const [backendResponseFoodItem, setBackendResponseFoodItem] = useState("");
-  const[backendResponseFilters, setBackendResponseFilters] = useState("");
-  const[loading, setLoading] = useState(false);
+  const [backendResponseFilters, setBackendResponseFilters] = useState("");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -21,6 +25,7 @@ function HomePage() {
 
   function handleChange(e) {
     setItem(e.target.value);
+    setSearch(e.target.value);
 
     if(e.target.value === "") {
       setBackendResponseFoodItem("");
@@ -32,20 +37,8 @@ function HomePage() {
 
   async function applyButtonLogic(){
     setSidebarOpen(false);
-    alert(`distance = ${distance} miles, price = $${price}`);
-
-    try {
-      const response = await submitFilters(distance, price);
-      setBackendResponseFilters(response.message);
-      console.log("Backend response:", response);
-    } catch (err) {
-      setError(err.message);
-      console.error("Error submitting filters:", err);
-    } finally {
-      setLoading(false);
-    }
+    /*alert(`distance = ${distance} miles, price = $${price}`);*/
   }
-
   async function handleSubmit(e) {
     e.preventDefault();
     setMytxt(item);
@@ -53,7 +46,7 @@ function HomePage() {
     setError(null);
 
     try {
-      const response = await submitFoodItem(item);
+      const response = await userParameters(item, distance, price);
       setBackendResponseFoodItem(response.message);
       console.log("Backend response:", response);
     } catch (err) {
@@ -62,9 +55,10 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
+    navigate(`/list?search=${item}`);
   }
   return (
-    <div className="app">
+    <div className="homePage">
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <button onClick={() => setSidebarOpen(false)} className="close-button">
@@ -80,7 +74,7 @@ function HomePage() {
           <input
             type="range"
             min="0"
-            max="100"
+            max="50"
             value={distance}
             onChange={(e) => setDistance(Number(e.target.value))}
           />
@@ -115,21 +109,28 @@ function HomePage() {
       {/* Main content */}
       <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
             ${settingsOpen ? "right-shifted" : ""}`}>
-        <form onSubmit={handleSubmit}>
-          <label>
-            <input
-              className="bar"
-              type="text"
-              value={item}
-              onChange={handleChange}
-            />
-          </label>
-          <input type="submit" /> {/* We can use value to change the title */}
-        </form>
-        {mytxt && <p>Food You Typed: {mytxt}</p>}
-        {}
-        {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
-        {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
+        <div className = "search-container">
+          <form className = "search-form" onSubmit={handleSubmit}>
+            <label>
+              <input
+                className="bar"
+                type="text"
+                value={item}
+                onChange={handleChange}
+                placeholder = "Ex. Cheapest Milkshake Near Me..."
+              />
+            </label>
+            <button type="submit" className ="submit-button">
+              <FaArrowCircleUp  className = "arrow-icon"/>
+            </button>
+          </form>
+        </div>
+        
+        {/* Remove this line after testing 
+          {mytxt && <p>Food You Typed: {mytxt}</p>}
+          {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
+          {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
+        */}
       </main>
     </div>
   );
