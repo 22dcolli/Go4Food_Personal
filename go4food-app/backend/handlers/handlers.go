@@ -103,6 +103,26 @@ func (h *UserHandler) GetUserByID(c *gin.Context) {
 	c.JSON(http.StatusOK, user)
 }
 
+// Gets the user's allergens by user ID
+func (h *UserHandler) GetUserAllergensByID(c *gin.Context) {
+	// Get the ID from URL
+	id := c.Param("id")
+	// Convert the ID to an int64 for use in the database query
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+	// Query database by calling function in db package
+	allergens, err := db.GetUserAllergensByID(h.db, idInt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user allergens"})
+		return
+	}
+
+	c.JSON(http.StatusOK, allergens)
+}
+
 // Gets the user by email
 func (h *UserHandler) GetUserByEmail(c *gin.Context) {
 	// Get the email from URL
@@ -192,6 +212,32 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, updatedUser)
+}
+
+// Updates the user's allergens by user ID
+func (h *UserHandler) UpdateUserAllergens(c *gin.Context) {
+	// Get id and convert to int64
+	id := c.Param("id")
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+
+	// Get the model, make it a list since a user can have multiple allergens
+	var req []models.UserAllergy
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Tell the db to update by calling function in db package
+	if err := db.UpdateUserAllergens(h.db, idInt, req); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update user allergens"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "User allergens updated successfully"})
 }
 
 // Deletes the user in db by ID

@@ -84,6 +84,37 @@ func GetUserByID(db *sql.DB, id int64) (*models.User, error) {
 	return &user, nil
 }
 
+// Queries the database to get a user's allergens by their user ID
+// Returns the list of allergens and any errors
+func GetUserAllergensByID(db *sql.DB, userID int64) ([]models.UserAllergy, error) {
+	// Get all allergens for the user by user ID
+	rows, err := db.Query("SELECT id, user_id, allergen_name FROM User_Allergies WHERE user_id = ?", userID)
+	if err != nil {
+		return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+	}
+
+	// Close connection to database when done with query
+	defer rows.Close()
+
+	// Initialize list of user allergens, each allergen is a struct from model of UserAllergy
+	var allergens []models.UserAllergy
+	// Go through each row and append to the list of allergens
+	for rows.Next() {
+		var allergen models.UserAllergy
+		if err := rows.Scan(&allergen.ID, &allergen.UserID, &allergen.AllergenName); err != nil {
+			return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+		}
+		allergens = append(allergens, allergen)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+	}
+
+	// Return list of allergens
+	return allergens, nil
+}
+
 // Queries the database to get a user by their email, takes in db connection and the email of the user to get
 // Returns the user by a pointer to the User struct and any errors
 func GetUserByEmail(db *sql.DB, email string) (*models.User, error) {
@@ -131,6 +162,44 @@ func UpdateUser(db *sql.DB, id int64, req models.CreateUserRequest) (*models.Use
 
 	// Return the updated user
 	return GetUserByID(db, id)
+}
+
+// Queries the database to update a user's allergens by their user ID
+// Returns any errors
+func UpdateUserAllergens(db *sql.DB, userID int64, allergens []models.UserAllergy) error {
+	// Check if user exists before updating allergens
+	existingUser, err := GetUserByID(db, userID)
+	if err != nil {
+		return fmt.Errorf("UpdateUserAllergens: %v", err)
+	}
+
+	// If user is not in database
+	if existingUser == nil {
+		return fmt.Errorf("UpdateUserAllergens: user with id %d not found", userID)
+	}
+
+	// Delete pre-existing allergens so we can just replace with a new list
+	_, err = db.Exec(
+		`DELETE FROM User_Allergies WHERE user_id = ?`,
+		userID,
+	)
+	if err != nil {
+		return fmt.Errorf("UpdateUserAllergens: %v", err)
+	}
+
+	// For each allergen in the list, insert it into the database corresponding to the user ID
+	for _, allergen := range allergens {
+		_, err = db.Exec(
+			`INSERT INTO User_Allergies (user_id, allergen_name) VALUES (?, ?)`,
+			userID, allergen.AllergenName,
+		)
+		if err != nil {
+			return fmt.Errorf("UpdateUserAllergens: %v", err)
+		}
+	}
+
+	return nil
+
 }
 
 // Queries the database to delete a user by selected ID, takes db connection and id

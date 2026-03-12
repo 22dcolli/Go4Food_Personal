@@ -52,3 +52,35 @@ export const createUser = async (email, password, firstName, lastName) => {
 
     return response.json();
 };
+
+export const getUserAllergens = async (userId) => {
+    // Send a GET to get the user's allergens by user ID and return JSON response
+    const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
+        method: 'GET',
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to fetch user allergens');
+    }
+
+    return response.json();
+};
+
+export const updateUserAllergens = async (userId, allergens) => {
+    // Send a PUT to update the user's allergens by user ID and return JSON response
+    const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(allergens),
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to update user allergens');
+    }
+
+    return response.json();
+};
+
+
