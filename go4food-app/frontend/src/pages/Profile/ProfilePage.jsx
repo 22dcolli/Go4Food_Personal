@@ -162,6 +162,11 @@ function ProfilePage() {
         if(isLoggedIn) {
             // Get JWT token, decode to get user id
             const token = sessionStorage.getItem("token");
+            // If there is no token, return since no user is logged in
+            if(!token) {
+                console.log("No token found, user might not be logged in.");
+                return;
+            }
             const payload = JSON.parse(atob(token.split('.')[1]));
             const userId = payload.user_id;
 
