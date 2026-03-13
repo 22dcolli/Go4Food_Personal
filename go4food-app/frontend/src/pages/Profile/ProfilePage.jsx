@@ -4,7 +4,7 @@ import { useState, useEffect, use } from 'react';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
-import { userCredentials, createUser } from '../../api/client';
+import { userCredentials, createUser, updateUserAllergens, getUserAllergens } from '../../api/client';
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -126,12 +126,62 @@ function ProfilePage() {
         alert("Preference 3");
     }
 
+    {/* Logic and button to save preferences */}
+    const handleSavePreferences = async () => {
+        // Check if the user is logged in, if not show alert
+        if(!isLoggedIn) {
+            alert("Please sign in to save preferences.");
+            return;
+        }
+        try {
+            // Get JWT token, then decode to get the user's id so we are able to save the preferences
+            const token = sessionStorage.getItem("token");
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            const userId = payload.user_id;
+
+            // Map the items with the allergen mapped to the user id and send to the backend to update profile information
+            const allergens = selectedItems.map(name => ({ user_id: userId, allergen_name: name }));
+            await updateUserAllergens(userId, allergens);
+            alert("Preferences saved successfully!");
+        } catch (err) {
+            alert("Failed to save preferences. Please try again.");
+        }
+    };
+
     useEffect(() => {
         if (!isLoggedIn) {
             const timer = setTimeout(() => {
                 setTimedPopup(true);
             }, 500);
             return () => clearTimeout(timer);
+        }
+    }, [isLoggedIn]);
+
+    useEffect(() => {
+        // If the user is logged in
+        if(isLoggedIn) {
+            // Get JWT token, decode to get user id
+            const token = sessionStorage.getItem("token");
+            // If there is no token, return since no user is logged in
+            if(!token) {
+                console.log("No token found, user might not be logged in.");
+                return;
+            }
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            const userId = payload.user_id;
+
+            // Query for the user's allergens from backend
+            getUserAllergens(userId).then(allergens => {
+                const savedAllergens = {};
+                // Get the allergens that are saved
+                allergens.forEach(allergen => {
+                    savedAllergens[allergen.allergen_name] = true;
+                });
+                // Set the filters to the user's saved allergens
+                setFilters(savedAllergens);
+            }).catch(err => {
+                console.error("Failed to fetch user allergens:", err);
+            });
         }
     }, [isLoggedIn]);
 
@@ -148,6 +198,9 @@ function ProfilePage() {
             </button>
             <button onClick= {preference3} className ="preference-button">
                 Preference 3
+            </button>
+            <button onClick = {handleSavePreferences} className="save-preferences-button">
+                 Save Preferences
             </button>
             <SettingsSidebar
                 settingsOpen={settingsOpen}
