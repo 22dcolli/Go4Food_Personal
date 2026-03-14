@@ -10,23 +10,19 @@
   height: 50px;
   width: 625px;
   max-width: 80vw;
-  border:none;
+  border: none;
   background-color: #D9D9D9;
   text-align: center;
-
   margin-bottom: 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* To keep the search bar and icons together */
+/* Home page search positioning */
 .search-container {
-  position:absolute;
-  top: 65%;
-  left:50%;
-  
-  /* Used to center the search bar */
+  position: absolute;
+  top: 50%;
+  left: 50%;
   transform: translateX(-50%);
-
 }
 
 input:focus::placeholder {
@@ -44,32 +40,37 @@ input:focus::placeholder {
   position: absolute;
   top: 38%;
   right: 10px;
-  transform: translateY(-50%); /* Center the button vertically */
+  transform: translateY(-50%);
   cursor: pointer;
 }
 
 .search-form {
   position: relative;
   display: inline-block;
-} 
+}
 
 .homePage::before {
-  content: ""; 
+  content: "";
   position: fixed;
   inset: 0;
-
   background-image: url("./Food-Wallpaper.png");
   background-size: cover;
   background-position: center;
   pointer-events: none;
-  opacity: 0.25;      
+  opacity: 0.25;
 }
 
 .homePage {
   display: flex;
   position: relative;
-  height:100vh;
-  overflow-x:hidden;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+.resultsPage {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .main {
@@ -97,9 +98,9 @@ input:focus::placeholder {
   background-color: #D9D9D9;
   border: none;
   font-weight: bold;
-  z-index:5;
+  z-index: 15;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
+  cursor: pointer;
 }
 
 /* Sidebar back button styling */
@@ -113,16 +114,17 @@ input:focus::placeholder {
   background-color: #D9D9D9;
   border: none;
   font-weight: bold;
-  cursor:pointer;
+  cursor: pointer;
 }
+
 .apply-button {
   position: absolute;
   top: 0.60rem;
   right: 0.5rem;
-  background-color:#D9D9D9;
+  background-color: #D9D9D9;
   border: none;
   font-weight: bold;
-  cursor:pointer;
+  cursor: pointer;
 }
 
 /* Sidebar styling content */
@@ -136,7 +138,7 @@ input:focus::placeholder {
   background-color: #D9D9D9;
   color: black;
   padding: 1rem;
-  z-index: 10;
+  z-index: 30;
   transform: translateX(100%);
   transition: transform 0.3s ease;
 }
@@ -147,10 +149,13 @@ input:focus::placeholder {
 
 .slider-group {
   margin-top: 4rem;
+  width: 100%;
+  text-align: left;
 }
 
 .slider-group input[type="range"] {
   width: 100%;
+  margin-bottom: 1rem;
 }
 
 /* Hamburger icon styling */
@@ -162,16 +167,15 @@ input:focus::placeholder {
   display: flex;
   justify-content: space-around;
   flex-flow: column nowrap;
-  z-index: 10;
   background-color: #D9D9D9;
   padding: 5px;
   border-radius: 6px;
   position: fixed;
-  z-index: 16;
+  z-index: 36;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.burger{
+.burger {
   width: 2rem;
   height: 0.25rem;
   border-radius: 10px;
@@ -189,7 +193,7 @@ input:focus::placeholder {
   background-color: #D9D9D9;
   color: black;
   padding: 1rem;
-  z-index: 20;
+  z-index: 35;
   transform: translateX(-100%);
   transition: transform 0.3s ease;
 }
@@ -202,14 +206,12 @@ input:focus::placeholder {
   position: fixed;
   top: 2rem;
   left: 2rem;
-
   background: none;
   border: none;
   padding: 0;
   margin: 0;
-
   cursor: pointer;
-  z-index: 16;
+  z-index: 36;
 }
 
 /* Settings page styling */
@@ -223,44 +225,241 @@ input:focus::placeholder {
   background-color: #D9D9D9;
   border: none;
   font-weight: bold;
-  cursor:pointer;
+  cursor: pointer;
 }
 
-
-/*
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Results page layout */
+.results-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  width: 100%;
+  min-height: 100vh;
+  background: #6AD7E5;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.results-panel {
+  background: #6AD7E5;
+  padding: 1rem;
+  overflow-y: auto;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.map-panel {
+  height: 100vh;
+  position: relative;
+}
+
+.google-map {
+  width: 100%;
+  height: 100%;
+}
+
+.results-topbar {
+  padding-top: 4.8rem;
+}
+
+.results-search-form {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.results-search-input {
+  width: 100%;
+  height: 52px;
+  border-radius: 24px;
+  border: none;
+  padding: 0 56px 0 18px;
+  font-size: 16px;
+  background: #f0f0f0;
+  box-sizing: border-box;
+}
+
+.results-submit-button {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.results-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.toolbar-button,
+.sort-select {
+  border: none;
+  border-radius: 18px;
+  padding: 10px 14px;
+  background: #D9D9D9;
+  font-weight: bold;
+}
+
+.results-summary {
+  text-align: left;
+  margin-bottom: 1rem;
+  color: #102733;
+  font-weight: 600;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-1px);
+}
+
+.result-card.selected {
+  border-color: #0d4f5d;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.result-card-header {
+  margin-bottom: 0.5rem;
+}
+
+.result-restaurant-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.result-address {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.85rem;
+  color: #28414a;
+}
+
+.result-main-row {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.result-icon-box {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf7fb;
+  border-radius: 10px;
+  font-size: 1.8rem;
+}
+
+.result-content {
+  flex: 1;
+}
+
+.result-price-item-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.result-price {
+  font-weight: 800;
+  color: #083746;
+}
+
+.result-item {
+  font-weight: 600;
+}
+
+.result-distance,
+.result-description,
+.result-meta {
+  margin: 0.3rem 0;
+  font-size: 0.92rem;
+  color: #183740;
+}
+
+.more-info-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: #0a49b0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.error-text {
+  color: #9b1c1c;
+}
+
+.map-marker {
+  width: 28px;
+  height: 28px;
+  background: #d62828;
+  color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.map-marker.selected {
+  background: #1d4ed8;
+  transform: scale(1.1);
+}
+
+.user-marker {
+  background: white;
+  color: black;
+  border: 2px solid #1d4ed8;
+  border-radius: 16px;
+  padding: 6px 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.map-info-window p {
+  margin: 0.25rem 0 0 0;
+}
+
+.results-floating-button {
+  right: 2rem;
+}
+
+@media (max-width: 900px) {
+  .results-layout {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .map-panel {
+    height: 50vh;
+  }
+
+  .results-panel {
+    height: auto;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-  */
