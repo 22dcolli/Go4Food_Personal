@@ -19,7 +19,7 @@ function ProfilePage() {
     const [passwordCreate, setCreatePassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    const [usernameSignIn, setSignInUsername] = useState("");
+    const [emailSignIn, setSignInEmail] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
 
     /* Stored in session storage to keep the user logged in */
@@ -79,9 +79,9 @@ function ProfilePage() {
     }
 
     /* These functions are used for sign in purposes */
-    const handleSignInUsername = (e) => {
+    const handleSignInEmail = (e) => {
         const { value } = e.target;
-        setSignInUsername(value);
+        setSignInEmail(value);
     };
 
     const handleSignInPassword = (e) => {
@@ -93,7 +93,7 @@ function ProfilePage() {
     async function handleSignInSubmit(e) {
         e.preventDefault();
         try {
-            const data = await userCredentials(usernameSignIn, passwordSignIn);
+            const data = await userCredentials(emailSignIn, passwordSignIn);
             sessionStorage.setItem("token", data.token);
             sessionStorage.setItem("isLoggedIn", "true");
             setIsLoggedIn(true);
@@ -324,9 +324,9 @@ function ProfilePage() {
                         <input
                             type="text"
                             required
-                            value={usernameSignIn}
-                            placeholder="Username"
-                            onChange={handleSignInUsername}
+                            value={emailSignIn}
+                            placeholder="Email"
+                            onChange={handleSignInEmail}
                         />
                     </label>
                     <label>
@@ -470,7 +470,7 @@ function ProfilePage() {
                         Eggs
                     </label>
 
-                    <label className="boldText">
+                    <label>
                         <input
                             type="checkbox"
                             name="Soybeans"

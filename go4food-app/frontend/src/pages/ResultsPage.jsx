@@ -19,6 +19,14 @@ function ResultsPage() {
   const [item, setItem] = useState(initialQuery);
   const [distance, setDistance] = useState(initialDistance);
   const [price, setPrice] = useState(initialPrice);
+  const [filters, setFilters] = useState(() => {
+    try {
+      const stored = sessionStorage.getItem("filters");
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  });
   const [results, setResults] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [sortBy, setSortBy] = useState('relevance');
@@ -114,6 +122,15 @@ function ResultsPage() {
     setSearchParams(params);
   }
 
+  const handleFilterChange = (e) => {
+    const { name, checked } = e.target;
+    setFilters((prev) => ({ ...prev, [name]: checked }));
+  };
+
+  useEffect(() => {
+    sessionStorage.setItem("filters", JSON.stringify(filters));
+  }, [filters]);
+
   const sortedResults = useMemo(() => {
     const copy = [...results];
 
@@ -174,6 +191,141 @@ function ResultsPage() {
             value={price}
             onChange={(e) => setPrice(Number(e.target.value))}
           />
+        </div>
+
+        <div className="checkbox-row">
+          <div className="checkbox-column">
+            <h3 className="title">Dietary Restrictions:</h3>
+            <label>
+              <input
+                type="checkbox"
+                name="Pescatarian"
+                checked={filters.Pescatarian || false}
+                onChange={handleFilterChange}
+              />
+              Pescatarian
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Vegetarian"
+                checked={filters.Vegetarian || false}
+                onChange={handleFilterChange}
+              />
+              Vegetarian
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Vegan"
+                checked={filters.Vegan || false}
+                onChange={handleFilterChange}
+              />
+              Vegan
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="LactoseIntolerant"
+                checked={filters.LactoseIntolerant || false}
+                onChange={handleFilterChange}
+              />
+              Lactose Intolerant
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="GlutenFree"
+                checked={filters.GlutenFree || false}
+                onChange={handleFilterChange}
+              />
+              Gluten Free
+            </label>
+          </div>
+          <div className="checkbox-column">
+            <h3 className="title">Allergens:</h3>
+            <label>
+              <input
+                type="checkbox"
+                name="Peanut"
+                checked={filters.Peanut || false}
+                onChange={handleFilterChange}
+              />
+              Peanut
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="TreeNut"
+                checked={filters.TreeNut || false}
+                onChange={handleFilterChange}
+              />
+              Tree Nuts
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Fish"
+                checked={filters.Fish || false}
+                onChange={handleFilterChange}
+              />
+              Fish
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Shellfish"
+                checked={filters.Shellfish || false}
+                onChange={handleFilterChange}
+              />
+              Shellfish
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Soybeans"
+                checked={filters.Soybeans || false}
+                onChange={handleFilterChange}
+              />
+              Soybeans
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Seasame"
+                checked={filters.Seasame || false}
+                onChange={handleFilterChange}
+              />
+              Seasame
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Milk"
+                checked={filters.Milk || false}
+                onChange={handleFilterChange}
+              />
+              Milk
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Eggs"
+                checked={filters.Eggs || false}
+                onChange={handleFilterChange}
+              />
+              Eggs
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Wheat"
+                checked={filters.Wheat || false}
+                onChange={handleFilterChange}
+              />
+              Wheat
+            </label>
+          </div>
         </div>
       </aside>
 
