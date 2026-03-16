@@ -1,5 +1,18 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
+export const getUserAllergens = async (userId) => {
+  // Send a GET to get the user's allergens by user ID and return JSON response
+  const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
+    method: 'GET',
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch user allergens');
+  }
+
+  return response.json();
+};
+
 // Function to send user parameters (food, distance, price, optional location) to the backend
 export const userParameters = async (food, distance, price, lat = null, lon = null) => {
   const parameters = new URLSearchParams();
@@ -20,6 +33,19 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
 
   if (lon !== undefined && lon !== null) {
     parameters.append('lon', lon);
+  }
+
+  const token = sessionStorage.getItem('token');
+  let allergens = [];
+
+  if (token) {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    const allergenData = await getUserAllergens(payload.user_id);
+    allergens = allergenData.allergens || [];
+  }
+
+  if(allergens.length > 0) {
+    parameters.append('allergens', allergens.join(','));
   }
 
   const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters.toString()}`);
@@ -73,19 +99,6 @@ export const createUser = async (email, password, firstName, lastName) => {
 
   if (!response.ok) {
     throw new Error('Failed to create user');
-  }
-
-  return response.json();
-};
-
-export const getUserAllergens = async (userId) => {
-  // Send a GET to get the user's allergens by user ID and return JSON response
-  const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
-    method: 'GET',
-  });
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch user allergens');
   }
 
   return response.json();
