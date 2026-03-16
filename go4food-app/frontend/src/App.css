@@ -20,7 +20,7 @@
 /* Home page search positioning */
 .search-container {
   position: absolute;
-  top: 50%;
+  top: 65%;
   left: 50%;
   transform: translateX(-50%);
 }

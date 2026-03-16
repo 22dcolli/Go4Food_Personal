@@ -109,7 +109,15 @@ function ProfilePage() {
         (key) => filters[key]
     );
 
-    /* Use these functions to handle preference selections */
+    function handleLogOut() {
+        sessionStorage.removeItem("token");
+        sessionStorage.setItem("isLoggedIn", "false");
+        setIsLoggedIn(false);
+        setFilters({});
+    }
+
+    /* Use these functions to handle preference selections
+        Right now we don't have multiple preferences, enable when we do. 
     function preference1() {
         alert("Preference 1");
     }
@@ -120,7 +128,7 @@ function ProfilePage() {
 
     function preference3() {
         alert("Preference 3");
-    }
+    } */
 
     /* Logic and button to save preferences */
     const handleSavePreferences = async () => {
@@ -188,6 +196,8 @@ function ProfilePage() {
             {!isLoggedIn && <div className="locked-overlay" />}
             <h1 className="profileGap">Profile Page</h1>
 
+            {/* Temporailiy removing these buttons, if we have time
+                look into how to save preferences  
             <button onClick={preference1} className="preference-button">
                 Preference 1
             </button>
@@ -196,7 +206,7 @@ function ProfilePage() {
             </button>
             <button onClick={preference3} className="preference-button">
                 Preference 3
-            </button>
+            </button> */}  
             <button onClick={handleSavePreferences} className="save-preferences-button">
                 Save Preferences
             </button>
@@ -212,11 +222,13 @@ function ProfilePage() {
                 <Hamburger />
             </button>
 
-            <button onClick={() => { setButtonPopup(true); setSignInPopup(false); }}
-                className={`create-account-button 
-                ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
-                Create Account
-            </button>
+            { !isLoggedIn && (
+                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); }}
+                    className={`create-account-button 
+                    ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
+                    Create Account
+                </button>
+            )}
 
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
                 <h3>Sign in or Create an Account to use save filter preferences</h3>
@@ -296,11 +308,13 @@ function ProfilePage() {
                 </form>
             </PopUp>
 
-            <button onClick={() => { setSignInPopup(true); setButtonPopup(false); }}
-                className={`sign-in-button 
-                ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
-                Sign in
-            </button>
+            { !isLoggedIn && (
+                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); }}
+                    className={`sign-in-button 
+                    ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
+                    Sign in
+                </button>
+            )}
 
             {/* PopUp for signing in */}
             <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
@@ -477,6 +491,12 @@ function ProfilePage() {
                     </label>
                 </div>
             </div>
+
+            { isLoggedIn && (
+                <button onClick={handleLogOut} className="log-out-button">
+                    Log Out
+                </button>
+            )}
 
             {/* Used to display selection, will remove later */}
             {selectedItems.length > 0 && (
