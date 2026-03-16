@@ -1,6 +1,6 @@
-/* File contains the Profile page, so everthing to show the user their profile */
+/* File contains the Profile page, so everything to show the user their profile */
 import './ProfilePage.css';
-import { useState, useEffect, use } from 'react';
+import { useState, useEffect } from 'react';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
@@ -21,56 +21,53 @@ function ProfilePage() {
 
     const [usernameSignIn, setSignInUsername] = useState("");
     const [passwordSignIn, setSignInPassword] = useState("");
-    {/* Stored in session storage to keep the user logged in*/}
-    const [isLoggedIn, setIsLoggedIn] = useState( () => {
-        return sessionStorage.getItem("isLoggedIn") === "true"
+
+    /* Stored in session storage to keep the user logged in */
+    const [isLoggedIn, setIsLoggedIn] = useState(() => {
+        return sessionStorage.getItem("isLoggedIn") === "true";
     });
 
-    {/* This function is used to keep track of what filters are selected */}
+    /* This function is used to keep track of what filters are selected */
     const handleChange = (e) => {
         const { name, checked } = e.target;
-        setFilters((prev) => ({...prev, [name]: checked}));
+        setFilters((prev) => ({ ...prev, [name]: checked }));
     };
 
-    {/*These functions below are all used to update the state of the respective form*/}
+    /* These functions below are all used to update the state of the respective form */
     const handleFirstName = (e) => {
         const { value } = e.target;
         setFirstName(value);
-    }
+    };
 
     const handleLastName = (e) => {
         const { value } = e.target;
         setLastName(value);
-    }
+    };
 
     const handleCreateEmail = (e) => {
         const { value } = e.target;
         setCreateEmail(value);
-    }
+    };
 
     const handleCreateUsername = (e) => {
         const { value } = e.target;
         setCreateUsername(value);
-    }
+    };
 
     const handleCreatePassword = (e) => {
         const { value } = e.target;
         setCreatePassword(value);
-    }
+    };
 
     const handleConfirmPassword = (e) => {
         const { value } = e.target;
         setConfirmPassword(value);
-    }
+    };
 
-    {/*Handle submit for creating an account is to send the form data 
-        to the backend when user deems info fit*/}
-    async function handleCreateSubmit(e) {  
+    /* Handle submit for creating an account */
+    async function handleCreateSubmit(e) {
         e.preventDefault();
-        //alert(`First Name: ${firstName}, Last Name: ${lastName},
-        //     Email: ${emailCreate}, Username: ${usernameCreate}`);
         try {
-            // Send the info to the backend to create
             await createUser(emailCreate, passwordCreate, firstName, lastName);
             setIsLoggedIn(true);
             sessionStorage.setItem("isLoggedIn", "true");
@@ -81,18 +78,18 @@ function ProfilePage() {
         }
     }
 
-    {/* These functions are used for sign in purposes*/}
+    /* These functions are used for sign in purposes */
     const handleSignInUsername = (e) => {
         const { value } = e.target;
         setSignInUsername(value);
-    }
+    };
 
     const handleSignInPassword = (e) => {
         const { value } = e.target;
         setSignInPassword(value);
-    }
+    };
 
-    {/* Send info to the backend when user tries to sign in */}
+    /* Send info to the backend when user tries to sign in */
     async function handleSignInSubmit(e) {
         e.preventDefault();
         try {
@@ -105,15 +102,14 @@ function ProfilePage() {
         } catch (err) {
             alert("Failed to sign in. Please check your credentials and try again.");
         }
-        
     }
 
-    {/*This is used to display the selected filters, will remove later*/}
+    /* This is used to display the selected filters, will remove later */
     const selectedItems = Object.keys(filters).filter(
         (key) => filters[key]
     );
 
-    {/* Use these functions to handle preference selections */}
+    /* Use these functions to handle preference selections */
     function preference1() {
         alert("Preference 1");
     }
@@ -126,10 +122,10 @@ function ProfilePage() {
         alert("Preference 3");
     }
 
-    {/* Logic and button to save preferences */}
+    /* Logic and button to save preferences */
     const handleSavePreferences = async () => {
         // Check if the user is logged in, if not show alert
-        if(!isLoggedIn) {
+        if (!isLoggedIn) {
             alert("Please sign in to save preferences.");
             return;
         }
@@ -159,14 +155,16 @@ function ProfilePage() {
 
     useEffect(() => {
         // If the user is logged in
-        if(isLoggedIn) {
+        if (isLoggedIn) {
             // Get JWT token, decode to get user id
             const token = sessionStorage.getItem("token");
-            // If there is no token, return since no user is logged in
-            if(!token) {
+
+            // If there is no token, return since no user is fully signed in yet
+            if (!token) {
                 console.log("No token found, user might not be logged in.");
                 return;
             }
+
             const payload = JSON.parse(atob(token.split('.')[1]));
             const userId = payload.user_id;
 
@@ -186,33 +184,35 @@ function ProfilePage() {
     }, [isLoggedIn]);
 
     return (
-        <div className ="profilePage">
-
+        <div className="profilePage">
             {!isLoggedIn && <div className="locked-overlay" />}
-            <h1 className = "profileGap">Profile Page</h1>
-            <button onClick= {preference1} className ="preference-button">
+            <h1 className="profileGap">Profile Page</h1>
+
+            <button onClick={preference1} className="preference-button">
                 Preference 1
             </button>
-            <button onClick= {preference2} className ="preference-button">
+            <button onClick={preference2} className="preference-button">
                 Preference 2
             </button>
-            <button onClick= {preference3} className ="preference-button">
+            <button onClick={preference3} className="preference-button">
                 Preference 3
             </button>
-            <button onClick = {handleSavePreferences} className="save-preferences-button">
-                 Save Preferences
+            <button onClick={handleSavePreferences} className="save-preferences-button">
+                Save Preferences
             </button>
+
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption = "Finder"
+                iconOption="Finder"
             />
-            <button onClick={() => {setSettingsOpen(!settingsOpen)}}
+
+            <button onClick={() => { setSettingsOpen(!settingsOpen); }}
                 className={"settings-button"}>
                 <Hamburger />
             </button>
 
-            <button onClick={() => {setButtonPopup(true); setSignInPopup(false);}} 
+            <button onClick={() => { setButtonPopup(true); setSignInPopup(false); }}
                 className={`create-account-button 
                 ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
                 Create Account
@@ -220,15 +220,16 @@ function ProfilePage() {
 
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
                 <h3>Sign in or Create an Account to use save filter preferences</h3>
-                <button onClick={() => {setButtonPopup(true); setSignInPopup(false); setTimedPopup(false);}} 
+                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
                     className="prompt-account-button">
                     Create Account
                 </button>
-                <button onClick={() => {setSignInPopup(true); setButtonPopup(false); setTimedPopup(false);}} 
+                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); setTimedPopup(false); }}
                     className={"prompt-sign-button"}>
                     Sign in
                 </button>
             </PopUp>
+
             {/* PopUp for creating an account */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
                 <form onSubmit={handleCreateSubmit}>
@@ -237,7 +238,7 @@ function ProfilePage() {
                         <input
                             type="text"
                             value={firstName}
-                            placeholder = "First Name"
+                            placeholder="First Name"
                             onChange={handleFirstName}
                         />
                     </label>
@@ -245,7 +246,7 @@ function ProfilePage() {
                         <input
                             type="text"
                             value={lastName}
-                            placeholder = "Last Name"
+                            placeholder="Last Name"
                             onChange={handleLastName}
                         />
                     </label>
@@ -254,7 +255,7 @@ function ProfilePage() {
                             type="text"
                             required
                             value={emailCreate}
-                            placeholder = "Email"
+                            placeholder="Email"
                             onChange={handleCreateEmail}
                         />
                     </label>
@@ -263,7 +264,7 @@ function ProfilePage() {
                             type="text"
                             required
                             value={usernameCreate}
-                            placeholder = "Username"
+                            placeholder="Username"
                             onChange={handleCreateUsername}
                         />
                     </label>
@@ -272,7 +273,7 @@ function ProfilePage() {
                             type="password"
                             required
                             value={passwordCreate}
-                            placeholder = "Password"
+                            placeholder="Password"
                             onChange={handleCreatePassword}
                         />
                     </label>
@@ -281,20 +282,21 @@ function ProfilePage() {
                             type="password"
                             required
                             value={confirmPassword}
-                            placeholder = "Confirm Password"
+                            placeholder="Confirm Password"
                             onChange={handleConfirmPassword}
                         />
                     </label>
                     <button type="submit">
                         Submit
                     </button>
+
                     {/* Remove later, just to show what is being inputted in the form */}
                     {firstName && lastName && emailCreate && usernameCreate &&
-                    <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate}</p>}
+                        <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate}</p>}
                 </form>
             </PopUp>
 
-            <button onClick={() => {setSignInPopup(true); setButtonPopup(false);}} 
+            <button onClick={() => { setSignInPopup(true); setButtonPopup(false); }}
                 className={`sign-in-button 
                 ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
                 Sign in
@@ -309,32 +311,33 @@ function ProfilePage() {
                             type="text"
                             required
                             value={usernameSignIn}
-                            placeholder = "Username"
+                            placeholder="Username"
                             onChange={handleSignInUsername}
                         />
                     </label>
-                        <label>
-                            <input
-                                type="password"
-                                required
-                                value={passwordSignIn}
-                                placeholder = "Password"
-                                onChange={handleSignInPassword}
-                            />
+                    <label>
+                        <input
+                            type="password"
+                            required
+                            value={passwordSignIn}
+                            placeholder="Password"
+                            onChange={handleSignInPassword}
+                        />
                     </label>
                     <button type="submit">
                         Submit
                     </button>
                 </form>
             </PopUp>
-            <div className ="checkbox-section">
-                <div className ="column">
-                    <h3 className ="gapReduce">Dietary Restrictions: </h3>
+
+            <div className="checkbox-section">
+                <div className="column">
+                    <h3 className="gapReduce">Dietary Restrictions: </h3>
                     <label>
                         <input
                             type="checkbox"
                             name="Pescatarian"
-                            checked={filters.Pescatarian}
+                            checked={filters.Pescatarian || false}
                             onChange={handleChange}
                         />
                         Pescatarian
@@ -342,139 +345,140 @@ function ProfilePage() {
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Vegetarian"
-                        checked={filters.Vegetarian}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Vegetarian"
+                            checked={filters.Vegetarian || false}
+                            onChange={handleChange}
                         />
                         Vegetarian
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Vegan"
-                        checked={filters.Vegan}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Vegan"
+                            checked={filters.Vegan || false}
+                            onChange={handleChange}
                         />
                         Vegan
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="LactoseIntolerant"
-                        checked={filters.LactoseIntolerant}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="LactoseIntolerant"
+                            checked={filters.LactoseIntolerant || false}
+                            onChange={handleChange}
                         />
                         Lactose Intolerant
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="GlutenFree"
-                        checked={filters.GlutenFree}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="GlutenFree"
+                            checked={filters.GlutenFree || false}
+                            onChange={handleChange}
                         />
                         Gluten Free
                     </label>
                 </div>
-                <div className ="column">
-                    <h3 className ="gapReduce">Allergens: </h3>
+
+                <div className="column">
+                    <h3 className="gapReduce">Allergens: </h3>
                     <label>
                         <input
-                        type="checkbox"
-                        name="Peanut"
-                        checked={filters.Peanut}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Peanut"
+                            checked={filters.Peanut || false}
+                            onChange={handleChange}
                         />
                         Peanut
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="TreeNut"
-                        checked={filters.TreeNut}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="TreeNut"
+                            checked={filters.TreeNut || false}
+                            onChange={handleChange}
                         />
                         Tree Nuts
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Fish"
-                        checked={filters.Fish}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Fish"
+                            checked={filters.Fish || false}
+                            onChange={handleChange}
                         />
                         Fish
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Shellfish"
-                        checked={filters.Shellfish}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Shellfish"
+                            checked={filters.Shellfish || false}
+                            onChange={handleChange}
                         />
                         Shellfish
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Seasame"
-                        checked={filters.Seasame}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Seasame"
+                            checked={filters.Seasame || false}
+                            onChange={handleChange}
                         />
                         Seasame
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Milk"
-                        checked={filters.Milk}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Milk"
+                            checked={filters.Milk || false}
+                            onChange={handleChange}
                         />
                         Milk
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Eggs"
-                        checked={filters.Eggs}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Eggs"
+                            checked={filters.Eggs || false}
+                            onChange={handleChange}
                         />
                         Eggs
                     </label>
 
-                    <label className ="boldText">
+                    <label className="boldText">
                         <input
-                        type="checkbox"
-                        name="Soybeans"
-                        checked={filters.Soybeans}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Soybeans"
+                            checked={filters.Soybeans || false}
+                            onChange={handleChange}
                         />
                         Soybeans
                     </label>
 
                     <label>
                         <input
-                        type="checkbox"
-                        name="Wheat"
-                        checked={filters.Wheat}
-                        onChange={handleChange}
+                            type="checkbox"
+                            name="Wheat"
+                            checked={filters.Wheat || false}
+                            onChange={handleChange}
                         />
                         Wheat
                     </label>
-                       
                 </div>
             </div>
-            {/*Used to display selection, will remove later*/}
+
+            {/* Used to display selection, will remove later */}
             {selectedItems.length > 0 && (
                 <p>Selected: {selectedItems.join(", ")}</p>
             )}

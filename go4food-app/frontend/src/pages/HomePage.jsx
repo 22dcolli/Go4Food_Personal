@@ -1,62 +1,60 @@
 /* File contains the HomePage */
-import { useState } from 'react'
-import '../App.css'
-import { userParameters } from '../api/client';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../App.css';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
 import { FaArrowCircleUp } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
-
 
 function HomePage() {
   const [item, setItem] = useState("");
-  const [mytxt, setMytxt] = useState("");
-  const [backendResponseFoodItem, setBackendResponseFoodItem] = useState("");
-  const [backendResponseFilters, setBackendResponseFilters] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [search, setSearch] = useState("");
+
   const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [distance, setDistance] = useState(0);
-  const [price, setPrice] = useState(0);
+  const [distance, setDistance] = useState(10);
+  const [price, setPrice] = useState(30);
 
   function handleChange(e) {
     setItem(e.target.value);
-    setSearch(e.target.value);
 
-    if(e.target.value === "") {
-      setBackendResponseFoodItem("");
-      setBackendResponseFilters("");
+    if (e.target.value === "") {
       setError(null);
-      setMytxt("");
     }
   }
 
-  async function applyButtonLogic(){
+  async function applyButtonLogic() {
     setSidebarOpen(false);
-    /*alert(`distance = ${distance} miles, price = $${price}`);*/
   }
+
   async function handleSubmit(e) {
     e.preventDefault();
-    setMytxt(item);
+
+    if (!item.trim()) return;
+
     setLoading(true);
     setError(null);
 
     try {
-      const response = await userParameters(item, distance, price);
-      setBackendResponseFoodItem(response.message);
-      console.log("Backend response:", response);
+      // Instead of searching on the home page, we pass the search info to the results page.
+      const params = new URLSearchParams({
+        q: item.trim(),
+        distance: String(distance),
+        price: String(price),
+      });
+
+      navigate(`/results?${params.toString()}`);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Failed to navigate to results');
       console.error("Error submitting food item:", err);
     } finally {
       setLoading(false);
     }
-    navigate(`/list?search=${item}`);
   }
+
   return (
     <div className="homePage">
       {/* Sidebar */}
@@ -64,9 +62,10 @@ function HomePage() {
         <button onClick={() => setSidebarOpen(false)} className="close-button">
           Back
         </button>
-        <button onClick={()=> applyButtonLogic()} className="apply-button">
+        <button onClick={() => applyButtonLogic()} className="apply-button">
           Apply Filters
         </button>
+
         <div className="slider-group">
           <label>
             Within This Distance: {distance} miles
@@ -79,7 +78,7 @@ function HomePage() {
             onChange={(e) => setDistance(Number(e.target.value))}
           />
           <label>
-            Max Price: ${price} 
+            Max Price: ${price}
           </label>
           <input
             type="range"
@@ -90,50 +89,57 @@ function HomePage() {
           />
         </div>
       </aside>
+
       {/* Settings Sidebar (Left sidebar) */}
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
       />
-      <button onClick={() => {setSidebarOpen(!sidebarOpen); 
-                setSettingsOpen(false);}} 
-                className="filters-button">
-          Filters
-        </button>
-        <button onClick={() => {setSettingsOpen(!settingsOpen);
-                setSidebarOpen(false);}}
-                className="settings-button">
-          <Hamburger />
-        </button>
+
+      <button
+        onClick={() => {
+          setSidebarOpen(!sidebarOpen);
+          setSettingsOpen(false);
+        }}
+        className="filters-button"
+      >
+        Filters
+      </button>
+
+      <button
+        onClick={() => {
+          setSettingsOpen(!settingsOpen);
+          setSidebarOpen(false);
+        }}
+        className="settings-button"
+      >
+        <Hamburger />
+      </button>
 
       {/* Main content */}
-      <main className={`main ${sidebarOpen ? "left-shifted" : ""} 
-            ${settingsOpen ? "right-shifted" : ""}`}>
-        <div className = "search-container">
-          <form className = "search-form" onSubmit={handleSubmit}>
+      <main className={`main ${sidebarOpen ? "left-shifted" : ""} ${settingsOpen ? "right-shifted" : ""}`}>
+        <div className="search-container">
+          <form className="search-form" onSubmit={handleSubmit}>
             <label>
               <input
                 className="bar"
                 type="text"
                 value={item}
                 onChange={handleChange}
-                placeholder = "Ex. Cheapest Milkshake Near Me..."
+                placeholder="Ex. Cheapest Milkshake Near Me..."
               />
             </label>
-            <button type="submit" className ="submit-button">
-              <FaArrowCircleUp  className = "arrow-icon"/>
+            <button type="submit" className="submit-button" disabled={loading}>
+              <FaArrowCircleUp className="arrow-icon" />
             </button>
           </form>
         </div>
-        
-        {/* Remove this line after testing 
-          {mytxt && <p>Food You Typed: {mytxt}</p>}
-          {backendResponseFoodItem && <p>Backend Response: {backendResponseFoodItem}</p>}
-          {backendResponseFilters && <p>Backend Response: {backendResponseFilters}</p>}
-        */}
+
+        {/* Keep lightweight error handling on the page */}
+        {error && <p className="error-text">{error}</p>}
       </main>
     </div>
   );
 }
 
-export default HomePage
+export default HomePage;
