@@ -2,10 +2,16 @@
 import './FavoritesPage.css';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function FavoritesPage() {
-  const [settingsOpen, setSettingsOpen] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+
+    const [source, setSource] = useState(() => sessionStorage.getItem("settingsPathOption") || "home");
+        useEffect(() => {
+            const saved = sessionStorage.getItem("lastFinderSource");
+            if (saved) setSource(saved);
+    }, []);
 
   return (
     <div>
@@ -13,7 +19,7 @@ function FavoritesPage() {
         <SettingsSidebar
             settingsOpen={settingsOpen}
             setSettingsOpen={setSettingsOpen}
-            iconOption={"Finder3"}
+            iconOption={source === "Results" ? "Results3" : "Finder3"}
         />
         <button onClick={() => {setSettingsOpen(!settingsOpen)}}
             className={"settings-button"}>

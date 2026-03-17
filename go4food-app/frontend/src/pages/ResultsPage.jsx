@@ -12,50 +12,107 @@ function ResultsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const initialQuery = searchParams.get('q') || '';
-  const initialDistance = Number(searchParams.get('distance') || 10);
-  const initialPrice = Number(searchParams.get('price') || 30);
+  const persistedResultsState = (() => {
+    try {
+      const saved = sessionStorage.getItem('resultsPageState');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const initialQuery =
+    searchParams.get('q') || persistedResultsState?.item || '';
+  const initialDistance = Number(
+    searchParams.get('distance') ?? persistedResultsState?.distance ?? 10
+  );
+  const initialPrice = Number(
+    searchParams.get('price') ?? persistedResultsState?.price ?? 30
+  );
 
   const [item, setItem] = useState(initialQuery);
   const [distance, setDistance] = useState(initialDistance);
   const [price, setPrice] = useState(initialPrice);
-  const [results, setResults] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
-  const [sortBy, setSortBy] = useState('relevance');
+  const [filters, setFilters] = useState(() => {
+    try {
+      const stored = sessionStorage.getItem('filters');
+      return stored ? JSON.parse(stored) : persistedResultsState?.filters || {};
+    } catch {
+      return persistedResultsState?.filters || {};
+    }
+  });
+  const [results, setResults] = useState(persistedResultsState?.results || []);
+  const [selectedId, setSelectedId] = useState(
+    persistedResultsState?.selectedId || null
+  );
+  const [sortBy, setSortBy] = useState(
+    persistedResultsState?.sortBy || 'relevance'
+  );
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [coords, setCoords] = useState({ lat: null, lon: null });
 
-  const queryValue = searchParams.get('q') || '';
-  const distanceValue = searchParams.get('distance') || '10';
-  const priceValue = searchParams.get('price') || '30';
+  const queryValue = item;
+  const distanceValue = String(distance);
+  const priceValue = String(price);
 
   useEffect(() => {
-    if (!navigator.geolocation) {
-      fetchResults(null, null);
+    const saved = sessionStorage.getItem('resultsPageState');
+    if (!searchParams.get('q') && saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed?.item) {
+          setSearchParams(
+            new URLSearchParams({
+              q: parsed.item,
+              distance: String(parsed.distance ?? 10),
+              price: String(parsed.price ?? 30),
+            }),
+            { replace: true }
+          );
+        }
+      } catch {
+        // ignore parse errors
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!item.trim()) {
+      setResults([]);
+      setSelectedId(null);
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        setCoords({ lat, lon });
-        fetchResults(lat, lon);
-      },
-      () => {
-        fetchResults(null, null);
+    const fetchCurrent = async () => {
+      if (!navigator.geolocation) {
+        await fetchResults(null, null);
+        return;
       }
-    );
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          setCoords({ lat, lon });
+          await fetchResults(lat, lon);
+        },
+        async () => {
+          await fetchResults(null, null);
+        }
+      );
+    };
+
+    fetchCurrent();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [queryValue, distanceValue, priceValue]);
+  }, [item, distance, price]);
 
   async function fetchResults(lat, lon) {
-    const q = queryValue;
-    const d = Number(distanceValue);
-    const p = Number(priceValue);
+    const q = item;
+    const d = Number(distance);
+    const p = Number(price);
 
     if (!q.trim()) {
       setResults([]);
@@ -82,7 +139,7 @@ function ResultsPage() {
         setSelectedId(null);
       }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Search failed.');
       setResults([]);
       setSelectedId(null);
     } finally {
@@ -113,6 +170,28 @@ function ResultsPage() {
 
     setSearchParams(params);
   }
+
+  const handleFilterChange = (e) => {
+    const { name, checked } = e.target;
+    setFilters((prev) => ({ ...prev, [name]: checked }));
+  };
+
+  useEffect(() => {
+    sessionStorage.setItem("filters", JSON.stringify(filters));
+  }, [filters]);
+
+  useEffect(() => {
+    const stateToSave = {
+      item,
+      distance,
+      price,
+      filters,
+      results,
+      selectedId,
+      sortBy,
+    };
+    sessionStorage.setItem('resultsPageState', JSON.stringify(stateToSave));
+  }, [item, distance, price, filters, results, selectedId, sortBy]);
 
   const sortedResults = useMemo(() => {
     const copy = [...results];
@@ -175,6 +254,141 @@ function ResultsPage() {
             onChange={(e) => setPrice(Number(e.target.value))}
           />
         </div>
+
+        <div className="checkbox-row">
+          <div className="checkbox-column">
+            <h3 className="title">Dietary Restrictions:</h3>
+            <label>
+              <input
+                type="checkbox"
+                name="Pescatarian"
+                checked={filters.Pescatarian || false}
+                onChange={handleFilterChange}
+              />
+              Pescatarian
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Vegetarian"
+                checked={filters.Vegetarian || false}
+                onChange={handleFilterChange}
+              />
+              Vegetarian
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Vegan"
+                checked={filters.Vegan || false}
+                onChange={handleFilterChange}
+              />
+              Vegan
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="LactoseIntolerant"
+                checked={filters.LactoseIntolerant || false}
+                onChange={handleFilterChange}
+              />
+              Lactose Intolerant
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="GlutenFree"
+                checked={filters.GlutenFree || false}
+                onChange={handleFilterChange}
+              />
+              Gluten Free
+            </label>
+          </div>
+          <div className="checkbox-column">
+            <h3 className="title">Allergens:</h3>
+            <label>
+              <input
+                type="checkbox"
+                name="Peanut"
+                checked={filters.Peanut || false}
+                onChange={handleFilterChange}
+              />
+              Peanut
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="TreeNut"
+                checked={filters.TreeNut || false}
+                onChange={handleFilterChange}
+              />
+              Tree Nuts
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Fish"
+                checked={filters.Fish || false}
+                onChange={handleFilterChange}
+              />
+              Fish
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Shellfish"
+                checked={filters.Shellfish || false}
+                onChange={handleFilterChange}
+              />
+              Shellfish
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Soybeans"
+                checked={filters.Soybeans || false}
+                onChange={handleFilterChange}
+              />
+              Soybeans
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Seasame"
+                checked={filters.Seasame || false}
+                onChange={handleFilterChange}
+              />
+              Seasame
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Milk"
+                checked={filters.Milk || false}
+                onChange={handleFilterChange}
+              />
+              Milk
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Eggs"
+                checked={filters.Eggs || false}
+                onChange={handleFilterChange}
+              />
+              Eggs
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="Wheat"
+                checked={filters.Wheat || false}
+                onChange={handleFilterChange}
+              />
+              Wheat
+            </label>
+          </div>
+        </div>
       </aside>
 
       <SettingsSidebar
@@ -220,7 +434,7 @@ function ResultsPage() {
             </form>
 
             <div className="results-toolbar">
-              <button className="toolbar-button" onClick={() => navigate('/home')}>
+              <button className="toolbar-button" onClick={() => { sessionStorage.setItem("settingsPathOption", "Find"); navigate('/home') }}>
                 New Search
               </button>
 
