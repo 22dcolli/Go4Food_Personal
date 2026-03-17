@@ -3,18 +3,23 @@
 import './ContactPage.css';
 import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function ContactPage(){
     const [settingsOpen, setSettingsOpen] = useState(false);
     const emailAddress = "go4foodcontact@gmail.com";
+    const [source, setSource] = useState(() => sessionStorage.getItem("settingsPathOption") || "home");
+        useEffect(() => {
+            const saved = sessionStorage.getItem("lastFinderSource");
+            if (saved) setSource(saved);
+    }, []);
     return (
         <div className="contact-page">
             <div className="contact-background" />
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption={"Finder2"}
+                iconOption={source === "Results" ? "Results2" : "Finder2"}
             />
             <button onClick={() => {setSettingsOpen(!settingsOpen)}}
                 className={"settings-button"}>

@@ -20,7 +20,7 @@
 /* Home page search positioning */
 .search-container {
   position: absolute;
-  top: 50%;
+  top: 65%;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -131,6 +131,7 @@ input:focus::placeholder {
 .sidebar {
   position: fixed;
   display: flex;
+  flex-direction: column;
   right: 0;
   top: 0;
   width: 350px;
@@ -156,6 +157,34 @@ input:focus::placeholder {
 .slider-group input[type="range"] {
   width: 100%;
   margin-bottom: 1rem;
+}
+
+.checkbox-row {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  align-items: start;
+}
+
+.checkbox-column {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.checkbox-column .title {
+  margin: 0;
+  padding: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 /* Hamburger icon styling */
