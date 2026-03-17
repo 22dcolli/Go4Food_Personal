@@ -370,6 +370,13 @@ input:focus::placeholder {
   font-size: 1.05rem;
 }
 
+.result-item-name {
+  margin: 0.2rem 0 0.2rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #062f3b;
+}
+
 .result-address {
   margin: 0.25rem 0 0 0;
   font-size: 0.85rem;
@@ -471,8 +478,49 @@ input:focus::placeholder {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
+.map-info-window {
+  max-width: 220px;
+  text-align: left;
+  padding: 2px 4px;
+}
+
 .map-info-window p {
   margin: 0.25rem 0 0 0;
+}
+
+.map-info-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  color: #0b3040;
+}
+
+.map-info-item {
+  margin: 0.15rem 0 0.35rem 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #062f3b;
+}
+
+.map-info-address {
+  margin: 0 0 0.45rem 0;
+  font-size: 0.8rem;
+  color: #47606a;
+}
+
+.map-info-price,
+.map-info-distance,
+.map-info-description {
+  margin: 0.25rem 0;
+  font-size: 0.88rem;
+  color: #1c3d46;
+}
+
+.map-info-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: #0a49b0;
+  text-decoration: underline;
 }
 
 .results-floating-button {
