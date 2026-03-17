@@ -276,7 +276,7 @@ func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
 }
 
 // Queries the database to search restaurants/menu items for the map/results page
-func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon *float64) ([]models.SearchResult, error) {
+func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon *float64, allergens []string) ([]models.SearchResult, error) {
 	itemLike := "%" + item + "%"
 	itemLower := strings.ToLower(item)
 
@@ -341,16 +341,16 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	`, distanceExpr, distanceExpr)
 
 	args := []any{
-		lat, lon,             // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
-		lat, lon, lat,        // distance expression in SELECT
-		itemLower,            // exact match gets highest score
-		itemLower,            // starts-with match
-		itemLike,             // contains match
-		itemLike,             // WHERE clause for item
-		maxPrice, maxPrice,   // optional price filter
-		lat, lon,             // check if user location exists
-		lat, lon, lat,        // distance expression in WHERE
-		maxDistance,          // optional distance filter
+		lat, lon, // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
+		lat, lon, lat, // distance expression in SELECT
+		itemLower,          // exact match gets highest score
+		itemLower,          // starts-with match
+		itemLike,           // contains match
+		itemLike,           // WHERE clause for item
+		maxPrice, maxPrice, // optional price filter
+		lat, lon, // check if user location exists
+		lat, lon, lat, // distance expression in WHERE
+		maxDistance, // optional distance filter
 	}
 
 	rows, err := db.Query(query, args...)

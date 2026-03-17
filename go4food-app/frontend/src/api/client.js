@@ -35,18 +35,21 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
     parameters.append('lon', lon);
   }
 
+  // Get the token from session storage
   const token = sessionStorage.getItem('token');
   let allergens = [];
 
+  // If there is a token, decode
   if (token) {
     const payload = JSON.parse(atob(token.split('.')[1]));
+    // Get the allergen information from the payload
     const allergenData = await getUserAllergens(payload.user_id);
+    // Allergens either has data or is an empty array
     allergens = allergenData.allergens || [];
   }
 
-  if(allergens.length > 0) {
-    parameters.append('allergens', allergens.join(','));
-  }
+  // For each allergen, add it to the parameters as a separate allergen parameter
+  allergens.forEach((allergen) => parameters.append('allergens', allergen));
 
   const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters.toString()}`);
 
