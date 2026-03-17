@@ -31,6 +31,9 @@ function HomePage() {
       return {};
     }
   });
+  const [settingsPathOption, setSettingsPathOption] = useState(() =>
+    sessionStorage.setItem("settingsPathOption", "Find")
+  );
 
   const selectedItems = Object.keys(filters).filter(
         (key) => filters[key]
@@ -64,6 +67,8 @@ function HomePage() {
         price: String(price),
       });
 
+      setSettingsPathOption("Results");
+      sessionStorage.setItem("settingsPathOption", "Results");
       navigate(`/results?${params.toString()}`);
     } catch (err) {
       setError(err.message || 'Failed to navigate to results');

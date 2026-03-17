@@ -17,7 +17,8 @@ function SettingsSidebar({settingsOpen, setSettingsOpen, iconOption}) {
       <div className="settings-links">
         {/*Using conditional to change which button is listed. Switches between profile and finder */}
         {iconOption === "Finder" ? <Link to="/home" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link> 
-        :<Link to="/profile" className="no-hyperlink"><FaUser /> Profile</Link> }
+        : iconOption === "Results" ? <Link to="/results" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link> 
+        : <Link to="/profile" className="no-hyperlink"><FaUser /> Profile</Link> }
 
         {iconOption === "Finder3" ? <Link to="/home" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link>
         : <Link to="/favorites" className="no-hyperlink"><FaHeart /> Favorites</Link> }

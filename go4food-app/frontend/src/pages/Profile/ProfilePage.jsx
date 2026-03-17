@@ -191,6 +191,12 @@ function ProfilePage() {
         }
     }, [isLoggedIn]);
 
+    const [source, setSource] = useState(() => sessionStorage.getItem("settingsPathOption") || "home");
+        useEffect(() => {
+            const saved = sessionStorage.getItem("lastFinderSource");
+            if (saved) setSource(saved);
+    }, []);
+
     return (
         <div className="profilePage">
             {!isLoggedIn && <div className="locked-overlay" />}
@@ -214,7 +220,7 @@ function ProfilePage() {
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption="Finder"
+                iconOption={source === "Results" ? "Results" : "Finder"}
             />
 
             <button onClick={() => { setSettingsOpen(!settingsOpen); }}

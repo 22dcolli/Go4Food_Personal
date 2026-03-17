@@ -16,7 +16,6 @@ function ListPage() {
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption="Results"
             />
             <button onClick={() => {setSettingsOpen(!settingsOpen)}}
                 className={"settings-button"}>

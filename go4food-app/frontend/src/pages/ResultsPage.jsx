@@ -12,58 +12,107 @@ function ResultsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const initialQuery = searchParams.get('q') || '';
-  const initialDistance = Number(searchParams.get('distance') || 10);
-  const initialPrice = Number(searchParams.get('price') || 30);
+  const persistedResultsState = (() => {
+    try {
+      const saved = sessionStorage.getItem('resultsPageState');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const initialQuery =
+    searchParams.get('q') || persistedResultsState?.item || '';
+  const initialDistance = Number(
+    searchParams.get('distance') ?? persistedResultsState?.distance ?? 10
+  );
+  const initialPrice = Number(
+    searchParams.get('price') ?? persistedResultsState?.price ?? 30
+  );
 
   const [item, setItem] = useState(initialQuery);
   const [distance, setDistance] = useState(initialDistance);
   const [price, setPrice] = useState(initialPrice);
   const [filters, setFilters] = useState(() => {
     try {
-      const stored = sessionStorage.getItem("filters");
-      return stored ? JSON.parse(stored) : {};
+      const stored = sessionStorage.getItem('filters');
+      return stored ? JSON.parse(stored) : persistedResultsState?.filters || {};
     } catch {
-      return {};
+      return persistedResultsState?.filters || {};
     }
   });
-  const [results, setResults] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
-  const [sortBy, setSortBy] = useState('relevance');
+  const [results, setResults] = useState(persistedResultsState?.results || []);
+  const [selectedId, setSelectedId] = useState(
+    persistedResultsState?.selectedId || null
+  );
+  const [sortBy, setSortBy] = useState(
+    persistedResultsState?.sortBy || 'relevance'
+  );
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [coords, setCoords] = useState({ lat: null, lon: null });
 
-  const queryValue = searchParams.get('q') || '';
-  const distanceValue = searchParams.get('distance') || '10';
-  const priceValue = searchParams.get('price') || '30';
+  const queryValue = item;
+  const distanceValue = String(distance);
+  const priceValue = String(price);
 
   useEffect(() => {
-    if (!navigator.geolocation) {
-      fetchResults(null, null);
+    const saved = sessionStorage.getItem('resultsPageState');
+    if (!searchParams.get('q') && saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed?.item) {
+          setSearchParams(
+            new URLSearchParams({
+              q: parsed.item,
+              distance: String(parsed.distance ?? 10),
+              price: String(parsed.price ?? 30),
+            }),
+            { replace: true }
+          );
+        }
+      } catch {
+        // ignore parse errors
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!item.trim()) {
+      setResults([]);
+      setSelectedId(null);
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        setCoords({ lat, lon });
-        fetchResults(lat, lon);
-      },
-      () => {
-        fetchResults(null, null);
+    const fetchCurrent = async () => {
+      if (!navigator.geolocation) {
+        await fetchResults(null, null);
+        return;
       }
-    );
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          setCoords({ lat, lon });
+          await fetchResults(lat, lon);
+        },
+        async () => {
+          await fetchResults(null, null);
+        }
+      );
+    };
+
+    fetchCurrent();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [queryValue, distanceValue, priceValue]);
+  }, [item, distance, price]);
 
   async function fetchResults(lat, lon) {
-    const q = queryValue;
-    const d = Number(distanceValue);
-    const p = Number(priceValue);
+    const q = item;
+    const d = Number(distance);
+    const p = Number(price);
 
     if (!q.trim()) {
       setResults([]);
@@ -90,7 +139,7 @@ function ResultsPage() {
         setSelectedId(null);
       }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Search failed.');
       setResults([]);
       setSelectedId(null);
     } finally {
@@ -130,6 +179,19 @@ function ResultsPage() {
   useEffect(() => {
     sessionStorage.setItem("filters", JSON.stringify(filters));
   }, [filters]);
+
+  useEffect(() => {
+    const stateToSave = {
+      item,
+      distance,
+      price,
+      filters,
+      results,
+      selectedId,
+      sortBy,
+    };
+    sessionStorage.setItem('resultsPageState', JSON.stringify(stateToSave));
+  }, [item, distance, price, filters, results, selectedId, sortBy]);
 
   const sortedResults = useMemo(() => {
     const copy = [...results];
@@ -372,7 +434,7 @@ function ResultsPage() {
             </form>
 
             <div className="results-toolbar">
-              <button className="toolbar-button" onClick={() => navigate('/home')}>
+              <button className="toolbar-button" onClick={() => { sessionStorage.setItem("settingsPathOption", "Find"); navigate('/home') }}>
                 New Search
               </button>
 
