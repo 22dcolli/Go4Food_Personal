@@ -341,6 +341,13 @@ input:focus::placeholder {
   font-size: 1.05rem;
 }
 
+.result-item-name {
+  margin: 0.2rem 0 0.2rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #062f3b;
+}
+
 .result-address {
   margin: 0.25rem 0 0 0;
   font-size: 0.85rem;
@@ -442,46 +449,14 @@ input:focus::placeholder {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.map-info-window p {
-  margin: 0.25rem 0 0 0;
-}
-
-.results-floating-button {
-  right: 2rem;
-}
-
-@media (max-width: 900px) {
-  .results-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .map-panel {
-    height: 50vh;
-  }
-
-  .results-panel {
-    height: auto;
-  }
-}
-
-.result-match-label {
-  margin: 0 0 0.2rem 0;
-  font-size: 0.8rem;
-  color: #35515b;
-  font-weight: 600;
-}
-
-.result-item-highlight {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: #062f3b;
-}
-
 .map-info-window {
   max-width: 220px;
   text-align: left;
   padding: 2px 4px;
+}
+
+.map-info-window p {
+  margin: 0.25rem 0 0 0;
 }
 
 .map-info-title {
@@ -490,24 +465,17 @@ input:focus::placeholder {
   color: #0b3040;
 }
 
+.map-info-item {
+  margin: 0.15rem 0 0.35rem 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #062f3b;
+}
+
 .map-info-address {
   margin: 0 0 0.45rem 0;
   font-size: 0.8rem;
   color: #47606a;
-}
-
-.map-info-match-label {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #35515b;
-}
-
-.map-info-item {
-  margin: 0.15rem 0 0.45rem 0;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #062f3b;
 }
 
 .map-info-price,
@@ -526,16 +494,20 @@ input:focus::placeholder {
   text-decoration: underline;
 }
 
-.result-item-name {
-  margin: 0.2rem 0 0.2rem 0;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #062f3b;
+.results-floating-button {
+  right: 2rem;
 }
 
-.map-info-item {
-  margin: 0.15rem 0 0.35rem 0;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #062f3b;
+@media (max-width: 900px) {
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    height: 50vh;
+  }
+
+  .results-panel {
+    height: auto;
+  }
 }
