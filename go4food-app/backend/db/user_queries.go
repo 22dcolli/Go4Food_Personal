@@ -288,6 +288,51 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 			SIN(RADIANS(?)) * SIN(RADIANS(r.latitude))
 		))
 	`
+	// Separate the dietary restrictions from the allergen list for database since they are stored differently
+	dietaryRestrictions := []string{}
+	updatedAllergens := []string{}
+	for i := range allergens {
+		// Check if the allergen is a dietary restriction, if so add to dietary restriction list
+		// Otherwise, add to updated allergen list
+		if allergens[i] == "Pescatarian" ||
+			allergens[i] == "Vegan" ||
+			allergens[i] == "Vegetarian" ||
+			allergens[i] == "LactoseIntolerant" ||
+			allergens[i] == "GlutenFree" {
+			dietaryRestrictions = append(dietaryRestrictions, allergens[i])
+		} else {
+			updatedAllergens = append(updatedAllergens, allergens[i])
+		}
+	}
+	// Gets allergens in a format that can be added to the search query
+	allergenFilter := ""
+	if len(updatedAllergens) > 0 {
+		placeholders := strings.Repeat("?,", len(updatedAllergens)-1) + "?" // Repeat the SQL placeholder "?," for each allergen in allergens list and add just "?" at the end
+		// Use and not exists to exclude items that have the identified allergens
+		// From the list of allergens
+		allergenFilter = fmt.Sprintf(`
+			AND NOT EXISTS (
+				SELECT 1
+				FROM Item_Allergens allergenItem
+				WHERE allergenItem.item_id = mi.id
+				AND allergenItem.allergen_name IN (%s)
+			)
+		`, placeholders) // This is the filter that will account for allergens in the SQL query
+	}
+	// Gets dietary restrictions in a format that can be added to the search query
+	dietaryFilter := ""
+	if len(dietaryRestrictions) > 0 {
+		placeholders := strings.Repeat("?,", len(dietaryRestrictions)-1) + "?"
+		// Use exists to only include items that have the identified dietary restrictions
+		dietaryFilter = fmt.Sprintf(`
+			AND EXISTS (
+				SELECT 1
+				FROM Item_Dietary_Tags dietaryItem
+				WHERE dietaryItem.item_id = mi.id
+				AND dietaryItem.tag_name IN (%s)
+			)
+		`, placeholders)
+	}
 
 	query := fmt.Sprintf(`
 		SELECT
@@ -334,11 +379,13 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		  AND (
 				? IS NULL OR ? IS NULL OR %s <= ?
 		  )
+		  %s
+		  %s
 		ORDER BY match_score DESC,
 		         distance_miles IS NULL,
 		         distance_miles ASC,
 		         r.name ASC
-	`, distanceExpr, distanceExpr)
+	`, distanceExpr, distanceExpr, allergenFilter, dietaryFilter)
 
 	args := []any{
 		lat, lon, // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
@@ -351,6 +398,13 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		lat, lon, // check if user location exists
 		lat, lon, lat, // distance expression in WHERE
 		maxDistance, // optional distance filter
+	}
+
+	for _, allergen := range updatedAllergens {
+		args = append(args, allergen) // Add each allergen to list of arguments
+	}
+	for _, restriction := range dietaryRestrictions {
+		args = append(args, restriction) // Add each dietary restriction to list of arguments
 	}
 
 	rows, err := db.Query(query, args...)

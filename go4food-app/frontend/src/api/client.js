@@ -1,5 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
+// Function to get the user's stored allergens from backend using the user ID
 export const getUserAllergens = async (userId) => {
   // Send a GET to get the user's allergens by user ID and return JSON response
   const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
@@ -45,11 +46,11 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
     // Get the allergen information from the payload
     const allergenData = await getUserAllergens(payload.user_id);
     // Allergens either has data or is an empty array
-    allergens = allergenData.allergens || [];
+    allergens = allergenData || [];
   }
 
   // For each allergen, add it to the parameters as a separate allergen parameter
-  allergens.forEach((allergen) => parameters.append('allergens', allergen));
+  allergens.forEach((allergen) => parameters.append('allergens', allergen.allergen_name));
 
   const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters.toString()}`);
 

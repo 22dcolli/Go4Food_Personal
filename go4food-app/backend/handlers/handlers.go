@@ -260,6 +260,7 @@ func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
 	item := c.Query("item")
 	distanceStr := c.Query("distance")
 	priceStr := c.Query("price")
+	// Allergens is a list which can be more than one, so use QueryArray
 	allergens := c.QueryArray("allergens")
 
 	// See if there is an item query parameter, if not return error
