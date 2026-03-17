@@ -25,6 +25,7 @@ function SettingsSidebar({settingsOpen, setSettingsOpen, iconOption}) {
         : <Link to="/favorites" className="no-hyperlink"><FaHeart /> Favorites</Link> }
 
         {iconOption === "Finder1" ? <Link to="/home" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link>
+        : iconOption === "Results1" ? <Link to="/results" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link>
         : <Link to="/disclaimer" className="no-hyperlink"><FaTriangleExclamation /> Disclaimer</Link> }
         
         {iconOption === "Finder2" ? <Link to="/home" className="no-hyperlink"><FaMagnifyingGlass /> Food Finder</Link> 
