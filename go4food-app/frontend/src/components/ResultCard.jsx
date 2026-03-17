@@ -1,4 +1,6 @@
 function ResultCard({ result, isSelected, onClick }) {
+  const matchedItem = result.matched_item || result.matchedItem || 'Item not available';
+
   return (
     <div
       className={`result-card ${isSelected ? 'selected' : ''}`}
@@ -7,6 +9,8 @@ function ResultCard({ result, isSelected, onClick }) {
       <div className="result-card-header">
         <div>
           <h3 className="result-restaurant-name">{result.name}</h3>
+          {/* Show the exact matched menu item clearly under the restaurant name */}
+          <p className="result-item-name">{matchedItem}</p>
           <p className="result-address">{result.address}</p>
         </div>
       </div>
@@ -17,7 +21,6 @@ function ResultCard({ result, isSelected, onClick }) {
         <div className="result-content">
           <div className="result-price-item-row">
             <span className="result-price">{result.price || 'Price N/A'}</span>
-            <span className="result-item">{result.matchedItem}</span>
           </div>
 
           {result.distance_miles !== undefined && result.distance_miles !== null && (
