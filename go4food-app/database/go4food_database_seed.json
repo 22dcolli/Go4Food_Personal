@@ -1,0 +1,3997 @@
+[
+    {
+        "place_id": "ChIJBeaYN_yRaIcRuf5nW1u7kyQ",
+        "name": "The Railyard Laramie",
+        "address": "301 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3111646,
+        "longitude": -105.5934015,
+        "website_url": "https://www.railyardrestaurants.com/",
+        "menu": [
+            {
+                "item_name": "Bang Bang Shrimp",
+                "price": "null",
+                "description": "Spicy shrimp dish.",
+                "allergens": [
+                    "Shellfish"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bison Rigatoni",
+                "price": "null",
+                "description": "Hearty rigatoni dish with bison.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "PB&J Bacon Cheeseburger",
+                "price": "null",
+                "description": "Bacon cheeseburger with spicy jelly and creamy peanut butter.",
+                "allergens": [
+                    "Peanut",
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Jumbo Wings",
+                "price": "null",
+                "description": "1 lb of Jumbo Chicken Wings or Chicken Tenders tossed in your choice of sauce or dry rub.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Duck Bacon Wontons",
+                "price": "null",
+                "description": "Duck Bacon, charred sweet corn, & cream cheese stuffed wonton wrappers fried crispy and served with pomegranate.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Railyard Chopped Salad",
+                "price": "null",
+                "description": "Grilled chicken, tomatoes, red onions, bacon, avocado, and blue cheese crumbles with your choice of dressing.",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mozzarella Logs",
+                "price": "null",
+                "description": "Ginormous and amazing appetizer.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Bacon Mac n Cheese Burger",
+                "price": "null",
+                "description": "Burger topped with bacon and mac n cheese.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp Street Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Shellfish",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Brussel Sprouts",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Pepperoni Pizza",
+                "price": "null",
+                "description": "Very good pizza with pepperoni.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Walleye Tacos",
+                "price": "null",
+                "description": "Tacos with walleye fish.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Chicken Sandwich",
+                "price": "null",
+                "description": "Spicy chicken sandwich with honey.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Asian Chicken Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Egg Burger",
+                "price": "null",
+                "description": "Burger topped with a fried egg.",
+                "allergens": [
+                    "Eggs",
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Smoke Stack",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Smoked Bison Short Ribs",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Dry Aged Ribeye",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fried Raviolis",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chicken Tenders",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sirloin Steak",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJZ4aEBgCRaIcRtqDIVqJ3veE",
+        "name": "Hawaiian BBQ House",
+        "address": "305 S 17th St, Laramie, WY 82070, USA",
+        "latitude": 41.3095886,
+        "longitude": -105.5746807,
+        "website_url": "https://www.hawaiianbbqhousewy.com/",
+        "menu": [
+            {
+                "item_name": "Teriyaki Chicken Bowl",
+                "price": "$13.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "BBQ Beef Bowl",
+                "price": "$14.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Teriyaki Chicken and BBQ Beef Bowl",
+                "price": "$16.99",
+                "description": "null",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Veggie Bowl",
+                "price": "$10.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Luau Little Bites",
+                "price": "$9.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ Chicken",
+                "price": "$16.99",
+                "description": "Grilled all-natural, (NAE) never frozen, boneless and skinless chicken marinated with our special Hawaiian BBQ house sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Teriyaki Chicken",
+                "price": "$17.99",
+                "description": "Grilled all-natural, (NAE) never frozen, boneless and skinless chicken served with our signature Island Teriyaki Sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Katsu Chicken",
+                "price": "$18.99",
+                "description": "Japonese style panko breaded crispy tender chicken fillets served with our Katsu dipping sauce.",
+                "allergens": [
+                    "Gluten",
+                    "Soy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ Beef",
+                "price": "$20.99",
+                "description": "Grilled slices of lean and tender Ribeye steak, marinated with a traditional Bulgogi sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kalbi Short Ribs",
+                "price": "$24.99",
+                "description": "Juicy tender beef short ribs marinated in our Korean Style BBQ sauce.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hawaiian BBQ House Mix",
+                "price": "$24.99",
+                "description": "A blend of our three famous BBQ mixed: BBQ Beef, BBQ Chicken and Kalbi Short Ribs.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Half and Half Plate",
+                "price": "$21.99",
+                "description": "A popular pairing of two of our most popular items: BBQ beef and BBQ Chicken.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Combo",
+                "price": "$22.99",
+                "description": "Best of both words. We served our famous Katsu Chicken and BBQ Chicken together for out Chicken lovers.",
+                "allergens": [
+                    "Gluten",
+                    "Soy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Beef Combo",
+                "price": "$23.99",
+                "description": "A meat lover\u2019s favorite: Kalbi Short Ribs and BBQ Beef.",
+                "allergens": [
+                    "Soy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Garden Plate",
+                "price": "$12.99",
+                "description": "Vegans Dream! All green and no meat. Double veggies and double fresh salad.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Steamed White Rice",
+                "price": "$2.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Macaroni Salad",
+                "price": "$3.99",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Yaki-Soba Noodles",
+                "price": "$8.00",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Side Salad",
+                "price": "$3.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Mixed Vegetables",
+                "price": "$4.99",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Seasonal Fresh Fruit",
+                "price": "$5.00",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Half- Avocado",
+                "price": "$2.50",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Grilled Pineapple",
+                "price": "$1.00",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free",
+                    "Vegetarian"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJV-425eGPaIcRzm_lTUmLMDI",
+        "name": "Altitude Chophouse & Brewery",
+        "address": "320 S 2nd St, Laramie, WY 82070, USA",
+        "latitude": 41.3103531,
+        "longitude": -105.5953695,
+        "website_url": "http://www.altitudechophouse.com/",
+        "menu": [
+            {
+                "item_name": "Chicken Piccata",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cedar Plank Salmon",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Center Cut Ribeye",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "signature burgers",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJF4fPEeKPaIcRq5gWKnVlrlg",
+        "name": "Born In A Barn",
+        "address": "100 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3119868,
+        "longitude": -105.5959334,
+        "website_url": "http://borninabarn307.com/",
+        "menu": [
+            {
+                "item_name": "Barnchos",
+                "price": "null",
+                "description": "World famous dish approved by Diners, Drive-Ins and Dives.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Popper burger",
+                "price": "null",
+                "description": "A burger approved by Diners, Drive-Ins and Dives, and highly praised by customers.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "naughty burger",
+                "price": "null",
+                "description": "A delicious burger; lettuce, tomatoes, onions and pickles are served on request.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "traditional wings",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "smoked wings",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJRd4RROeRaIcRapDCER21pus",
+        "name": "MrBeast Burger",
+        "address": "204 S 30th St, Laramie, WY 82070, USA",
+        "latitude": 41.3103163,
+        "longitude": -105.5583829,
+        "website_url": "https://www.mrbeastburger.com/?utm_source=Yext&utm_medium=Yext&utm_campaign=1051112187",
+        "menu": [
+            {
+                "item_name": "Beast Style Burger Combo",
+                "price": "null",
+                "description": "Smashed crispy beef patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun served with your choice of fries and a drink.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Sandwich Combo",
+                "price": "null",
+                "description": "A Crispy Chicken Tender Sandwich or Nashville Hot Chicken Tender Sandwich with your choice of Crinkle Fries or Beast Style fries and a drink.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Beast Style",
+                "price": "null",
+                "description": "Smashed crispy beef patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chandler Style",
+                "price": "null",
+                "description": "Two smashed crispy beef patties with house seasoning, served plain with American cheese on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Karl\u2019s Deluxe",
+                "price": "null",
+                "description": "A patty melt served Karl\u2019s Style with a crispy seasoned beef patty, caramelized onions and cheese on a toasted inverted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Impossible\u2122 Beast Style Combo",
+                "price": "null",
+                "description": "Smashed crispy Impossible\u2122 patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun served with your choice of fries and a drink.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Beast Style",
+                "price": "null",
+                "description": "Smashed crispy Impossible\u2122 patties with house seasoning, American cheese, pickles, diced onion, mayo, ketchup, and brown mustard on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Chandler Style",
+                "price": "null",
+                "description": "Two smashed crispy Impossible\u2122 patties with house seasoning, served plain with American cheese on a toasted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Impossible\u2122 Karl\u2019s Deluxe",
+                "price": "null",
+                "description": "A patty melt served Karl\u2019s Style with a crispy seasoned Impossible\u2122 patty, caramelized onions and cheese on a toasted inverted bun.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Karl\u2019s Grilled Cheese",
+                "price": "null",
+                "description": "3 slices of American cheese griddled crisp on an inverted bun",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Crispy Chicken Tender Sandwich",
+                "price": "null",
+                "description": "with mayo, shredded lettuce and pickles on a toasted bun.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nashville Hot Chicken Tender Sandwich",
+                "price": "null",
+                "description": "with mayo, ketchup, shredded lettuce and pickles on a toasted bun.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crinkle Fries",
+                "price": "null",
+                "description": "Crinkle fries lightly seasoned with salt.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Signature Crinkle Fries",
+                "price": "null",
+                "description": "Crinkle fries seasoned with spicy red pepper, garlic, paprika, sugar, and a hint of lime.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Beast Style Fries",
+                "price": "null",
+                "description": "Seasoned crinkle fries loaded with caramelized onions, American cheese, pickles, mayo, ketchup and mustard.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chocolate Chip Cookie",
+                "price": "null",
+                "description": "Freshly baked chocolate chip cookie",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Canned Pepsi",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Canned Diet Pepsi",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Canned Starry",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Aquafina Bottled Water",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJp7ARFeKPaIcR-9WNfBYN37E",
+        "name": "Night Heron Books & Coffeehouse",
+        "address": "107 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3122651,
+        "longitude": -105.5956443,
+        "website_url": "https://nightheroncoffeehouse.com/",
+        "menu": [
+            {
+                "item_name": "Turkey Pesto",
+                "price": "$10.50",
+                "description": "Turkey, Provolone, Sun Dried Tomatoes, and Pesto",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Tree Nut"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Cheese",
+                "price": "$7.75",
+                "description": "Grilled Cheese with Swiss, Provolone, and Cheddar",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Egg and Cheese Bagel Sandwich",
+                "price": "$7.00",
+                "description": "Choice of Everything Bagel, Honey Wheat, or Cinnamon Raisin. Egg and Cheese",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Egg, Cheese, Sun Dried Tomato, and Pesto Bagel Sandwich",
+                "price": "$7.50",
+                "description": "Choice of Everything Bagel, Honey Wheat, or Cinnamon Raisin. Egg, Cheese, Sun Dried Tomato, and Pesto",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs",
+                    "Tree Nut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Egg, Cheese, and Bacon Bagel Sandwich",
+                "price": "$8.00",
+                "description": "Choice of Everything Bagel, Honey Wheat, or Cinnamon Raisin. Egg, Cheese, and Bacon",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Egg, Cheese, and Sausage Bagel Sandwich",
+                "price": "$8.00",
+                "description": "Choice of Everything Bagel, Honey Wheat, or Cinnamon Raisin. Egg, Cheese, and Sausage",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sausage Burrito",
+                "price": "$12.00",
+                "description": "Comes with hashbrowns, eggs, green chili queso and sausage.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bacon Burrito",
+                "price": "$12.00",
+                "description": "Comes with hashbrowns, eggs, green chili queso and bacon.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Veggie Burrito",
+                "price": "$12.00",
+                "description": "Comes with hashbrowns, eggs, green chili queso and veggies.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Vegan Burrito",
+                "price": "$12.00",
+                "description": "Comes with tofu scramble and impossible pork substitute.",
+                "allergens": [
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Pain au Chocolate",
+                "price": "$4.75",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Cheese Croissant",
+                "price": "$7.00",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Meat Croissant",
+                "price": "$8.00",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Plain Croissant",
+                "price": "$3.50",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Almond Croissant",
+                "price": "$5.25",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs",
+                    "Tree Nut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Danish",
+                "price": "$5.50",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ6UJm80KQaIcRjTvwMXVRSrc",
+        "name": "Wyoming's Rib & Chop House - Laramie",
+        "address": "2415 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3104311,
+        "longitude": -105.5618422,
+        "website_url": "https://ribandchophouse.com/laramie-wyoming/?utm_source=GMB&utm_medium=organic&utm_campaign=GMB",
+        "menu": [
+            {
+                "item_name": "Premium Steaks",
+                "price": "null",
+                "description": "Enjoy premium steaks.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fresh Seafood",
+                "price": "null",
+                "description": "Enjoy fresh seafood.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Award-Winning Baby Back Ribs",
+                "price": "null",
+                "description": "Enjoy award-winning baby back ribs.",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJof1isJiPaIcR2XYB_LMoPkI",
+        "name": "Fernandito\u2019s Mexican Grill",
+        "address": "1501 S 3rd St, Laramie, WY 82070, USA",
+        "latitude": 41.299538,
+        "longitude": -105.5944075,
+        "website_url": "https://fernanditosmexicangrill.shop/",
+        "menu": [
+            {
+                "item_name": "Carne Asada Fries",
+                "price": "null",
+                "description": "Hearty fries topped with carne asada.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cheese Quesadilla",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Burrito Combination Plates",
+                "price": "null",
+                "description": "Flavorful combination plates featuring burritos.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cheese Enchilada Plate",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Pollo Asado",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Steak Breakfast Burritos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bacon Breakfast Burritos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Big Burrito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Huevos Rancheros Plate",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Tostada",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Birria",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Rolled Tacos",
+                "price": "null",
+                "description": "RTG - Rolled Tacos.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Beef Burrito Combination Plate",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Burrito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bean Tacos",
+                "price": "null",
+                "description": "Vegan option available upon request.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Barbacoa",
+                "price": "null",
+                "description": "Awesome barbacoa.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Burrito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJgfemNQyPaIcRPcMq-s1o-dE",
+        "name": "2nd Street Deli",
+        "address": "123 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3121937,
+        "longitude": -105.5949994,
+        "website_url": "https://2ndstreetdeli.com/",
+        "menu": [
+            {
+                "item_name": "Friday Clam Chowder",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Shellfish"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Cherry Chicken Salad",
+                "price": "null",
+                "description": "Chicken salad made with dried dark sweet cherries and seasoned with tarragon, on grilled bread",
+                "allergens": [
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat and Cheese Melt",
+                "price": "null",
+                "description": "Your choice of turkey, ham, or bacon and cheddar swiss cheese on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Green Chili & Blackberry Turkey melt",
+                "price": "null",
+                "description": "Hot sliced turkey, topped with green chili, blackberries, melted cheddar cheese, on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ruben",
+                "price": "null",
+                "description": "Hot corned beef and sauerkraut, with dijon mustard, melted swiss and russian dressing on grilled marble rye.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Apple Bacon Cheddar Melt",
+                "price": "null",
+                "description": "Cooked apples, crispy bacon, Cheddar, red onion, spinach, with a drizzle of honey, grilled white bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "BLT",
+                "price": "null",
+                "description": "Bacon, lettuce, tomato, with basil mayonnaise, on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Deluxe Avocado",
+                "price": "null",
+                "description": "Sliced avocado, lettuce, toasted sunnies, red onion, tomato, and swiss cheese, with dijonaise.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Grilled Cheese",
+                "price": "null",
+                "description": "Choose from white cheddar, swiss, or both on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Grilled PB&J",
+                "price": "null",
+                "description": "Creamy peanut and mixed berry jelly on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Peanut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Turkey Basil Cheddar",
+                "price": "null",
+                "description": "Turkey, lettuce, tomatoes, white cheddar, red onion, with basil mayo on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Mushroom and Swiss",
+                "price": "null",
+                "description": "Saut\u00e9d mushrooms & red onions, with tomato & melted swiss, on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Tofu Bahn Mi",
+                "price": "null",
+                "description": "Baked tofu, mixed greens, pickled onions, thai carrots, cucumbers, and jalapenos, with cilantro lime sauce. On a toasted hoagie.",
+                "allergens": [
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Crispy Black Bean Burger",
+                "price": "null",
+                "description": "Corn chip crusted black bean burger, cheddar cheese, avocado, lettuce, tomato, and toasted pumpkin seeds with chipotle mayonnaise on a jalapeno cheddar roll.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Grilled Chicken Club",
+                "price": "null",
+                "description": "Pan seared chicken breast, bacon, melted swiss, lettuce, tomato and avocado with basil mayo on your choice of bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Mustard Chicken",
+                "price": "null",
+                "description": "Pan seared chicken breast, topped with honey mustard glaze, lettuce, tomato, dijonase and bacon on grilled bread.",
+                "allergens": [
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chef\u2019s Salad",
+                "price": "null",
+                "description": "Salad mix with sliced turkey, bacon, shredded white cheddar, red cabbage, tomatoes, carrots, cucumbers and croutons.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bombay Spinach",
+                "price": "null",
+                "description": "Fresh spinach and baby greens topped with a sliced grilled chicken breast, red onion, golden raisins and toasted cashews.",
+                "allergens": [
+                    "Tree Nut"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Deli Salad",
+                "price": "null",
+                "description": "Salad mix ham, bacon, red onion, tomato, cheddar cheese and crutons.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Baked Tofu with Sesame Thai Carrots",
+                "price": "null",
+                "description": "Salad mix with baked tofu, thai sesame carrots, tomato, cucumber, and shredded red cabbage.",
+                "allergens": [
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Gorganzola Pecan and Apple",
+                "price": "null",
+                "description": "Salad mix topped with carrots, gorgonzola cheese, toasted pecans, and handmade croutons.",
+                "allergens": [
+                    "Dairy",
+                    "Tree Nut",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Build Your Own Salad",
+                "price": "null",
+                "description": "Start with salad mix, shredded red cabbage, tomatoes, carrots, croutons and choice of dressing. Add-ons priced separately.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Straight-up Cheddar Mac",
+                "price": "null",
+                "description": "Our simple straight up mac & cheese made with white cheddar, and parmano.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Pesto Mac",
+                "price": "null",
+                "description": "Straight up mac with our house made pesto.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Tree Nut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Cajun Mac",
+                "price": "null",
+                "description": "Straight up mac with our house made Cajun seasoning.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Adobo Mac",
+                "price": "null",
+                "description": "Straight up mac with our house made Spicy Chipotle mix.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Vegan Mac",
+                "price": "null",
+                "description": "Cavatappi tossed with our tasty Vegan Mac sauce topped with toasted bread crumbs.",
+                "allergens": [
+                    "Gluten",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Half Grilled Ham and Swiss Sandwich",
+                "price": "null",
+                "description": "Ham and Swiss grilled on white bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Half Turkey and Cheddar Sandwich",
+                "price": "null",
+                "description": "Turkey, white cheddar and lettuce on white bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Half Grilled PB&J",
+                "price": "null",
+                "description": "Peanut butter and mixed berry jelly on grilled white bread.",
+                "allergens": [
+                    "Gluten",
+                    "Peanut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Half Grilled Cheese",
+                "price": "null",
+                "description": "White cheddar cheese melted on grilled white bread.",
+                "allergens": [
+                    "Gluten",
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Mac n Cheese (Kids)",
+                "price": "null",
+                "description": "Our Straight up cheddar mac perfectly portioned for kids.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chocolate Chip cookies",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Cinnamon Swirl",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Kettle Chips",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Cole Slaw",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Steamed Broccoli",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Pesto Pasta Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten",
+                    "Dairy",
+                    "Tree Nut"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Potato Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Apple Sauce",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Side Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Soup (Side)",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Shellfish"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mac n Cheese (Side)",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJBYmNDrmPaIcRFBtztvuYxqo",
+        "name": "Almanza's Authentic Mexican Restaurant",
+        "address": "110 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3119773,
+        "longitude": -105.5956443,
+        "website_url": "https://almanzasauthenticmexicanrest.com/?utm_source=google",
+        "menu": [
+            {
+                "item_name": "Special Street Tacos",
+                "price": "null",
+                "description": "Enjoy succulent marinated meats, fresh veggies, and handmade tortillas that are a testament to our commitment to quality. Each taco is a work of art, lovingly crafted by our skilled chefs who bring years of traditional Mexican culinary expertise to your plate.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Quesabirria Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Carne Asada Burrito",
+                "price": "null",
+                "description": "Immerse yourself in the taste of Mexico as our burritos unfold a delectable tapestry of fresh ingredients and savory delights. Crafted with care, our burritos feature a perfect balance of grilled meats, crisp veggies, and flavorful spices, ensuring each bite is a culinary celebration.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Camarones a La Mexicana",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Camarones a La Diabla",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ceviche Verde",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chimichanga",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "3 Rolled Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Churros",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "French Fries",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ceviche",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Pupusas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ceviche Tostada",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Tamales",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Huevos Rancheros",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Quesadilla",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Tostadas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Pollo Asado",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Nuggets",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Tostadas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bean Tostada",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nachos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Barbacoa",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Carne Asada",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Burrito",
+                "price": "null",
+                "description": "Immerse yourself in the taste of Mexico as our burritos unfold a delectable tapestry of fresh ingredients and savory delights. Crafted with care, our burritos feature a perfect balance of grilled meats, crisp veggies, and flavorful spices, ensuring each bite is a culinary celebration.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chilaquiles",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp Fajitas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Carne Asada Tacos",
+                "price": "null",
+                "description": "Enjoy succulent marinated meats, fresh veggies, and handmade tortillas that are a testament to our commitment to quality. Each taco is a work of art, lovingly crafted by our skilled chefs who bring years of traditional Mexican culinary expertise to your plate.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Tortas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Tenders",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Enchilada",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Eggs",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cheese Fries",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Burritos",
+                "price": "null",
+                "description": "Immerse yourself in the taste of Mexico as our burritos unfold a delectable tapestry of fresh ingredients and savory delights. Crafted with care, our burritos feature a perfect balance of grilled meats, crisp veggies, and flavorful spices, ensuring each bite is a culinary celebration.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fish Tacos",
+                "price": "null",
+                "description": "Enjoy succulent marinated meats, fresh veggies, and handmade tortillas that are a testament to our commitment to quality. Each taco is a work of art, lovingly crafted by our skilled chefs who bring years of traditional Mexican culinary expertise to your plate.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sausage",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco",
+                "price": "null",
+                "description": "Indulge Your Senses with Authentic Mexican Tacos! We believe in authenticity, and that starts with our ingredients. Enjoy succulent marinated meats, fresh veggies, and handmade tortillas that are a testament to our commitment to quality. Each taco is a work of art, lovingly crafted by our skilled chefs who bring years of traditional Mexican culinary expertise to your plate. Every detail matters, from the first bite to the last.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Chicken",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken Fajitas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Carnitas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Burrito",
+                "price": "null",
+                "description": "Immerse yourself in the taste of Mexico as our burritos unfold a delectable tapestry of fresh ingredients and savory delights. Crafted with care, our burritos feature a perfect balance of grilled meats, crisp veggies, and flavorful spices, ensuring each bite is a culinary celebration.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Soup",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Menudo",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Guacamole",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Machaca",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Quesabirria",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJF2PjQUKQaIcRG1HFrtTKL_c",
+        "name": "McAlister's Deli",
+        "address": "2317 Grand Ave A, Laramie, WY 82070, USA",
+        "latitude": 41.3095571,
+        "longitude": -105.5627969,
+        "website_url": "https://locations.mcalistersdeli.com/wy/laramie/2317-grand-avenue?utm_source=google&utm_medium=organic&utm_campaign=locations_partner",
+        "menu": [
+            {
+                "item_name": "Broccoli and cheddar soup",
+                "price": "null",
+                "description": "Warm up with a bowl of delicious broccoli and cheddar soup.",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "McAlister's club",
+                "price": "null",
+                "description": "Our spin on this classic club features Smoked turkey, Black Forest ham, bacon, sharp cheddar, Swiss, spring mix, tomato, mayo and McAlister's Honey Mustard on wheat. Includes a side.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Garden Salad",
+                "price": "null",
+                "description": "Tuck in to freshness with tomato, cucumber, cheddar-jack and croutons on mixed greens.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "McAlister's famous tea",
+                "price": "null",
+                "description": "Nothing quenches like our tea. Rainforest Alliance Certified Orange Pekoe Black Tea leaves, specially filtered. made fresh, sweetened, and poured over ice",
+                "allergens": [],
+                "dietary_tags": [
+                    "Vegan",
+                    "Gluten-Free"
+                ]
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJWasuRw-PaIcR-7hp1vS1zfk",
+        "name": "Firehouse Subs Gateway Plaza",
+        "address": "570 N 3rd St Suite E, Laramie, WY 82072, USA",
+        "latitude": 41.3176503,
+        "longitude": -105.5944762,
+        "website_url": "https://www.firehousesubs.com/",
+        "menu": [
+            {
+                "item_name": "French Dip",
+                "price": "null",
+                "description": "Enjoy premium roast beef, loaded with caramelized onions, melted provolone cheese and topped with Italian seasoning. All stacked on a toasted garlic bread roll and served with hot au jus for dipping.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hook & Ladder\u00ae",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Firehouse Meatball\u00ae",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Turkey & Provolone",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Italian subs",
+                "price": "null",
+                "description": "null",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJix4HHQqPaIcRv171GrxDtP0",
+        "name": "Buffalo Indian Restaurant",
+        "address": "1502 S 3rd St, Laramie, WY 82070, USA",
+        "latitude": 41.2994368,
+        "longitude": -105.5954153,
+        "website_url": "https://buffaloindian.com/",
+        "menu": [
+            {
+                "item_name": "MoMO Dumplings",
+                "price": "$8",
+                "description": "Dumplings of Himalayan Origin (Veggie or Chicken); Served with Sesame-Tomato Sauce",
+                "allergens": [
+                    "Sesame"
+                ],
+                "dietary_tags": [
+                    "Dairy-Free"
+                ]
+            },
+            {
+                "item_name": "Chicken Soup",
+                "price": "$7",
+                "description": "Tender pieces of Chicken in a Zesty broth with herbs and Spices",
+                "allergens": [],
+                "dietary_tags": [
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Butter Chicken",
+                "price": "$17",
+                "description": "Traditional Indian Favorite; Marinated Chicken made with Fresh Tomatoes Delicious Cream Sauce and 20 Secret Spices",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Mattar Paneer",
+                "price": "$15",
+                "description": "Green peas and homemade cottage cheese cooked in a onion, tomato Sauce With a touch of cream",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian",
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Tandoori Shrimp",
+                "price": "$19",
+                "description": "Jumbo Shrimps in A Yogurt-Ginger-Garlic Marinade",
+                "allergens": [
+                    "Shellfish",
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Lamb Biryani",
+                "price": "$18",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ32UjIV2QaIcRxU6YCr0Bmhg",
+        "name": "Andale Rapido",
+        "address": "2900 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3085319,
+        "longitude": -105.5581738,
+        "website_url": "https://www.andalerapidowy.com/",
+        "menu": [
+            {
+                "item_name": "Shrimp Tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp Fajita Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shrimp Fajitas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Andale Enchiladas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Pollo a la Crema",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Camarones Andale",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Camarones Poblanos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Torta Pastor",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Tacos Pollo Con Espinacas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Pollo Asado Burrito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Salad",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJCcn4jxWQaIcRcpNKxjOed38",
+        "name": "Niko Sushi & Steak",
+        "address": "1702 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3097374,
+        "longitude": -105.5745434,
+        "website_url": "https://www.nikosushisteak.com/",
+        "menu": [
+            {
+                "item_name": "Sashimi",
+                "price": "null",
+                "description": "Delicate sashimi",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Teriyaki",
+                "price": "null",
+                "description": "Savory teriyaki",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJcymlkjORaIcRSxcTxFYfv3c",
+        "name": "Chipotle Mexican Grill",
+        "address": "2615 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3093866,
+        "longitude": -105.5594406,
+        "website_url": "https://locations.chipotle.com/wy/laramie/2615-e-grand-ave?utm_source=google&utm_medium=yext&utm_campaign=yext_listings?restaurant=4738",
+        "menu": [
+            {
+                "item_name": "Chicken al Pastor Burrito Bowl",
+                "price": "null",
+                "description": "White Rice, Chicken al Pastor, Black Beans, Roasted Chili-Corn Salsa, Fresh Tomato Salsa, Cheese, Sour Cream, and Lettuce",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "Chicken al Pastor Burrito",
+                "price": "null",
+                "description": "White Rice, Chicken al Pastor, Black Beans, Roasted Chili-Corn Salsa, Fresh Tomato Salsa, Cheese, and Sour Cream",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chicken al Pastor Quesadilla",
+                "price": "null",
+                "description": "Chicken al Pastor Quesadilla with Fajita Veggies and a side of Guacamole, Sour Cream, and Tomatillo-Red Chili Salsa",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJuUzZbdSRaIcR1mqwdp74750",
+        "name": "The Lodge Nutrition & Energy",
+        "address": "3236 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.307517,
+        "longitude": -105.5542611,
+        "website_url": "https://thelodgenutrition.com/",
+        "menu": [
+            {
+                "item_name": "Smoothies",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Energy Drinks",
+                "price": "null",
+                "description": "Provides a good feeling with Healthy Energy, Boosts Metabolism & Soothes Digestion. Packed with Antioxidants. 15g Protein and only 2g of Sugar. Provides a healthy energy boost while boosting metabolism. Only 100 calories per serving! Ask about additional boosters, fat reduction and hunger control creamer.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Shakes",
+                "price": "null",
+                "description": "More than just a protein shake. 24g of Protein, 4g of Fiber, 21 Vitamins & Minerals. A full & Healthy Meal, providing your body with the Macro + Micro Nutrients that it CRAVES!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bowls",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "High Protein Baked Goodness",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJM6MCch2QaIcRWS4eVgbx0aA",
+        "name": "QDOBA Mexican Eats",
+        "address": "252 N 3rd St, Laramie, WY 82072, USA",
+        "latitude": 41.3140639,
+        "longitude": -105.5937562,
+        "website_url": "https://locations.qdoba.com/us/wy/laramie/252-n-3rd-st?utm_medium=organic&utm_source=google&utm_campaign=google_maps&utm_content=website&utm_term=2427",
+        "menu": [
+            {
+                "item_name": "Create Your Own Bowl",
+                "price": "null",
+                "description": "Create your own bowl with your choice of protein, rice, beans, flavorful salsas, sauces, and toppings. Top it with guacamole and queso for FREE!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Create Your Own Burrito",
+                "price": "null",
+                "description": "Create your own burrito with your choice of protein, rice, beans, flavorful salsas, sauces, and toppings. Top it with guacamole and queso for FREE!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Create Your Own Quesadilla",
+                "price": "null",
+                "description": "Create your own quesadilla with your choice of protein, flavorful salsas, sauces and toppings, served in a grilled tortilla with hand-crafted guacamole and sour cream. Add queso for FREE!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Create Your Own Taco Trio",
+                "price": "null",
+                "description": "Create your own taco trio with choice of protein, flavorful salsas, sauces and toppings, served in flour or soft corn tortillas. Top it with guacamole and queso for FREE!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Queso & Chips",
+                "price": "null",
+                "description": "Offer valid for one (1) free order of chips and queso with your first purchase of a full-sized entr\u00e9e as a Rewards member. New Rewards members only.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Salads",
+                "price": "null",
+                "description": "Customizable salads crafted with fresh, high-quality ingredients.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nachos",
+                "price": "null",
+                "description": "Customizable nachos.",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJJ-ZeX0KQaIcRjE35VGHR7xE",
+        "name": "Jimmy John's",
+        "address": "2405 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3095188,
+        "longitude": -105.5620713,
+        "website_url": "https://locations.jimmyjohns.com/wy/laramie/sandwiches-980.html?utm_source=google-my-business&utm_medium=organic&utm_campaign=website-link&y_source=1_MjAyNDA4MzUzOC03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+        "menu": [
+            {
+                "item_name": "Plain Slims\u00ae",
+                "price": "null",
+                "description": "Perfect sandwich options for kids.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Little Johns\u00ae",
+                "price": "null",
+                "description": "Perfect sandwich options for kids.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Unwich",
+                "price": "null",
+                "description": "Order your favorite sandwich as an Unwich\u00ae and we\u2019ll replace the bread with a tasty lettuce wrap.",
+                "allergens": [],
+                "dietary_tags": [
+                    "Gluten-Free"
+                ]
+            },
+            {
+                "item_name": "#9 Italian Night Club",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "#4 Turkey Tom",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "#12 Beach Club",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "#16 Club Lulu",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "#11 Country Club",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "#5 Vito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJuUrQHFmFaIcRXeAA3NzDPTU",
+        "name": "Wendy's",
+        "address": "1564 N McCue St, Laramie, WY 82072, USA",
+        "latitude": 41.327162,
+        "longitude": -105.6103425,
+        "website_url": "https://locations.wendys.com/united-states/wy/laramie/1564-mccue-street?utm_source=Yext&utm_medium=Google_My_Business&utm_campaign=Local_Search",
+        "menu": [
+            {
+                "item_name": "$4 Biggie\u00ae Bites",
+                "price": "$4",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$6 Biggie Bag\u00ae",
+                "price": "$6",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$8 Biggie\u00ae Bundle",
+                "price": "$8",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Baconator\u00ae",
+                "price": "null",
+                "description": "Grilled sausage, American cheese, Applewood smoked bacon, a fresh-cracked grade A egg, (deep breath) more cheese and more bacon all covered in swiss cheese sauce. Don\u2019t just break your fast. Destroy it.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Buddy",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Baconator\u00ae",
+                "price": "null",
+                "description": "A half-pound* of fresh beef, American cheese, 6 pieces of crispy Applewood smoked bacon, ketchup, and mayo. Carnivores rejoice!",
+                "allergens": [
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Classic Chocolate Frosty",
+                "price": "null",
+                "description": "The Chocolate Frosty\u00ae was born out of Dave\u2019s desire for a signature dessert to go with his vision of the perfect meal. Thick enough to use a spoon, smooth enough to use a straw, and perfect when enjoyed on the end of a fry.",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Taco Salad",
+                "price": "null",
+                "description": "Made fresh daily with romaine lettuce, shredded cheddar cheese, diced tomatoes, fire roasted corn, chile lime taco strips, our famous, hearty chili and creamy salsa dressing. A fresh take on tacos perfect for Tuesdays, Wednesdays, or any other days for that matter.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chili",
+                "price": "null",
+                "description": "Perfectly seasoned and positively irresistible. Red\u2019s kind of our thing, you know.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cinnabon\u00ae Pull-Apart",
+                "price": "null",
+                "description": "Warm, buttery, dough bites baked together with world-famous Cinnabon\u00ae? cinnamon and topped with their signature cream cheese frosting. Ooey, gooey corporate synergy.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Chocolate Frosty\u00ae Cream Cold Brew",
+                "price": "null",
+                "description": "Smooth, cold-brewed coffee, creamer made from our classic Frosty, and rich chocolate syrup all swirled together and served over ice.",
+                "allergens": [
+                    "Dairy"
+                ],
+                "dietary_tags": [
+                    "Vegetarian"
+                ]
+            },
+            {
+                "item_name": "Breakfast Burrito, Sausage",
+                "price": "null",
+                "description": "Fresh-cracked grade A eggs, grilled savory sausage, American cheese, and seasoned potatoes smothered in a creamy cheese sauce and wrapped in a warm flour tortilla with Cholula\u00ae Hot Sauce on the side. Breakfast will never burrito the same.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Biggie Bundles",
+                "price": "null",
+                "description": "Grilled, breakfast sausage on a soft buttermilk biscuit. Simple breakfast perfection.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Butter Chicken Biscuit",
+                "price": "null",
+                "description": "Juicy white meat, lightly breaded and seasoned, and topped with maple honey butter on a fluffy buttermilk biscuit. It\u2019s sweet, it\u2019s savory, and it\u2019s a great reason to get out of bed in the morning.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Burrito, Bacon",
+                "price": "null",
+                "description": "Fresh-cracked grade A eggs, Applewood smoked bacon, American cheese, and seasoned potatoes smothered in a creamy Swiss cheese sauce and wrapped in a warm, flour tortilla with Cholula\u00ae Hot Sauce on the side. Breakfast will never burrito the same.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$5 Biggie Bag",
+                "price": "$5",
+                "description": "Fresh beef, Applewood smoked bacon, American cheese, crisp lettuce, tomato, and mayo. It\u2019s a favorite of bacon lovers everywhere.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chicken Sandwich",
+                "price": "null",
+                "description": "A juicy chicken breast marinated and breaded in our unique, fiery blend of peppers and spices to deliver more flavor inside and out, cooled down with crisp lettuce, tomato, and mayo. It\u2019s the original spicy chicken sandwich, and the one you crave",
+                "allergens": [
+                    "Eggs",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJsbdew0GQaIcRdX_wp0vA4Bk",
+        "name": "Taco John's",
+        "address": "2114 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.309342,
+        "longitude": -105.5667139,
+        "website_url": "https://locations.tacojohns.com/wy/laramie/2114-grand-ave/",
+        "menu": [
+            {
+                "item_name": "Alaska Pollock Fish Taco",
+                "price": "null",
+                "description": "Tender wild-caught Alaska Pollock with Fiesta sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Alaska Pollock Big Fish Sandwich",
+                "price": "null",
+                "description": "Tender wild-caught Alaska Pollock with Nacho Cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Guacamole Ranch Stuffed Grilled Taco",
+                "price": "null",
+                "description": "100% North American beef, a crispy taco shell, warm.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chicken Stuffed Grilled Taco",
+                "price": "null",
+                "description": "All-white meat chicken, a crispy taco shell, warm.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Stuffed Grilled Taco",
+                "price": "null",
+                "description": "100% North American beef, a crispy taco shell, warm.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$7 Burrito Bundle",
+                "price": "$7",
+                "description": "The $7 Burrito Bundle includes one Beef Combination Burrito.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$7 Taco Takeout",
+                "price": "$7",
+                "description": "The $7 Taco Takeout includes one Beef Crispy Taco.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$5 Meal Steal",
+                "price": "$5",
+                "description": "Includes one Beef Crispy Taco, one Bean Burrito, Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$7 Meal Steal",
+                "price": "$7",
+                "description": "Includes one Taco Bravo\u00ae, one Beef Softshell Taco.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$9 Meal Steal - New!",
+                "price": "$9",
+                "description": "The $9 Meal Steal includes one Stuffed Grilled Taco.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Tuesday - Crispy Taco",
+                "price": "null",
+                "description": "A freshly-fried crispy corn shell, filled with seasoned beef.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Tuesday - Softshell Taco",
+                "price": "null",
+                "description": "A warm softshell tortilla filled with seasoned 100% North American beef.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nacho Crunch Beef Burrito",
+                "price": "null",
+                "description": "Our Nacho Crunch Beef Burrito is the perfect add-on.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nacho Crunch Chicken Burrito",
+                "price": "null",
+                "description": "Our Nacho Crunch Chicken Burrito is the perfect add-on.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chicken & Potato Griller",
+                "price": "null",
+                "description": "Our Spicy Chicken & Potato Griller is filled with spicy chicken and Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Steak & Potato Griller",
+                "price": "null",
+                "description": "Our Spicy Steak & Potato Griller is filled with hearty steak and Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Bean Burrito",
+                "price": "null",
+                "description": "A warm flour tortilla filled with refried beans, Cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Four Cheese Quesadilla",
+                "price": "null",
+                "description": "Our Four Cheese Quesadilla raises the bar on cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat & Potato Breakfast Burrito",
+                "price": "null",
+                "description": "Fluffy Scrambled Eggs, Nacho Cheese, our signature Potato Ol\u00e9s, and your choice of bacon or sausage.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Scrambler Breakfast Burrito",
+                "price": "null",
+                "description": "Begin your morning with fluffy, buttery eggs, nacho cheese, and your choice of bacon or sausage.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chorizo Breakfast Burrito",
+                "price": "null",
+                "description": "A soft Flour Tortilla, filled with fluffy Scrambled Eggs, Spicy Chorizo, and Nacho Cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat & Potato Breakfast Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Meat & Potato Breakfast Burrito, a junior.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Potato Ol\u00e9s\u00ae Scrambler",
+                "price": "null",
+                "description": "Ol\u00e9! your day with our Potato Ol\u00e9s\u00ae Scrambler! Our signature Potato Ol\u00e9s, scrambled eggs, and your choice of bacon or sausage.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Junior Breakfast Burrito",
+                "price": "null",
+                "description": "Need a morning snack? Want a little extra with your breakfast? Our Jr. Breakfast Burrito is the perfect size.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Junior Breakfast Burritos",
+                "price": "null",
+                "description": "Our Jr. Breakfast Burrito brings you a crave-worthy breakfast in a smaller size, so you can have two!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chorizo Breakfast Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Spicy Chorizo Breakfast Burrito, a junior.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mexican Donut Bites",
+                "price": "null",
+                "description": "Our Mexican Donut Bites are bite-sized pastries rolled in cinnamon sugar.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Alaska Pollock Fish Taco Combo",
+                "price": "null",
+                "description": "Includes 2 Alaska Pollock Fish Tacos, a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Alaska Pollock Big Fish Sandwich Combo",
+                "price": "null",
+                "description": "Includes 1 Alaska Pollock Big Fish Sandwich, a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Guacamole Ranch Stuffed Grilled Taco Combo",
+                "price": "null",
+                "description": "Includes 1 Guacamole Ranch Stuffed Grilled Taco, a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chicken Stuffed Grilled Taco Combo",
+                "price": "null",
+                "description": "Includes 1 Spicy Chicken Stuffed Grilled Taco, a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Bravo Combo",
+                "price": "null",
+                "description": "Includes 1 Taco Bravo\u00ae (beef), a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fiesta Softshell Taco Combo",
+                "price": "null",
+                "description": "Includes 2 Fiesta Softshell Tacos, a small Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Softshell Tacos Combo",
+                "price": "null",
+                "description": "Includes 2 Beef Softshell Tacos, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Super Softshell Tacos Combo",
+                "price": "null",
+                "description": "Includes 2 Super Softshell Tacos (beef), a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Crispy Tacos Combo",
+                "price": "null",
+                "description": "Includes 2 Beef Crispy Tacos, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Two Super Crispy Tacos Combo",
+                "price": "null",
+                "description": "Includes 2 Super Crispy Tacos (beef), a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Stuffed Grilled Taco Combo",
+                "price": "null",
+                "description": "Includes 1 Stuffed Grilled Taco, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crispy Chicken Tacos Combo",
+                "price": "null",
+                "description": "Includes 2 Crispy Chicken Tacos made with crispy all-white meat chicken tenders, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat & Potato Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Beef Meat & Potato Burrito, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat & Potato Burrito & Softshell Taco Combo",
+                "price": "null",
+                "description": "Includes 1 Meat & Potato Burrito and 1 Softshell Taco, a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Taco Bravo Combo",
+                "price": "null",
+                "description": "Includes 1 Super Taco Bravo\u00ae (beef), a small Potato Ol\u00e9s\u00ae.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Grilled Burrito, a small Potato Ol\u00e9s and a drink.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Super Burrito, a small Potato Ol\u00e9s\u00ae and a drink.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Boss Burrito Combo",
+                "price": "null",
+                "description": "Includes 1 Boss Burrito (chicken or steak), a small Potato Ol\u00e9s\u00ae and a drink.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Four Cheese Quesadilla Combo",
+                "price": "null",
+                "description": "Includes 1 Four Cheese Quesadilla (Chicken, Steak, or Plain), a small Potato Ol\u00e9s\u00ae and a drink.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Burger",
+                "price": "null",
+                "description": "A soft potato bun filled with 100% North American beef, shredded lettuce, and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Bravo",
+                "price": "null",
+                "description": "Named #1 Best Fast Food Taco by USA TODAY 10BEST! Our signature taco features seasoned beef, crispy lettuce, and mild sauce in a soft flour tortilla.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fiesta Softshell Taco",
+                "price": "null",
+                "description": "Our Fiesta Softshell Tacos feature your choice of seasoned beef or grilled chicken, shredded lettuce, and Fiesta sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Softshell Taco",
+                "price": "null",
+                "description": "A warm softshell tortilla filled with seasoned 100% North American beef, shredded lettuce, and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Softshell Taco",
+                "price": "null",
+                "description": "Make It Super adds diced tomatoes and sour cream to our classic Softshell Taco.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crispy Taco",
+                "price": "null",
+                "description": "A freshly-fried crispy corn shell, filled with seasoned beef, shredded lettuce, and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Crispy Taco",
+                "price": "null",
+                "description": "Make It Super adds diced tomatoes and sour cream to our classic Crispy Taco.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crispy Chicken Taco",
+                "price": "null",
+                "description": "Crispy, all-white meat chicken tenders wrapped in a warm softshell tortilla with shredded lettuce and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Taco Bravo",
+                "price": "null",
+                "description": "Make It Super adds diced tomatoes and sour cream to our classic Taco Bravo.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Salad",
+                "price": "null",
+                "description": "A fresh Crunchy Tortilla Bowl with Crisp Lettuce, Seasoned Ground Beef, Shredded Cheddar Cheese, Diced Tomatoes, and Sour Cream.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Meat & Potato Burrito",
+                "price": "null",
+                "description": "Made with our favorite Seasoned Ground Beef (or upgrade to grilled chicken or steak), Potato Ol\u00e9s\u00ae, Nacho Cheese, and Sour Cream.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Grilled Burrito",
+                "price": "null",
+                "description": "Takes flavorful ingredients - Chile Lime Grilled Chicken, seasoned rice, shredded lettuce, and Chipotle Lime Sauce - and wraps them in a warm flour tortilla.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Burrito",
+                "price": "null",
+                "description": "This classic comes with our signature Seasoned Ground Beef, refried beans, shredded lettuce, diced tomatoes, shredded cheddar cheese, and sour cream.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Beef Burrito",
+                "price": "null",
+                "description": "A warm Fluffy Tortilla filled with Seasoned Ground Beef, shredded lettuce, and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Combination Burrito",
+                "price": "null",
+                "description": "A warm Fluffy Tortilla filled with Seasoned Ground Beef, refried beans, shredded lettuce, and mild sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Boss Burrito",
+                "price": "null",
+                "description": "Sometimes you just need more to tame your hunger. Our Boss Burrito is packed with your choice of grilled chicken or steak, seasoned rice, refried beans, shredded lettuce, diced tomatoes, and Chipotle Lime Sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Boss Bowl",
+                "price": "null",
+                "description": "Hit your hunger right in the sweet spot with our Boss Bowl, featuring your choice of grilled chicken or steak, seasoned rice, refried beans, shredded lettuce, diced tomatoes, and Chipotle Lime Sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Four Cheese Chicken Quesadilla",
+                "price": "null",
+                "description": "Our Four Cheese Chicken Quesadilla raises the bar on cheese, with grilled chicken, melted cheddar, Monterey Jack, and mozzarella cheeses in a warm flour tortilla.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Four Cheese Steak Quesadilla",
+                "price": "null",
+                "description": "Our Four Cheese Steak Quesadilla raises the bar on cheese, with grilled steak, melted cheddar, Monterey Jack, and mozzarella cheeses in a warm flour tortilla.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Potato Ol\u00e9s",
+                "price": "null",
+                "description": "This is the West-Mex\u2122 treasure we hang our hat on: crispy, golden-fried potato bites seasoned with our signature blend of spices.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Potato Ol\u00e9s",
+                "price": "null",
+                "description": "Our signature crispy Potato Ol\u00e9s\u00ae, covered in nacho cheese, sour cream, and green onions.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Nachos",
+                "price": "null",
+                "description": "Freshly fried tortilla chips, covered in nacho cheese, seasoned beef, refried beans, sour cream, and jalape\u00f1os.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chips & Nacho Cheese",
+                "price": "null",
+                "description": "We fry our tortilla chips fresh in-house and pair them with our warm, creamy nacho cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crispy Chicken",
+                "price": "null",
+                "description": "Includes five crispy, all-white meat chicken tenders.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crispy Chicken and Potato Ol\u00e9s",
+                "price": "null",
+                "description": "Includes three crispy, all-white meat chicken tenders and a side of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Refried Beans",
+                "price": "null",
+                "description": "Seasoned refried beans, topped with shredded Cheddar cheese.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Red Rice",
+                "price": "null",
+                "description": "A white rice seasoned with savory tomato, onion, garlic, and spices.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack Bundle of Softshell Tacos",
+                "price": "null",
+                "description": "Our iconic Six-Pack And A Pound\u00ae is now even more convenient, featuring six softshell tacos and a pound of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack Bundle of Crispy Tacos",
+                "price": "null",
+                "description": "Our iconic Six-Pack And A Pound\u00ae is now even more convenient, featuring six crispy tacos and a pound of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack Bundle of Crispy & Softshell Tacos",
+                "price": "null",
+                "description": "Our iconic Six-Pack And A Pound\u00ae is now even more convenient, featuring three crispy tacos, three softshell tacos, and a pound of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Softshell Tacos",
+                "price": "null",
+                "description": "Kick your craving by unwrapping the original. Get six of our classic Softshell Tacos.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Super Softshell Tacos",
+                "price": "null",
+                "description": "6 of our classic Softshell Tacos (warm flour tortilla, beef, lettuce, mild sauce) made Super with diced tomatoes and sour cream.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Crispy & Softshell Tacos",
+                "price": "null",
+                "description": "6 of our classic Crispy or Softshell Tacos (freshly-fried crispy corn shell or warm flour tortilla, beef, lettuce, mild sauce).",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Super Tacos (Crispy & Softshell)",
+                "price": "null",
+                "description": "Includes 6 Super Tacos (beef, 3 Crispy and 3 Softshell) plus a pound of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Crispy Tacos",
+                "price": "null",
+                "description": "6 of our classic Crispy Tacos (freshly-fried crispy corn shell, beef, lettuce, mild sauce).",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Six-Pack of Super Crispy Tacos",
+                "price": "null",
+                "description": "Includes 6 Super Crispy Tacos (beef) plus a pound of Potato Ol\u00e9s.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Churro",
+                "price": "null",
+                "description": "Our Churro is fried in-house, dusted in cinnamon sugar.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kids Chicken Tenders",
+                "price": "null",
+                "description": "Includes Crispy Chicken Tenders with side of ranch.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kids Cheesy Quesadilla",
+                "price": "null",
+                "description": "Includes a Cheesy Quesadilla (Cheddar cheese grilled in a soft flour tortilla).",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kids Softshell Taco",
+                "price": "null",
+                "description": "Includes 1 Softshell Taco (soft flour tortilla, beef, lettuce, cheese).",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Kids Crispy Taco",
+                "price": "null",
+                "description": "Includes 1 Crispy Taco (crispy corn shell, beef, Cheese, lettuce).",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Nacho Cheese",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Guacamole",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Fiesta Sauce",
+                "price": "null",
+                "description": "Fiesta sauce is a creamy, savory sour cream sauce.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sour Cream",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ranch Dressing",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "House Dressing",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chipotle Lime Sauce",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Super Hot Sauce",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Pico de Gallo",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Jalape\u00f1os",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "House Salsa",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Original Taco Sauce",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mild Sauce Packet",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hot Sauce Packet",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Ketchup Packet",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ20_THF2QaIcRjZ6ZaTwwlhY",
+        "name": "Burger King",
+        "address": "3001 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3093351,
+        "longitude": -105.5569303,
+        "website_url": "https://burgerking.com/store-locator/store/2178",
+        "menu": [
+            {
+                "item_name": "Maple Bourbon BBQ Whopper\u00ae",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Whopper\u00ae",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ3wEV_lyQaIcR_IbYc8EMDX4",
+        "name": "Wendy's",
+        "address": "3103 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3092566,
+        "longitude": -105.5559514,
+        "website_url": "https://locations.wendys.com/united-states/wy/laramie/3103-grand-ave?utm_source=Yext&utm_medium=Google_My_Business&utm_campaign=Local_Search&utm_content=EN_US",
+        "menu": [
+            {
+                "item_name": "$4 Biggie\u00ae Bites",
+                "price": "$4",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$6 Biggie Bag\u00ae",
+                "price": "$6",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$8 Biggie\u00ae Bundle",
+                "price": "$8",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Baconator\u00ae",
+                "price": "null",
+                "description": "Grilled sausage, American cheese, Applewood smoked bacon, a fresh-cracked grade A egg, (deep breath) more cheese and more bacon all covered in swiss cheese sauce. Don\u2019t just break your fast. Destroy it.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Buddy",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sausage Breakfast Burrito",
+                "price": "null",
+                "description": "Fresh-cracked grade A eggs, grilled savory sausage, American cheese, and seasoned potatoes smothered in a creamy cheese sauce and wrapped in a warm flour tortilla with Cholula\u00ae Hot Sauce on the side. Breakfast will never burrito the same.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Baconator\u00ae",
+                "price": "null",
+                "description": "A half-pound* of fresh beef, American cheese, 6 pieces of crispy Applewood smoked bacon, ketchup, and mayo. Carnivores rejoice!",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Classic Chocolate Frosty",
+                "price": "null",
+                "description": "The Chocolate Frosty\u00ae was born out of Dave\u2019s desire for a signature dessert to go with his vision of the perfect meal. Thick enough to use a spoon, smooth enough to use a straw, and perfect when enjoyed on the end of a fry.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Taco Salad",
+                "price": "null",
+                "description": "Made fresh daily with romaine lettuce, shredded cheddar cheese, diced tomatoes, fire roasted corn, chile lime taco strips, our famous, hearty chili and creamy salsa dressing. A fresh take on tacos perfect for Tuesdays, Wednesdays, or any other days for that matter.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chili",
+                "price": "null",
+                "description": "Perfectly seasoned and positively irresistible. Red\u2019s kind of our thing, you know.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cinnabon\u00ae Pull-Apart",
+                "price": "null",
+                "description": "Warm, buttery, dough bites baked together with world-famous Cinnabon\u00ae? cinnamon and topped with their signature cream cheese frosting. Ooey, gooey corporate synergy.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Chocolate Frosty\u00ae Cream Cold Brew",
+                "price": "null",
+                "description": "Smooth, cold-brewed coffee, creamer made from our classic Frosty, and rich chocolate syrup all swirled together and served over ice.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Biggie Bundles",
+                "price": "null",
+                "description": "Grilled, breakfast sausage on a soft buttermilk biscuit. Simple breakfast perfection.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Butter Chicken Biscuit",
+                "price": "null",
+                "description": "Juicy white meat, lightly breaded and seasoned, and topped with maple honey butter on a fluffy buttermilk biscuit. It\u2019s sweet, it\u2019s savory, and it\u2019s a great reason to get out of bed in the morning.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Burrito, Bacon",
+                "price": "null",
+                "description": "Fresh-cracked grade A eggs, Applewood smoked bacon, American cheese, and seasoned potatoes smothered in a creamy Swiss cheese sauce and wrapped in a warm, flour tortilla with Cholula\u00ae Hot Sauce on the side. Breakfast will never burrito the same.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "$5 Biggie Bag",
+                "price": "$5",
+                "description": "Fresh beef, Applewood smoked bacon, American cheese, crisp lettuce, tomato, and mayo. It\u2019s a favorite of bacon lovers everywhere.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Chicken Sandwich",
+                "price": "null",
+                "description": "A juicy chicken breast marinated and breaded in our unique, fiery blend of peppers and spices to deliver more flavor inside and out, cooled down with crisp lettuce, tomato, and mayo. It\u2019s the original spicy chicken sandwich, and the one you crave.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Natural Cut Fries",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Classic Chicken Nuggets",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJva1T3EGQaIcREHzrFGmN3WE",
+        "name": "Taco Bell",
+        "address": "2121 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3097433,
+        "longitude": -105.566633,
+        "website_url": "https://locations.tacobell.com/wy/laramie/2121-grand-ave.html?utm_source=yext&utm_campaign=googlelistings&utm_medium=referral&utm_term=023073&utm_content=website&y_source=1_NjE0NTIxOC03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+        "menu": [
+            {
+                "item_name": "classic tacos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "burritos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "quesadillas",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "nachos",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Mexican Pizza",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Crunchwrap Supreme\u00ae",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cheesy Gordita Crunch",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cheesy Bean and Rice Burrito",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Spicy Potato Soft Taco",
+                "price": "null",
+                "description": "null",
+                "allergary_tags": []
+            },
+            {
+                "item_name": "Cantina Chicken Crispy Taco",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cantina Chicken Bowl",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJDVbcoAyFaIcRDIusCzAy608",
+        "name": "Carl's Jr.",
+        "address": "1770 N McCue St, Laramie, WY 82072, USA",
+        "latitude": 41.3285865,
+        "longitude": -105.611575,
+        "website_url": "https://locations.carlsjr.com/wy/laramie/1770-north-mccue-street",
+        "menu": [
+            {
+                "item_name": "Western Bacon Cheeseburger",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Famous Star",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Hand-Breaded Chicken Sandwich",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Breakfast Burger",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cali XL",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Iced Coffee",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJjfMYnR2QaIcRZ_bHugXrmzE",
+        "name": "Subway",
+        "address": "168 N 3rd St, Laramie, WY 82072, USA",
+        "latitude": 41.3136104,
+        "longitude": -105.5935822,
+        "website_url": "https://restaurants.subway.com/united-states/wy/laramie/168-n-3rd-st?utm_source=yxt-goog&utm_medium=local&utm_term=acq&utm_content=13033&utm_campaign=evergreen-2020&y_source=1_MTQ5MDEwMzgtNzE1LWxvY2F0aW9uLndlYnNpdGU%3D",
+        "menu": [
+            {
+                "item_name": "Fresh Fit \u00ae Ham & Turkey Stacker",
+                "price": "null",
+                "description": "Oven-roasted turkey, ham, lettuce, spinach, tomatoes, cucumbers, onions and yellow mustard, served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sweet Onion Teriyaki Tender",
+                "price": "null",
+                "description": "Grilled chicken, American cheese, Sweet Onion Teriyaki sauce, lettuce, tomatoes & onions served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Steak Philly",
+                "price": "null",
+                "description": "Juicy Steak, American cheese, mayo, peppers & onions served on our freshly baked Artisan bread.",
+                "allergens": [
+                    "Dairy",
+                    "Eggs",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJd1n780GQaIcR3bMEdQD2BjI",
+        "name": "Arby's",
+        "address": "2148 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3092062,
+        "longitude": -105.5654335,
+        "website_url": "http://www.arbys.com/locations/us/wy/laramie/2148-grand-ave/store-1109?utm_source=google-my-business&utm_medium=organic&utm_campaign=website-link&y_source=1_MjAyMzUyNDYwNS03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+        "menu": [
+            {
+                "item_name": "Classic Roast Beef",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "French Dip",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Market Fresh sandwiches",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJQcAyR66RaIcRYK7-j6UXhsI",
+        "name": "Jersey Mike's Subs",
+        "address": "3225 Grand Ave Unit #2, Laramie, WY 82070, USA",
+        "latitude": 41.3090347,
+        "longitude": -105.5538031,
+        "website_url": "https://www.jerseymikes.com/40003/laramie-wy?utm_source=google&utm_medium=organic&utm_campaign=listings",
+        "menu": [
+            {
+                "item_name": "Sub",
+                "price": "null",
+                "description": "A customizable sub sandwich made with high quality meats and cheese, store baked bread, and served Mike's Way with fresh lettuce, onions, tomatoes, oil, vinegar and spices.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Cookie Tray",
+                "price": "null",
+                "description": "A tray of cookies, perfect for catering or gatherings.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Brownie Tray",
+                "price": "null",
+                "description": "A tray of brownies, perfect for catering or gatherings.",
+                "allergens": [
+                    "Dairy",
+                    "Gluten",
+                    "Eggs",
+                    "Soy"
+                ],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJn2_mbeuPaIcR9_sVFI35JxY",
+        "name": "Subway",
+        "address": "515 S Adams St, Laramie, WY 82070, USA",
+        "latitude": 41.3073829,
+        "longitude": -105.6151711,
+        "website_url": "https://restaurants.subway.com/united-states/wy/laramie/515-adams-st?utm_source=yxt-goog&utm_medium=local&utm_term=acq&utm_content=33885&utm_campaign=evergreen-2020&y_source=1_MTQ5MDU4MDEtNzE1LWxvY2F0aW9uLndlYnNpdGU%3D",
+        "menu": [
+            {
+                "item_name": "Fresh Fit \u00ae Ham & Turkey Stacker",
+                "price": "null",
+                "description": "Oven-roasted turkey, ham, lettuce, spinach, tomatoes, cucumbers, onions and yellow mustard, served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sweet Onion Teriyaki Tender",
+                "price": "null",
+                "description": "Grilled chicken, American cheese, Sweet Onion Teriyaki sauce, lettuce, tomatoes & onions served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Steak Philly",
+                "price": "null",
+                "description": "Juicy Steak, American cheese, mayo, peppers & onions served on our freshly baked Artisan bread.",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ2y5XkBWQaIcR6ExFjS4NGUQ",
+        "name": "Subway",
+        "address": "1700 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3097278,
+        "longitude": -105.5746536,
+        "website_url": "https://restaurants.subway.com/united-states/wy/laramie/1700-grand-ave?utm_source=yxt-goog&utm_medium=local&utm_term=acq&utm_content=10080&utm_campaign=evergreen-2020&y_source=1_MTQ5MDAxMDgtNzE1LWxvY2F0aW9uLndlYnNpdGU%3D",
+        "menu": [
+            {
+                "item_name": "Fresh Fit \u00ae Ham & Turkey Stacker",
+                "price": "null",
+                "description": "Oven-roasted turkey, ham, lettuce, spinach, tomatoes, cucumbers, onions and yellow mustard, served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Sweet Onion Teriyaki Tender Grilled chicken",
+                "price": "null",
+                "description": "Tender Grilled chicken, American cheese, Sweet Onion Teriyaki sauce, lettuce, tomatoes & onions served on our freshly baked Hearty Multigrain bread.",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Steak Philly",
+                "price": "null",
+                "description": "Juicy Steak, American cheese, mayo, peppers & onions served on our freshly baked Artisan bread.",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJZwXlHV2QaIcRwvUaA3DLAx4",
+        "name": "McDonald's",
+        "address": "3000 Grand Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3086258,
+        "longitude": -105.5569088,
+        "website_url": "https://www.mcdonalds.com/us/en-us/location/WY/LARAMIE/3000-GRAND-AVE/4163.html?cid=RF:YXT:GMB::Clicks",
+        "menu": [
+            {
+                "item_name": "McCaf\u00e9\u00ae coffee",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Quarter Pounder\u00ae with Cheese",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJb48TtOyPaIcR8h4FbOVG_SQ",
+        "name": "McDonald's",
+        "address": "1666 Snowy Range Rd, Laramie, WY 82070, USA",
+        "latitude": 41.308654,
+        "longitude": -105.6179854,
+        "website_url": "https://www.mcdonalds.com/us/en-us/location/WY/LARAMIE/1666-SNOWY-RANGE-RD/13848.html?cid=RF:YXT:GMB::Clicks",
+        "menu": [
+            {
+                "item_name": "McCaf\u00e9 coffee",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Quarter Pounder with Cheese",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJ79hV1RuQaIcR82oIvkOg5F0",
+        "name": "Panda Express",
+        "address": "1000 E University Ave, Laramie, WY 82071, USA",
+        "latitude": 41.3122735,
+        "longitude": -105.5792185,
+        "website_url": "https://www.pandaexpress.com/locations/wy/laramie/1778?utm_source=google_gbp&utm_medium=organic&utm_campaign=websitelink",
+        "menu": [
+            {
+                "item_name": "The Original Orange Chicken",
+                "price": "null",
+                "description": "crowd-pleasing favorite",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Honey Walnut Shrimp",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            },
+            {
+                "item_name": "Broccoli Beef",
+                "price": "null",
+                "description": "null",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    },
+    {
+        "place_id": "ChIJM2YoA2KPaIcR76ldsPmrWQc",
+        "name": "Metro Coffee Company",
+        "address": "117 E Ivinson Ave, Laramie, WY 82070, USA",
+        "latitude": 41.3123222,
+        "longitude": -105.5952321,
+        "website_url": "https://metrocoffeecompany.net/",
+        "menu": [
+            {
+                "item_name": "Bagels",
+                "price": "null",
+                "description": "Baked fresh daily",
+                "allergens": [],
+                "dietary_tags": []
+            }
+        ]
+    }
+]

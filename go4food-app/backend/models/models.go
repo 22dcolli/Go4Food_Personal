@@ -41,6 +41,11 @@ type User struct {
 	CreatedAt    string  `json:"created_at"`
 }
 
+type LoginRequest struct {
+	Email    string `json:"email" binding:"required"`
+	Password string `json:"password" binding:"required"`
+}
+
 type UserAllergy struct {
 	ID           int    `json:"id"`
 	UserID       int    `json:"user_id"`
@@ -85,4 +90,30 @@ type ItemDietaryTag struct {
 	ID      int    `json:"id"`
 	ItemID  int    `json:"item_id"`
 	TagName string `json:"tag_name"`
+}
+
+// Search models for map/results page
+
+type SearchResult struct {
+	RestaurantID  int      `json:"restaurant_id"`
+	PlaceID       string   `json:"place_id"`
+	Name          string   `json:"name"`
+	Address       string   `json:"address"`
+	Latitude      float64  `json:"latitude"`
+	Longitude     float64  `json:"longitude"`
+	WebsiteURL    string   `json:"website_url"`
+	MenuItemID    int      `json:"menu_item_id"`
+	MatchedItem   string   `json:"matched_item"`
+	Price         string   `json:"price"`
+	Description   string   `json:"description"`
+	Allergens     []string `json:"allergens"`
+	DietaryTags   []string `json:"dietary_tags"`
+	DistanceMiles *float64 `json:"distance_miles,omitempty"`
+	MatchScore    int      `json:"match_score"`
+}
+
+type SearchResponse struct {
+	Item    string         `json:"item"`
+	Count   int            `json:"count"`
+	Results []SearchResult `json:"results"`
 }

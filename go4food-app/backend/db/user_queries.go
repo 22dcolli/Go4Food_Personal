@@ -4,6 +4,7 @@ import (
 	"backend/models"
 	"database/sql"
 	"fmt"
+	"strings"
 )
 
 // Following functions are for user related database queries
@@ -31,7 +32,6 @@ func CreateUser(db *sql.DB, req models.CreateUserRequest) (*models.User, error) 
 
 	// Return the created user by calling function to get user by ID
 	return GetUserByID(db, id)
-
 }
 
 // Queries the database to get all users, takes in db connection
@@ -84,6 +84,57 @@ func GetUserByID(db *sql.DB, id int64) (*models.User, error) {
 	return &user, nil
 }
 
+// Queries the database to get a user's allergens by their user ID
+// Returns the list of allergens and any errors
+func GetUserAllergensByID(db *sql.DB, userID int64) ([]models.UserAllergy, error) {
+	// Get all allergens for the user by user ID
+	rows, err := db.Query("SELECT id, user_id, allergen_name FROM User_Allergies WHERE user_id = ?", userID)
+	if err != nil {
+		return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+	}
+
+	// Close connection to database when done with query
+	defer rows.Close()
+
+	// Initialize list of user allergens, each allergen is a struct from model of UserAllergy
+	var allergens []models.UserAllergy
+	// Go through each row and append to the list of allergens
+	for rows.Next() {
+		var allergen models.UserAllergy
+		if err := rows.Scan(&allergen.ID, &allergen.UserID, &allergen.AllergenName); err != nil {
+			return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+		}
+		allergens = append(allergens, allergen)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("GetUserAllergensByID: %v", err)
+	}
+
+	// Return list of allergens
+	return allergens, nil
+}
+
+// Queries the database to get a user by their email, takes in db connection and the email of the user to get
+// Returns the user by a pointer to the User struct and any errors
+func GetUserByEmail(db *sql.DB, email string) (*models.User, error) {
+	// The user will be in the form of the User struct
+	var user models.User
+
+	// Query for the selected user by email, when found put result in the user struct
+	err := db.QueryRow("SELECT id, email, password_hash, first_name, last_name, last_known_lat, last_known_lon, created_at FROM Users WHERE email = ?", email).
+		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FirstName, &user.LastName, &user.LastKnownLat, &user.LastKnownLon, &user.CreatedAt)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil // No user found with the given email
+		}
+		return nil, fmt.Errorf("GetUserByEmail: %v", err)
+	}
+
+	// Return the user
+	return &user, nil
+}
+
 // Queries the database to update a user by their ID
 // Takes in the db connection, the ID, and the requested change of information
 // Returns the updated user by a pointer to the User struct and errors
@@ -113,6 +164,43 @@ func UpdateUser(db *sql.DB, id int64, req models.CreateUserRequest) (*models.Use
 	return GetUserByID(db, id)
 }
 
+// Queries the database to update a user's allergens by their user ID
+// Returns any errors
+func UpdateUserAllergens(db *sql.DB, userID int64, allergens []models.UserAllergy) error {
+	// Check if user exists before updating allergens
+	existingUser, err := GetUserByID(db, userID)
+	if err != nil {
+		return fmt.Errorf("UpdateUserAllergens: %v", err)
+	}
+
+	// If user is not in database
+	if existingUser == nil {
+		return fmt.Errorf("UpdateUserAllergens: user with id %d not found", userID)
+	}
+
+	// Delete pre-existing allergens so we can just replace with a new list
+	_, err = db.Exec(
+		`DELETE FROM User_Allergies WHERE user_id = ?`,
+		userID,
+	)
+	if err != nil {
+		return fmt.Errorf("UpdateUserAllergens: %v", err)
+	}
+
+	// For each allergen in the list, insert it into the database corresponding to the user ID
+	for _, allergen := range allergens {
+		_, err = db.Exec(
+			`INSERT INTO User_Allergies (user_id, allergen_name) VALUES (?, ?)`,
+			userID, allergen.AllergenName,
+		)
+		if err != nil {
+			return fmt.Errorf("UpdateUserAllergens: %v", err)
+		}
+	}
+
+	return nil
+}
+
 // Queries the database to delete a user by selected ID, takes db connection and id
 func DeleteUser(db *sql.DB, id int64) error {
 	// Query the database to delete the user by ID
@@ -138,10 +226,10 @@ func DeleteUser(db *sql.DB, id int64) error {
 func GetAllRestaurants(db *sql.DB, item string) ([]models.Restaurant, error) {
 
 	// Get all restaurants that have the item in their menu, by using a join the link menu item and restaurant id,
-	//  and match menu item to then return list of restaurants
-	rows, err := db.Query(`SELECT DISTINCT Restaurants.id, Restaurants.place_id, Restaurants.name, Restaurants.address, Restaurants.latitude, Restaurants.longitude 
-							FROM Restaurants 
-							JOIN Menu_Items menuItems ON Restaurants.id = menuItems.restaurant_id 
+	// and match menu item to then return list of restaurants
+	rows, err := db.Query(`SELECT DISTINCT Restaurants.id, Restaurants.place_id, Restaurants.name, Restaurants.address, Restaurants.latitude, Restaurants.longitude
+							FROM Restaurants
+							JOIN Menu_Items menuItems ON Restaurants.id = menuItems.restaurant_id
 							WHERE menuItems.item_name LIKE ?`, "%"+item+"%")
 	if err != nil {
 		return nil, fmt.Errorf("GetAllRestaurants: %v", err)
@@ -174,8 +262,8 @@ func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
 	var restaurant models.Restaurant
 
 	// Query for the selected restaurant by ID, when found put result in the restaurant struct
-	err := db.QueryRow("SELECT id, place_id, name, address, latitude, longitude FROM Restaurants WHERE id = ?", id).
-		Scan(&restaurant.ID, &restaurant.PlaceID, &restaurant.Name, &restaurant.Address, &restaurant.Latitude, &restaurant.Longitude)
+	err := db.QueryRow("SELECT id, place_id, name, address, latitude, longitude, website_url FROM Restaurants WHERE id = ?", id).
+		Scan(&restaurant.ID, &restaurant.PlaceID, &restaurant.Name, &restaurant.Address, &restaurant.Latitude, &restaurant.Longitude, &restaurant.WebsiteURL)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil // No restaurant found with the given ID
@@ -185,4 +273,144 @@ func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
 
 	// Return the restaurant
 	return &restaurant, nil
+}
+
+// Queries the database to search restaurants/menu items for the map/results page
+func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon *float64) ([]models.SearchResult, error) {
+	itemLike := "%" + item + "%"
+	itemLower := strings.ToLower(item)
+
+	// This formula estimates miles between the user and the restaurant using latitude/longitude.
+	distanceExpr := `
+		(3959 * ACOS(
+			COS(RADIANS(?)) * COS(RADIANS(r.latitude)) *
+			COS(RADIANS(r.longitude) - RADIANS(?)) +
+			SIN(RADIANS(?)) * SIN(RADIANS(r.latitude))
+		))
+	`
+
+	query := fmt.Sprintf(`
+		SELECT
+			r.id,
+			r.place_id,
+			r.name,
+			r.address,
+			r.latitude,
+			r.longitude,
+			COALESCE(r.website_url, '') AS website_url,
+			mi.id,
+			mi.item_name,
+			COALESCE(mi.price, '') AS price,
+			COALESCE(mi.description, '') AS description,
+			COALESCE((
+				SELECT GROUP_CONCAT(DISTINCT ia.allergen_name ORDER BY ia.allergen_name SEPARATOR '|')
+				FROM Item_Allergens ia
+				WHERE ia.item_id = mi.id
+			), '') AS allergens,
+			COALESCE((
+				SELECT GROUP_CONCAT(DISTINCT idt.tag_name ORDER BY idt.tag_name SEPARATOR '|')
+				FROM Item_Dietary_Tags idt
+				WHERE idt.item_id = mi.id
+			), '') AS dietary_tags,
+			CASE
+				WHEN ? IS NOT NULL AND ? IS NOT NULL THEN %s
+				ELSE NULL
+			END AS distance_miles,
+			CASE
+				WHEN LOWER(mi.item_name) = ? THEN 100
+				WHEN LOWER(mi.item_name) LIKE CONCAT(?, '%%') THEN 80
+				WHEN LOWER(mi.item_name) LIKE ? THEN 60
+				ELSE 40
+			END AS match_score
+		FROM Restaurants r
+		JOIN Menu_Items mi ON r.id = mi.restaurant_id
+		WHERE LOWER(mi.item_name) LIKE LOWER(?)
+		  AND (
+				? IS NULL OR COALESCE(
+					CAST(NULLIF(REGEXP_REPLACE(mi.price, '[^0-9.]', ''), '') AS DECIMAL(10,2)),
+					0
+				) <= ?
+		  )
+		  AND (
+				? IS NULL OR ? IS NULL OR %s <= ?
+		  )
+		ORDER BY match_score DESC,
+		         distance_miles IS NULL,
+		         distance_miles ASC,
+		         r.name ASC
+	`, distanceExpr, distanceExpr)
+
+	args := []any{
+		lat, lon,             // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
+		lat, lon, lat,        // distance expression in SELECT
+		itemLower,            // exact match gets highest score
+		itemLower,            // starts-with match
+		itemLike,             // contains match
+		itemLike,             // WHERE clause for item
+		maxPrice, maxPrice,   // optional price filter
+		lat, lon,             // check if user location exists
+		lat, lon, lat,        // distance expression in WHERE
+		maxDistance,          // optional distance filter
+	}
+
+	rows, err := db.Query(query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("SearchRestaurants: %v", err)
+	}
+	defer rows.Close()
+
+	var results []models.SearchResult
+
+	for rows.Next() {
+		var result models.SearchResult
+		var allergensRaw string
+		var tagsRaw string
+		var distance sql.NullFloat64
+
+		if err := rows.Scan(
+			&result.RestaurantID,
+			&result.PlaceID,
+			&result.Name,
+			&result.Address,
+			&result.Latitude,
+			&result.Longitude,
+			&result.WebsiteURL,
+			&result.MenuItemID,
+			&result.MatchedItem,
+			&result.Price,
+			&result.Description,
+			&allergensRaw,
+			&tagsRaw,
+			&distance,
+			&result.MatchScore,
+		); err != nil {
+			return nil, fmt.Errorf("SearchRestaurants scan: %v", err)
+		}
+
+		// Turn the pipe-separated database text into normal string arrays for the frontend.
+		if allergensRaw != "" {
+			result.Allergens = strings.Split(allergensRaw, "|")
+		} else {
+			result.Allergens = []string{}
+		}
+
+		if tagsRaw != "" {
+			result.DietaryTags = strings.Split(tagsRaw, "|")
+		} else {
+			result.DietaryTags = []string{}
+		}
+
+		if distance.Valid {
+			d := distance.Float64
+			result.DistanceMiles = &d
+		}
+
+		results = append(results, result)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("SearchRestaurants rows: %v", err)
+	}
+
+	return results, nil
 }
