@@ -289,19 +289,27 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		))
 	`
 	// Separate the dietary restrictions from the allergen list for database since they are stored differently
+	// Also, since dietary restrictions should be included in the query result
+	// And allergens should be excluded, lactose intolerance and gluten free should be stored in the allergens list
 	dietaryRestrictions := []string{}
 	updatedAllergens := []string{}
 	for i := range allergens {
-		// Check if the allergen is a dietary restriction, if so add to dietary restriction list
+		// Check if the allergen is a dietary restriction, if so add to dietary restriction list (These should be included in the search result)
 		// Otherwise, add to updated allergen list
 		if allergens[i] == "Pescatarian" ||
 			allergens[i] == "Vegan" ||
-			allergens[i] == "Vegetarian" ||
-			allergens[i] == "LactoseIntolerant" ||
-			allergens[i] == "GlutenFree" {
+			allergens[i] == "Vegetarian" {
 			dietaryRestrictions = append(dietaryRestrictions, allergens[i])
 		} else {
-			updatedAllergens = append(updatedAllergens, allergens[i])
+			// Check if the allergen is lactose intolerant or gluten free
+			// These should be changed to dairy and gluten, since they should be treated as allergens to exclude from search results
+			if allergens[i] == "LactoseIntolerant" {
+				updatedAllergens = append(updatedAllergens, "Dairy")
+			} else if allergens[i] == "GlutenFree" {
+				updatedAllergens = append(updatedAllergens, "Gluten")
+			} else {
+				updatedAllergens = append(updatedAllergens, allergens[i])
+			}
 		}
 	}
 	// Gets allergens in a format that can be added to the search query
