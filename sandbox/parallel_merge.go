@@ -1,13 +1,5 @@
 /*
-   parallel_merge.go
-
-   Contributors: Keifer Buss
-   Last modified: 31 Jan 2026
-
-   TODO:
-   - Add the parallel
-
-   References:
+	References:
    - https://go.dev/doc/tutorial/getting-started
    - https://devhints.io/go
    - https://pkg.go.dev/fmt

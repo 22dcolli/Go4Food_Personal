@@ -1,9 +1,4 @@
 /*
-   search.go
-
-   Contributors: Keifer Buss
-   Last modified: 07 Mar 2026
-
    REFERENCES
    Packages
    - https://pkg.go.dev/strings
@@ -41,16 +36,19 @@ var filters = models.FilterResponse{
 	Distance: 5.0,
 	Price:    12.34,
 }
+
 var allergens []string
 
 func main() {
 	get_allergens_from_search("vegetarian vegan no yolk halal no eggs dairy-free intolerance to eggs no dairy or eggs lactose kosher keto no fish intolerant" +
 		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts")
 
-	print(median([]int{1, 2, 3, 4, 5, 6, 7, 8}))
-	print(median([]int{7, 3, 4, 5, 6, 2, 1}))
-	var c, _ = get_coefs(&[]int{1, 5, 3, 4, 6, 7, 8, 2}, false)
+	var c, err = get_coefs([]int{1, 2}, false)
 	fmt.Println(c)
+	fmt.Println(err)
+	c, err = get_coefs([]int{1, 2, 3}, true)
+	fmt.Println(c)
+	fmt.Println(err)
 	//ys =
 }
 
@@ -95,9 +93,9 @@ func search(input_text string) error {
 
 		// Sort by price ascending or price descending depending on weight > 0, weight < 0
 		if score_weights[1] > 0 {
-			price_coefs, err = get_coefs(&prices, true)
+			price_coefs, err = get_coefs(prices, true)
 		} else {
-			price_coefs, err = get_coefs(&prices, false)
+			price_coefs, err = get_coefs(prices, false)
 		}
 		if err != nil {
 
@@ -239,6 +237,17 @@ func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coef
 		score += 100 / (1 + math.Exp(price_coefs[0]*val-price_coefs[1]))
 	}
 	return float64(score), nil
+}
+
+// Returns a nonnegative
+func parseValue(input string) float64 {
+	if strings.ToLower(input) == "null" {
+		return -1
+	}
+	if strings.ToLower(input) == "free" {
+		return 0
+	}
+	return 0
 }
 
 // // // // // // // // //
