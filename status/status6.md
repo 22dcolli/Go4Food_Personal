@@ -38,7 +38,7 @@ Megan Rose
 
    Ishita: /5
 
-   Megan: /5
+   Megan: 4.5/5
 
    Average: /5
 
