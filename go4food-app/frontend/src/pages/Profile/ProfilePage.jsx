@@ -459,8 +459,8 @@ function ProfilePage() {
                     <label>
                         <input
                             type="checkbox"
-                            name="Milk"
-                            checked={filters.Milk || false}
+                            name="Dairy"
+                            checked={filters.Dairy || false}
                             onChange={handleChange}
                         />
                         Milk
