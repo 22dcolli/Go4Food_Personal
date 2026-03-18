@@ -1,10 +1,4 @@
 /*
-   regression.go
-
-   Contributors: Keifer Buss
-   Last modified: 07 Mar 2026
-
-
    REFERENCES
    Packages
    - https://go.dev/doc/tutorial/generics
@@ -25,7 +19,7 @@ import (
 )
 
 type Number interface {
-	int | float64
+	uint8 | int | float64
 }
 
 var MAX_REF = y_value(1.0)
@@ -57,10 +51,10 @@ func median[N Number](nums []N) float64 {
 
 // Least squares error linear regression
 // Returns intercept and slope coefficients
-func get_coefs[N Number](nums *[]N, positivedir bool) ([2]float64, error) {
+func get_coefs[N Number](nums *[]N, positivedir bool) ([parameters]float64, error) {
 
 	if len(*nums) <= 1 {
-		return [2]float64{}, errors.New("Length of nums is less than 2")
+		return [parameters]float64{}, errors.New("Length of nums is less than 2")
 	}
 	var n1_max float64
 	if positivedir {
@@ -72,7 +66,7 @@ func get_coefs[N Number](nums *[]N, positivedir bool) ([2]float64, error) {
 	var n2_med = median(*nums) // Score 50
 
 	fmt.Println(n1_max, n2_med)
-	coefs := [2]float64{}
+	coefs := [parameters]float64{}
 	coefs[0] = (MAX_REF - MED_REF) / (n1_max - n2_med)
 	coefs[1] = MAX_REF - coefs[0]*n1_max
 

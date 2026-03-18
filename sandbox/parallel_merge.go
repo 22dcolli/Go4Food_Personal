@@ -22,15 +22,12 @@ package main
 
 import (
 	"fmt"
+	"models/models"
 	"sync"
 )
 
 // Planned parallel merge-sort algorithm, basic testing involved while I figure this out
-func parallel_merge(slice *[]FoodEntry) {
-	/* The initial idea is to keep one master thread that controls all the other threads.
-	While it would be easy to implement a thread per recursive call, it would also create
-	way too many threads waiting on each other. This will involve an iterative approach
-	similar to Algorithms */
+func parallel_merge(slice *[]models.SearchResult) {
 
 	// Added iterative approach here; apt for parallelization
 	slicelen := uint8(len(*slice))
@@ -57,14 +54,11 @@ func parallel_merge(slice *[]FoodEntry) {
 		// Also start one below (cut off by stringlen)
 		// fmt.Printf("interval: %d, step/2 val: %d\n", slicelen-1-pos, step/2)
 
-		// OMG I can't believe I figured this out!! DO NOT TOUCH BELOW
-		// This executes first
 		countdown.Wait()
 		println("a: ", step/2, " b: ", slicelen-1-pos)
 		if step/2 <= slicelen-1-pos {
 			tmerge(slice, pos, pos+step/2-1, slicelen-1)
 		}
-		// DANGER ZONE ABOVE //
 
 		fmt.Printf("slice after step %d: %v\n", step, *slice)
 		step *= 2
@@ -73,21 +67,6 @@ func parallel_merge(slice *[]FoodEntry) {
 	tmerge(slice, 0, step/2-1, slicelen-1)
 	fmt.Printf("slice: %v\n", *slice)
 
-	/* c := make(chan int)
-	go tsays(1, c)
-	go tsays(2, c)
-	go tsays(3, c)
-
-	var countdown sync.WaitGroup
-	for i := 0; i < 3; i++ {
-		countdown.Add(1)
-		go func() {
-			defer countdown.Done()
-			tsays(i)
-		}()
-	}
-	countdown.Wait()
-	println("All done") */
 }
 
 // Basic thread example
@@ -98,7 +77,7 @@ func tsays(val int) {
 }
 
 // Reused from merge.go; recursive cases aren't used
-func tmerge(slice *[]FoodEntry, left uint8, center uint8, right uint8) {
+func tmerge(slice *[]models.SearchResult, left uint8, center uint8, right uint8) {
 	fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
 	var length uint8 = (right - left + 1)
 
@@ -106,7 +85,7 @@ func tmerge(slice *[]FoodEntry, left uint8, center uint8, right uint8) {
 	if (length) <= 1 {
 		return
 	} else if (length) == 2 {
-		if (*slice)[left].score > (*slice)[right].score {
+		if (*slice)[left].ResultScore > (*slice)[right].ResultScore {
 			(*slice)[left], (*slice)[right] = (*slice)[right], (*slice)[left]
 		}
 		//fmt.Printf("New list: %v\n", (*slice))
@@ -116,10 +95,10 @@ func tmerge(slice *[]FoodEntry, left uint8, center uint8, right uint8) {
 	// Merging sorted halves together
 	var leftIter uint8 = left
 	var rightIter uint8 = center + 1
-	newlist := []FoodEntry{}
+	newlist := []models.SearchResult{}
 	for leftIter <= center {
 		// Go evalutates the LHS first so no need to worry about OOB error in RHS
-		if rightIter > right || (*slice)[leftIter].score < (*slice)[rightIter].score {
+		if rightIter > right || (*slice)[leftIter].ResultScore < (*slice)[rightIter].ResultScore {
 			newlist = append(newlist, (*slice)[leftIter])
 			leftIter++
 		} else {
