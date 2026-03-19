@@ -5,6 +5,7 @@ import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
 import { userCredentials, createUser, updateUserAllergens, getUserAllergens } from '../../api/client';
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -114,6 +115,17 @@ function ProfilePage() {
         sessionStorage.setItem("isLoggedIn", "false");
         setIsLoggedIn(false);
         setFilters({});
+    }
+
+    const [showPassword, setShowPassword] = useState(false);
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    }
+
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const toggleConfirmPasswordVisibility = () => {
+        setShowConfirmPassword(!showConfirmPassword);
     }
 
     /* Use these functions to handle preference selections
@@ -256,60 +268,75 @@ function ProfilePage() {
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
                 <form onSubmit={handleCreateSubmit}>
                     <h2>Create an Account</h2>
-                    <label>
-                        <input
-                            type="text"
-                            value={firstName}
-                            placeholder="First Name"
-                            onChange={handleFirstName}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            value={lastName}
-                            placeholder="Last Name"
-                            onChange={handleLastName}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={emailCreate}
-                            placeholder="Email"
-                            onChange={handleCreateEmail}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={usernameCreate}
-                            placeholder="Username"
-                            onChange={handleCreateUsername}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={passwordCreate}
-                            placeholder="Password"
-                            onChange={handleCreatePassword}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={confirmPassword}
-                            placeholder="Confirm Password"
-                            onChange={handleConfirmPassword}
-                        />
-                    </label>
-                    <button type="submit">
-                        Submit
+                    <div className="input-columns">
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={firstName}
+                                placeholder="First Name"
+                                onChange={handleFirstName}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={lastName}
+                                placeholder="Last Name"
+                                onChange={handleLastName}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                required
+                                className = "entry-form"
+                                value={emailCreate}
+                                placeholder="Email*"
+                                onChange={handleCreateEmail}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={usernameCreate}
+                                placeholder="Username"
+                                onChange={handleCreateUsername}
+                            />
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                required
+                                className = "entry-form"
+                                value={passwordCreate}
+                                placeholder="Password*"
+                                onChange={handleCreatePassword}
+                            />
+                            <span className="eye" onClick={togglePasswordVisibility}>
+                                {showPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showConfirmPassword ? "text" : "password"}
+                                required
+                                className = "entry-form"
+                                value={confirmPassword}
+                                placeholder="Confirm Password*"
+                                onChange={handleConfirmPassword}
+                            />
+                            <span className="eye" onClick={toggleConfirmPasswordVisibility}>
+                                {showConfirmPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-create-button">
+                        Create Account
                     </button>
 
                     {/* Remove later, just to show what is being inputted in the form */}
