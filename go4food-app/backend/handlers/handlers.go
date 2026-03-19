@@ -260,6 +260,8 @@ func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
 	item := c.Query("item")
 	distanceStr := c.Query("distance")
 	priceStr := c.Query("price")
+	// Allergens is a list which can be more than one, so use QueryArray
+	allergens := c.QueryArray("allergens")
 
 	// See if there is an item query parameter, if not return error
 	if item == "" {
@@ -311,7 +313,7 @@ func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
 
 	log.Printf("Received query parameters: item=%s, distance=%s, price=%s", item, distanceStr, priceStr)
 
-	results, err := db.SearchRestaurants(h.db, item, maxDistance, maxPrice, lat, lon)
+	results, err := db.SearchRestaurants(h.db, item, maxDistance, maxPrice, lat, lon, allergens)
 	if err != nil {
 		log.Printf("Error querying database: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to query database"})
