@@ -240,7 +240,7 @@ function ProfilePage() {
             type = prompt tells the popup what classname it needs, which is what changed
             how the timed popup looks specifically */}
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
-                <h3>Sign in or Create an Account to use save filter preferences</h3>
+                <h3>Sign in or Create an Account to save filter preferences</h3>
                 <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
                     className="prompt-account-button">
                     Create Account
