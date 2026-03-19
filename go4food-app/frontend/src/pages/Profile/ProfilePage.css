@@ -101,19 +101,31 @@
 
 .prompt-account-button {
   position: absolute;
-  top: 75%;
-  right: 25%;
-  padding: 8px 15px;
+  top: 68%;
+  right: 20%;
+  width: 150px;
+  padding: 12px 0px;
   border: none;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  border-radius: 22px;
+  /*box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
+  font-size: 15px;
   cursor: pointer;
 }
 
 .prompt-sign-button {
   position: absolute;
-  top: 75%;
-  left: 25%;
-  padding: 8px 15px;
+  top: 68%;
+  left: 20%;
+  width: 150px;
+  padding: 12px 0px;
   border: none;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  border-radius: 22px;
+  font-size: 15px;
+  /*box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
   cursor: pointer;
 }
 

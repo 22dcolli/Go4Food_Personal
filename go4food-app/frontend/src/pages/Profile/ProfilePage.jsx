@@ -236,6 +236,9 @@ function ProfilePage() {
                 </button>
             )}
 
+            {/* PopUp for prompting user to sign in or create an account
+            type = prompt tells the popup what classname it needs, which is what changed
+            how the timed popup looks specifically */}
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
                 <h3>Sign in or Create an Account to use save filter preferences</h3>
                 <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
@@ -248,7 +251,8 @@ function ProfilePage() {
                 </button>
             </PopUp>
 
-            {/* PopUp for creating an account */}
+            {/* PopUp for creating an account, type = create tells the popup
+            what classname to use which changes the way the create prompt looks */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
                 <form onSubmit={handleCreateSubmit}>
                     <h2>Create an Account</h2>
@@ -322,7 +326,8 @@ function ProfilePage() {
                 </button>
             )}
 
-            {/* PopUp for signing in */}
+            {/* PopUp for signing in, type = sign in tells the pop up what classname to use 
+            which controls the way the sign in popup will look*/}
             <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
                 <form onSubmit={handleSignInSubmit}>
                     <h2>Sign in to your Account</h2>
