@@ -24,6 +24,7 @@ import (
 	"math"
 	"models/models"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -41,7 +42,7 @@ var allergens []string
 
 func main() {
 	get_allergens_from_search("vegetarian vegan no yolk halal no eggs dairy-free intolerance to eggs no dairy or eggs lactose kosher keto no fish intolerant" +
-		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts")
+		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts allergic to dairy lactose-intolerant")
 
 	var c, err = get_coefs([]int{1, 2}, false)
 	fmt.Println(c)
@@ -49,7 +50,6 @@ func main() {
 	c, err = get_coefs([]int{1, 2, 3}, true)
 	fmt.Println(c)
 	fmt.Println(err)
-	//ys =
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -62,17 +62,13 @@ func search(input_text string) error {
 	price_coefs := [2]float64{0, 0}
 	var price float64
 	var err error
-	// Pseudo code:
 
 	// - Get database data (Requires database implementation)
 	// - One database Query for in-memory list (RAM access vs. database query)
 	entries := []models.SearchResult{}
 
 	// - Get allergens (by profile data or search query)
-	allergens, err = get_allergens_from_search(input_text)
-	if err != nil {
-		return err
-	}
+	allergens = get_allergens_from_search(input_text)
 
 	// - Get scoring weights by parsing search terms
 	score_weights, err := get_weights(input_text)
@@ -98,13 +94,13 @@ func search(input_text string) error {
 			price_coefs, err = get_coefs(prices, false)
 		}
 		if err != nil {
-
+			fmt.Printf("Error encountered in obtaining price coefficients: %v", err)
 		}
 	}
 
 	// - Score the rest of entries
 	for i := range entries {
-		entries[i].ResultScore, err = get_score(entries[i], &score_weights, price_coefs)
+		entries[i].ResultScore, err = get_score(entries[i], &score_weights, &price_coefs)
 		if err != nil {
 			fmt.Printf("Failed to set ResultScore at MenuItemID = %v", entries[i].MenuItemID)
 		}
@@ -146,21 +142,21 @@ func get_weights(input_text string) ([parameters]uint8, error) {
 
 	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
 	// Distance ascending
-	re, err = regexp.Compile(`(near|close\s+to)\s+me|(near|close)by`)
+	re, err = regexp.Compile(`((near|close\s+to)\s+me)|(near|close)by|((clos|near)est)`)
 	if err != nil {
 		return scores, err
 	}
 	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Price ascending
-	re, err = regexp.Compile(``)
+	re, err = regexp.Compile(`low|cheap(est)*`)
 	if err != nil {
 		return scores, err
 	}
 	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Price descending
-	re, err = regexp.Compile(``)
+	re, err = regexp.Compile(`expensive`)
 	if err != nil {
 		return scores, err
 	}
@@ -175,46 +171,42 @@ func get_weights(input_text string) ([parameters]uint8, error) {
 
 // Compiles a list of allergens based off regex matches.
 // If food entry contains any allergens in this list, it will be removed
-func get_allergens_from_search(input_text string) ([]string, error) {
+func get_allergens_from_search(input_text string) []string {
 	alist := []string{}
-	var err error = nil
-	var re *regexp.Regexp
 
-	// "No ____" may be a problematic string; leaving it out for now
-	/*
-		re, err = regexp.Compile(`no\s+(\S+)(?:\s+or\s+(\S+))*`)
-		if err != nil {
-			return alist, err
+	appendAllergens(&alist, input_text, `(\S+)\s+allergy`, 1)
+	appendAllergens(&alist, input_text, `allerg(?:ic|y)\s+to\s+(\S+)`, 1)
+	appendAllergens(&alist, input_text, `(\S+)(?:-|\s+)intolerant`, 1)
+	appendAllergens(&alist, input_text, `intoleran(?:ce|t)\s+to\s+(\S+)`, 1)
+	appendAllergens(&alist, input_text, `(\S+)[-\s]free`, 1)
+	appendAllergens(&alist, input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
+
+	fmt.Printf("%v\n", alist)
+
+	return alist
+}
+
+// Appends captured allergens into the current list in the parameter. A
+func appendAllergens(current *[]string, input_text string, pattern string, capturing uint8) {
+	// Compile pattern
+	var re, err = regexp.Compile(pattern)
+	if err != nil {
+		fmt.Println("Warning: pattern '" + pattern + "' failed to compile")
+		return
+	}
+
+	// Append results to string
+	for _, allergen := range re.FindAllStringSubmatch(input_text, -1) {
+		// If condition avoids duplicate cases
+		if !slices.Contains(*current, allergen[capturing]) {
+			*current = append(*current, allergen[capturing])
+			fmt.Printf("%v\n", *current)
 		}
-		fmt.Printf("No [____]: %s\n", re.FindAllStringSubmatch(input_text, -1)) */
-
-	re, err = regexp.Compile(`(?:(\S+)\s+allergy)|(?:allerg(?:ic|y)\s+to\s+(\S+))`)
-	if err != nil {
-		return alist, err
 	}
-	fmt.Printf("Allergic to: %s\n", re.FindAllStringSubmatch(input_text, -1))
-
-	re, err = regexp.Compile(`(?:(\S+)(?:-|\s+)intolerant)|(?:intoleran(?:ce|t)\s+to\s+(\S+))|(?:(\S+)[-\s]free)`)
-	if err != nil {
-		return alist, err
-	}
-	fmt.Printf("Intolerant: %s\n", re.FindAllStringSubmatch(input_text, -1))
-
-	re, err = regexp.Compile(`veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`)
-	if err != nil {
-		return alist, err
-	}
-	fmt.Printf("Restrictions: %s\n", re.FindAllStringSubmatch(input_text, -1))
-
-	// "no peanuts or lactose"
-	// "allergic to peanuts"
-	// "lactose-intolerant" "lactose intolerant"
-
-	return alist, err
 }
 
 // Gets the score of one foodentry; dependent on scoring coefficients
-func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coefs [parameters]float64) (float64, error) {
+func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coefs *[parameters]float64) (float64, error) {
 	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
 	var score float64 = 0
 	var err error
@@ -222,8 +214,15 @@ func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coef
 	// Distance scoring calculation
 	// sum (weights = 0) - default to minimal distance if no scoring coefficients found
 
-	if !(weights[0] == 0 || weights[1] == 0) {
-		score += 100 / float64(*entry.DistanceMiles) * float64(weights[0])
+	// Weight reference
+	// Weight >  0 ==> Score ascending
+	// Weight == 0 ==> Do not score
+	// Weight <  0 ==> Score descending
+
+	if weights[0] != 0 {
+		if weights[0] > 0 {
+			score += 100 / float64(*entry.DistanceMiles) * float64(weights[0])
+		}
 	}
 
 	// Price calculation
@@ -239,15 +238,19 @@ func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coef
 	return float64(score), nil
 }
 
-// Returns a nonnegative
-func parseValue(input string) float64 {
+// Returns a nonnegative dollar amount
+func parseDollarValue(input string) (float64, error) {
 	if strings.ToLower(input) == "null" {
-		return -1
+		return -1, nil
 	}
 	if strings.ToLower(input) == "free" {
-		return 0
+		return 0, nil
 	}
-	return 0
+
+	var before, after string
+	before, after, _ = strings.Cut(input, "$")
+
+	return strconv.ParseFloat(strings.Join([]string{before, after}, ""), 64)
 }
 
 // // // // // // // // //
