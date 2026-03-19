@@ -94,6 +94,17 @@
   cursor: pointer;
 }
 
+.submit-signin-button {
+  width: 304px;
+  padding: 12px 0px;
+  border: none;
+  margin-top: 15px;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
 .sign-in-button.active {
   z-index:20;
 }

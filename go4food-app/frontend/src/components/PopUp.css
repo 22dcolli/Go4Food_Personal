@@ -24,8 +24,8 @@
 .popup-inner.sign-in {
     position: relative;
     width: 100%;
-    height: 25%;
-    padding: 32px;
+    height: 45%;
+    padding-top: 20px;
     max-width: 400px;
     background-color: #d9d9d9;
     border: #999999 solid 7px;

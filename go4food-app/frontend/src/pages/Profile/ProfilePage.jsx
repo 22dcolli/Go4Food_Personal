@@ -74,6 +74,12 @@ function ProfilePage() {
             sessionStorage.setItem("isLoggedIn", "true");
             setTimedPopup(false);
             setButtonPopup(false);
+            setFirstName("");
+            setLastName("");
+            setCreateUsername("");
+            setCreateEmail("");
+            setCreatePassword("");
+            setConfirmPassword("");
         } catch (err) {
             alert("Failed to create account. Please try again.");
         }
@@ -100,6 +106,8 @@ function ProfilePage() {
             setIsLoggedIn(true);
             setSignInPopup(false);
             setTimedPopup(false);
+            setSignInEmail("");
+            setSignInPassword("");
         } catch (err) {
             alert("Failed to sign in. Please check your credentials and try again.");
         }
@@ -114,11 +122,14 @@ function ProfilePage() {
         sessionStorage.removeItem("token");
         sessionStorage.setItem("isLoggedIn", "false");
         setIsLoggedIn(false);
+        setButtonPopup(false);
+        setSignInPopup(false);
         setFilters({});
     }
 
+    {/* These functions are for the password eyes, to toggle the visibility
+        of the passwords for create and sign in*/}
     const [showPassword, setShowPassword] = useState(false);
-
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
     }
@@ -126,6 +137,11 @@ function ProfilePage() {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const toggleConfirmPasswordVisibility = () => {
         setShowConfirmPassword(!showConfirmPassword);
+    }
+
+    const [showSignInPassword, setShowSignInPassword] = useState(false);
+    const toggleSignInPasswordVisibility = () => {
+        setShowSignInPassword(!showSignInPassword);
     }
 
     /* Use these functions to handle preference selections
@@ -358,26 +374,34 @@ function ProfilePage() {
             <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
                 <form onSubmit={handleSignInSubmit}>
                     <h2>Sign in to your Account</h2>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={emailSignIn}
-                            placeholder="Email"
-                            onChange={handleSignInEmail}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={passwordSignIn}
-                            placeholder="Password"
-                            onChange={handleSignInPassword}
-                        />
-                    </label>
-                    <button type="submit">
-                        Submit
+                    <div className="input-columns">
+                        <label>
+                            <input
+                                type="text"
+                                required
+                                className="entry-form"
+                                value={emailSignIn}
+                                placeholder="Email*"
+                                onChange={handleSignInEmail}
+                            />
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showSignInPassword ? "text" : "password"}
+                                required
+                                className="entry-form"
+                                value={passwordSignIn}
+                                placeholder="Password*"
+                                onChange={handleSignInPassword}
+                            />
+                            <span className="eye" onClick={toggleSignInPasswordVisibility}>
+                                {showSignInPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-signin-button">
+                        Sign In
                     </button>
                 </form>
             </PopUp>
