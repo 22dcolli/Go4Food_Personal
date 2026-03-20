@@ -2,10 +2,65 @@
 .no-hyperlink {
   text-decoration: none;
   color: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
 }
 
 .settings-links {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
+
+.link-container {
+  display: flex;
+  justify-content: center;
+  padding-right: 20px;
+  gap: 0.5rem;
+}
+
+.icons {
+  margin-right: 1rem;
+  font-size: 30px;
+}
+
+.settings-title {
+  font-size: 2.5rem;
+  font-weight: 640;
+  margin-bottom: 1.75rem;
+  margin-top: 15px;
+  padding-right: 70px;
+
+}
+
+.close-icon {
+  font-size: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+.settings-close-button {
+  position: absolute;
+  top: 2.2rem;
+  right: 0.5rem;
+  padding-right: 15px;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* Settings page styling 
+.settings-close-button {
+  position: absolute;
+  top: 0.60rem;
+  right: 0.5rem;
+  font-size: 20px;
+  border-radius: 20px;
+  padding: 8px 15px;
+  background-color: #D9D9D9;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}*/
