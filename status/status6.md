@@ -66,7 +66,7 @@ c) I did not complete the task I planned on of adding an admin access page, the 
 
 ### As a group:
 
-1. 
+1. We switched from an option of having multiple preferences to one for now, which meant removing the preference buttons and leaving only the save preference button in the profile page. No further changes or deviations!
 2. Confidence Levels:
 
    Assel: /5
