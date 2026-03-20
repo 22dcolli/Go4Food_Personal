@@ -36,7 +36,18 @@ Megan Rose
 
 
 ### Ishita Patel
+1. Recap
+- The goal was to keep working on the profile page and trying to get more of the user profile side worked on, like the sign in or create an account functionality to be able to save filter preferences. Also, to keep working on the styling and find out what looks like the best layout.
+2. Tasks Completed:
+  
+     A) In the time since the last standup document, I have been able to complete lots of mini tasks and the goal that was set to be completed. I created pop ups for create an account and sign in, with button functionality for each pop up. I created a timed pop up that locks the user out of the profile page functionality until they sign in or create an account basically to prevent them from saving their filters and limiting them to per session filters. I created a log out button that just signs them out. I worked on creating all the other pages and routing them, so when we hit enter the result display page is entered, and then the buttons in settings like favorites, disclaimer, and contact us. After deciding to add the dietary restrictions and allergens to home page filter tab, I went ahead and added them there below the distance and price and then got them structured in two columns, with a message below informing the user to save those filters to sign in at the profile with the profile icon linked for ease of use. I realized when navigating pages, the distance, price, other filters, and the user search don't save, so I worked on using session storage to make sure when navigating around pages, the values entered stay where they need to. With this, I worked on much of the navigation logic, ensuring when we enter a new page, that the link gets swapped out for a food finder link to let the user go back. While further working on this, I realized we needed a way to remember what food finder page the user came from, so if the user was on the results page and then went to profile, we would want the food finder button to bring them back to the results page instead of the home page. I decided to use session storage to remember what food page the user was on as it fit into the current logic scheme the best. I also acted as merge leader occasionally, helping to merge, verify, debug, and comment on pull requests, which took some time to understand why something was working on one computer, but not on another occasionally. I did a ton of CSS work on all the pop ups, some buttons, and on the setting side bar. I created a way to toggle password visibility, as I type in passwords incorrect all the time. I changed the "Back" button to a right pointing arrow on the settings side bar, which I may still change in the future since I'm not entirely sure on the alignment right now, but it looks better than previosuly, so I have left it for now. Lastly, I changed the sizing of all the text and icons on the settings bar, changing the hover color and having the buttons move slightly up for animation. Overall, it has felt like a pretty successful few weeks seeing frontend pages reach completion!
+  
+      B) Since the standup, I have spent about 25 hours approximately. From what I can remember, I believe I was able to attend one group meeting and was gone for a conference for most of last week, so we didn't schedule a group meeting then. We did talk a little after senior design as usual to discuss some things to clarify.
 
+     C) There weren't any planned tasks on my part that weren't completed in terms of the goal that was set to work on. CSS styling will remain an ongoing goal, especially with user testing and as feedback from others starts getting incorporated! Assel took on the task of the results page work, which meant I was able to focus on the CSS instead of adding components to that page, which was helpful as I was unable to work during the days I was traveling.
+
+3. Next 2 Weeks:
+   - The goal is to continue working on styling and making sure everything looks good. I want to add some text that I am missing, and maybe look for fonts that fit the theme. Also, adding some gopher images we had generated during our meeting to some of the extra pages to help break up the text!
 
 ### Megan Rose
 1. I planned on working on passing information via query parameters and also hoped to find a way to have an admin access page.
@@ -64,7 +75,7 @@ c) I did not complete the task I planned on of adding an admin access page, the 
 
    Keifer: /5
 
-   Ishita: /5
+   Ishita: 4.2/5
 
    Megan: 4.5/5
 
