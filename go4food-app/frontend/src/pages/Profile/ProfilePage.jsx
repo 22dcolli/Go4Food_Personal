@@ -184,7 +184,7 @@ function ProfilePage() {
         if (!isLoggedIn) {
             const timer = setTimeout(() => {
                 setTimedPopup(true);
-            }, 500);
+            }, 100);
             return () => clearTimeout(timer);
         }
     }, [isLoggedIn]);
@@ -241,9 +241,11 @@ function ProfilePage() {
             <button onClick={preference3} className="preference-button">
                 Preference 3
             </button> */}  
-            <button onClick={handleSavePreferences} className="save-preferences-button">
-                Save Preferences
-            </button>
+            {isLoggedIn && (
+                <button onClick={handleSavePreferences} className="save-preferences-button">
+                    Save Preferences
+                </button>
+            )}
 
             <SettingsSidebar
                 settingsOpen={settingsOpen}

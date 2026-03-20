@@ -49,15 +49,44 @@
 }
 
 .profileGap {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.save-preferences-button {
+  position: fixed;
+  top: 2rem;
+  right: 10rem;
+  font-size: 20px;
+  border-radius: 20px;
+  padding: 8px 15px;
+  background-color: #D9D9D9;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor:pointer;
+}
+
+.log-out-button {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  font-size: 20px;
+  border-radius: 20px;
+  padding: 8px 15px;
+  color: white;
+  background-color: black;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor:pointer;
 }
 
 .create-account-button {
   position: fixed;
   top: 2rem;
-  right: 8rem;
-  font-size: 15px;
+  right: 9rem;
+  font-size: 20px;
   border-radius: 20px;
   padding: 8px 15px;
   background-color: #D9D9D9;
@@ -72,7 +101,7 @@
   position: fixed;
   top: 2rem;
   right: 2rem;
-  font-size: 15px;
+  font-size: 20px;
   border-radius: 20px;
   padding: 8px 15px;
   background-color: #D9D9D9;
@@ -187,18 +216,3 @@
   cursor: pointer;
 }
 
-.log-out-button {
-  position: fixed;
-  top: 2rem;
-  right: 2rem;
-  font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
-  color: #D9D9D9;
-  background-color: black;
-  border: none;
-  font-weight: bold;
-  z-index:5;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
-}
