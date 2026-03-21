@@ -31,7 +31,7 @@ Assel Aljazwe
    - **Finalize the Project:** Shift all efforts toward wrapping up the project for completion. This involves locking in the code, polishing the user interface, and ensuring all core MVP features are perfectly tied together and ready to go.
 
 ### Daniel Collins
-1. Reca
+1. Recap
     * The original plan for the last 2 weeks was to complete all necessary purchases, make sure the email remained functional, and to work with Assel to combine progress on the data acquisition pipeline.
 2. Tasks Completed
     * All necessary purchases for the MVP were made.
