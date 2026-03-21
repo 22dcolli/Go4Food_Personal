@@ -13,22 +13,24 @@ Megan Rose
 Assel Aljazwe
 
 1. **Recap:**
-      - The original plan for the last two weeks was to finalize the database architecture and push our Google Places data discovery past its initial limits to capture all local dining options. Additionally, it was planned to shift focus toward the frontend by setting up the initial results page and integrating the Google Maps API to visually plot the restaurant data we have gathered.
+      - The original plan for the last two weeks was to finalize the database architecture and push our Google Places data discovery past its initial limits to capture all local dining options. Additionally, it was planned to shift focus toward the frontend by setting up the initial results page and integrating the Google Maps API to visually plot the restaurant data we have gathered as pins on the map.
 
 2. **Tasks Completed:**
 
-   - **Results Page Setup:** Built the frontend layout for the results page so users can clearly see recommended restaurants and safe menu items.
+   - **Results Page Setup:** Built the frontend layout for the results page so users can clearly see recommended restaurants and safe menu items after searching their desired item.
 
-   - **Google Maps Integration:** Retreived the official Google Maps API key and successfully hooked it up to the results page to automatically drop pins based on the user's search results.
+   - **Google Maps Integration:** Retreived the official Google Maps API key and successfully connected it to the results page to automatically drop pins based on the user's search results.
      
    - **Data Pipeline Review:** Conducted a quick sweep of our scraping pipeline to make sure the geographic data (latitude and longitude) we are pulling will plug perfectly into the new map interface.
 
-3. **Current Blockers:**
-   - **Bug Squashing & MVP Stability** Our main hurdle right now is tracking down and fixing major bugs across the platform. We are heavily focused on ensuring the Minimum Viable Product (MVP) is completely stable, functional, and bug-free before we add anything else.
+- **Current Blockers:**
+   - **Debugging and MVP Prep.** Our main hurdle right now is tracking down and fixing major bugs across the platform. We are heavily focused on ensuring the Minimum Viable Product (MVP) is completely stable, functional, and bug-free before we add anything else.
 
-4. **Plan for the next 2 Weeks:**
+3. **Plan for the next 2 Weeks:**
 
    - **Finalize the Project:** Shift all efforts toward wrapping up the project for completion. This involves locking in the code, polishing the user interface, and ensuring all core MVP features are perfectly tied together and ready to go.
+     
+   - **Complete Presentation:** Begin working on outlining and designing the presentation alongside my team members to ensure we are prepared to present to our mentors.
 
 ### Daniel Collins
 1. Recap
@@ -87,7 +89,7 @@ c) I did not complete the task I planned on of adding an admin access page, the 
 1. We switched from an option of having multiple preferences to one for now, which meant removing the preference buttons and leaving only the save preference button in the profile page. No further changes or deviations!
 2. Confidence Levels:
 
-   Assel: /5
+   Assel: 5/5
 
    Daniel: 3.6/5
 
