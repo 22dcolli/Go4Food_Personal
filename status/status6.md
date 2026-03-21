@@ -10,10 +10,28 @@ Megan Rose
 
 ## For each group member:
 ### Assel Alijazwe
+Assel Aljazwe
 
+1. **Recap:**
+      - The original plan for the last two weeks was to finalize the database architecture and push our Google Places data discovery past its initial limits to capture all local dining options. Additionally, it was planned to shift focus toward the frontend by setting up the initial results page and integrating the Google Maps API to visually plot the restaurant data we have gathered.
+
+2. **Tasks Completed:**
+
+   - **Results Page Setup:** Built the frontend layout for the results page so users can clearly see recommended restaurants and safe menu items.
+
+   - **Google Maps Integration:** Retreived the official Google Maps API key and successfully hooked it up to the results page to automatically drop pins based on the user's search results.
+     
+   - **Data Pipeline Review:** Conducted a quick sweep of our scraping pipeline to make sure the geographic data (latitude and longitude) we are pulling will plug perfectly into the new map interface.
+
+3. **Current Blockers:**
+   - **Bug Squashing & MVP Stability** Our main hurdle right now is tracking down and fixing major bugs across the platform. We are heavily focused on ensuring the Minimum Viable Product (MVP) is completely stable, functional, and bug-free before we add anything else.
+
+4. **Plan for the next 2 Weeks:**
+
+   - **Finalize the Project:** Shift all efforts toward wrapping up the project for completion. This involves locking in the code, polishing the user interface, and ensuring all core MVP features are perfectly tied together and ready to go.
 
 ### Daniel Collins
-1. Recap
+1. Reca
     * The original plan for the last 2 weeks was to complete all necessary purchases, make sure the email remained functional, and to work with Assel to combine progress on the data acquisition pipeline.
 2. Tasks Completed
     * All necessary purchases for the MVP were made.
