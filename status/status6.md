@@ -53,7 +53,40 @@ Assel Aljazwe
 
 
 ### Keifer Buss
+1.) Recap of my plans:
+- Completing, refining algorithms with search input
+- Handling incomplete data
+- Figuring out logistics of sorting entries
 
+2.) Tasks completed:
+
+  A: Description:
+  I implemented most of the scoring algorithm when we require multiple metrics. Sorting results by best match in one metric is simple; we can sort by each entry's metric value. However, this gets more convoluted as multiple metrics are considered -- what happens when someone types "cheapest ___ near me?" How does one factor distance and price here?
+  
+  Ultimately, I decided to implement this by a combination of 0-100 scores from each metric. This assumes **each metric is considered equally**. However, each metric can have different distributions of data, so we need a different model for each distribution.
+
+  We decided to shrink the metrics to sort by in favor of the minimum viable product, so only two metrics needed to be considered here: price and distance. For distance, the area a restaurant could be in increases quadratically as the distance increases (because the area of a circle $A = \pi r ^ 2$), so the score could decrease quadratically from 100 to 0 (i.e. $100r^{-2}$) as the distance from the user $r$ increases. For price, I used a logistic curve to determine the score (taking the form of $100 / (1 + \exp(p))$ because the price is not necessarily bounded. We can transform the model to be linear in producing a transformed output variable and obtain model coefficients based on two points from our dataset. Because the dataset is likely very sparse and subject to outliers and missing data, I used the median and first/third quartiles as reference points. Obtaining this model is not computationally expensive (because we're only obtaining linear model parameters), so we can do it on a search-by-search basis. I have implemented obtaining the model for price score, but only conceptualized that of distance score.
+
+  Moreover, I completed functionality of capturing a list of entries based on regex input. After some research and testing, it turns out that subgroup captures in OR clauses will capture nil strings as a group if the input matches only one part of the OR clause in the regex pattern. This enabled me to isolate functionality of appending captured subgroups of one regex clause into a list and use it for detecting allergens in the search bar (e.g. "allergic to \_\_\_\_" or "\_\_\_\_-free").
+
+  Finally, as the team began creating the connections between the search page and the results page, I adjusted my algorithms to conform with the backend functions.
+
+  In preparation for the group presentation, I created and shared the group presentation with the group.
+
+  B: Metrics:
+  In total, I contributed around 15 hours of work spread across 2 weeks. Changed line count of code/comments is ~300.
+
+  C: Blockers:
+  Of course, I didn't get everything done.
+
+  First, I think I'm running into an issue with burnout. This is not specific to this project, but it's occurring with all of my classes in general. I will talk to my group about this and try to see if I can get help with connecting my ideas to the backend. I really do not want to be the person that rides off the work of everyone else, so I'll try to get some help with my group in my future plans.
+
+  Next, I was not in Laramie during spring break, so I was not able to test which results appeared in the list. This left me hesitant to connect my code to the backend because I would not be able to test it in the application.
+
+  Also, I got sick last Friday, so that didn't help matters either.
+
+3.) Further plans:
+The implementation of modeling distance score appears to be structurally identical to that of modeling price score, so I first plan on completing that. Then, I need to account for cases where data is missing (i.e., the result contains null values). Afterwards, I want to test the scoring with some toy examples before finally integrating it into the backend. Then, I want to start working on the presentation (which may involve extensive formatting to develop a professional tone).
 
 ### Ishita Patel
 1. Recap
@@ -93,11 +126,11 @@ c) I did not complete the task I planned on of adding an admin access page, the 
 
    Daniel: 3.6/5
 
-   Keifer: /5
+   Keifer: 4/5
 
    Ishita: 4.2/5
 
    Megan: 4.5/5
 
-   Average: /5
+   Average: 4.26/5
 
