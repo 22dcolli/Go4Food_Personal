@@ -243,20 +243,6 @@ input:focus::placeholder {
   z-index: 36;
 }
 
-/* Settings page styling */
-.settings-close-button {
-  position: absolute;
-  top: 0.60rem;
-  right: 0.5rem;
-  font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
-  background-color: #D9D9D9;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-
 /* Results page layout */
 .results-layout {
   display: grid;

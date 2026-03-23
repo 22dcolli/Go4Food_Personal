@@ -1,5 +1,19 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
+// Function to get the user's stored allergens from backend using the user ID
+export const getUserAllergens = async (userId) => {
+  // Send a GET to get the user's allergens by user ID and return JSON response
+  const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
+    method: 'GET',
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch user allergens');
+  }
+
+  return response.json();
+};
+
 // Function to send user parameters (food, distance, price, optional location) to the backend
 export const userParameters = async (food, distance, price, lat = null, lon = null) => {
   const parameters = new URLSearchParams();
@@ -21,6 +35,22 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
   if (lon !== undefined && lon !== null) {
     parameters.append('lon', lon);
   }
+
+  // Get the token from session storage
+  const token = sessionStorage.getItem('token');
+  let allergens = [];
+
+  // If there is a token, decode
+  if (token) {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    // Get the allergen information from the payload
+    const allergenData = await getUserAllergens(payload.user_id);
+    // Allergens either has data or is an empty array
+    allergens = allergenData || [];
+  }
+
+  // For each allergen, add it to the parameters as a separate allergen parameter
+  allergens.forEach((allergen) => parameters.append('allergens', allergen.allergen_name));
 
   const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters.toString()}`);
 
@@ -73,19 +103,6 @@ export const createUser = async (email, password, firstName, lastName) => {
 
   if (!response.ok) {
     throw new Error('Failed to create user');
-  }
-
-  return response.json();
-};
-
-export const getUserAllergens = async (userId) => {
-  // Send a GET to get the user's allergens by user ID and return JSON response
-  const response = await fetch(`${API_BASE_URL}/api/v1/users/${userId}/allergens`, {
-    method: 'GET',
-  });
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch user allergens');
   }
 
   return response.json();
