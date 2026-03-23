@@ -19,7 +19,8 @@ function FavoritesPage() {
         <SettingsSidebar
             settingsOpen={settingsOpen}
             setSettingsOpen={setSettingsOpen}
-            iconOption={source === "Results" ? "Results3" : "Finder3"}
+            finderOption={source === "Results" ? "Results" : "Finder3"}
+            iconOption="Favorites"
         />
         <button onClick={() => {setSettingsOpen(!settingsOpen)}}
             className={"settings-button"}>

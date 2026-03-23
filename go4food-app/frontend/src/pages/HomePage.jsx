@@ -290,6 +290,7 @@ function HomePage() {
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
+        iconOption="Finder"
       />
 
       <button

@@ -1,5 +1,5 @@
 
-.no-hyperlink {
+.links {
   text-decoration: none;
   color: inherit;
   font-size: 1.5rem;
@@ -10,10 +10,18 @@
   position: relative; 
 }
 
-.no-hyperlink:hover {
+.links:hover {
   color:#004369;
   transform: translateY(-3px);
   
+}
+
+.links.profile,
+.links.favorites,
+.links.disclaimer,
+.links.contact,
+.links.finder {
+  color: #0582c0;
 }
 
 .settings-links {
