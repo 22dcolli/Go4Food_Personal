@@ -1,10 +1,11 @@
 /* File contains the HomePage */
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import '../App.css';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
 import { FaArrowCircleUp } from "react-icons/fa";
+import { FaUser } from 'react-icons/fa';
 
 function HomePage() {
   const [item, setItem] = useState("");
@@ -128,7 +129,7 @@ function HomePage() {
             onChange={(e) => setPrice(Number(e.target.value))}
           />
         </div>
-        {/* its the filter.item || false so that it remains true
+        {/* its the filter.item || false so that it remains
            true or false and doesn't become undefined */}
         <div className="checkbox-row">
           <div className="checkbox-column">
@@ -276,6 +277,9 @@ function HomePage() {
             </label>
           </div>
         </div>
+        <p>If you would like to save your dietary restrictions and allergen preferences,
+          please sign in here: <Link to="/profile"><FaUser /></Link> 
+        </p>
         {/* Used to display selection, will remove later */}
         {selectedItems.length > 0 && (
             <p>Selected: {selectedItems.join(", ")}</p>

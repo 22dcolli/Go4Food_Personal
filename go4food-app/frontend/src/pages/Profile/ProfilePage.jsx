@@ -5,6 +5,7 @@ import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
 import { userCredentials, createUser, updateUserAllergens, getUserAllergens } from '../../api/client';
+import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -73,6 +74,12 @@ function ProfilePage() {
             sessionStorage.setItem("isLoggedIn", "true");
             setTimedPopup(false);
             setButtonPopup(false);
+            setFirstName("");
+            setLastName("");
+            setCreateUsername("");
+            setCreateEmail("");
+            setCreatePassword("");
+            setConfirmPassword("");
         } catch (err) {
             alert("Failed to create account. Please try again.");
         }
@@ -99,6 +106,8 @@ function ProfilePage() {
             setIsLoggedIn(true);
             setSignInPopup(false);
             setTimedPopup(false);
+            setSignInEmail("");
+            setSignInPassword("");
         } catch (err) {
             alert("Failed to sign in. Please check your credentials and try again.");
         }
@@ -113,7 +122,26 @@ function ProfilePage() {
         sessionStorage.removeItem("token");
         sessionStorage.setItem("isLoggedIn", "false");
         setIsLoggedIn(false);
+        setButtonPopup(false);
+        setSignInPopup(false);
         setFilters({});
+    }
+
+    {/* These functions are for the password eyes, to toggle the visibility
+        of the passwords for create and sign in*/}
+    const [showPassword, setShowPassword] = useState(false);
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    }
+
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const toggleConfirmPasswordVisibility = () => {
+        setShowConfirmPassword(!showConfirmPassword);
+    }
+
+    const [showSignInPassword, setShowSignInPassword] = useState(false);
+    const toggleSignInPasswordVisibility = () => {
+        setShowSignInPassword(!showSignInPassword);
     }
 
     /* Use these functions to handle preference selections
@@ -156,7 +184,7 @@ function ProfilePage() {
         if (!isLoggedIn) {
             const timer = setTimeout(() => {
                 setTimedPopup(true);
-            }, 500);
+            }, 100);
             return () => clearTimeout(timer);
         }
     }, [isLoggedIn]);
@@ -213,9 +241,11 @@ function ProfilePage() {
             <button onClick={preference3} className="preference-button">
                 Preference 3
             </button> */}  
-            <button onClick={handleSavePreferences} className="save-preferences-button">
-                Save Preferences
-            </button>
+            {isLoggedIn && (
+                <button onClick={handleSavePreferences} className="save-preferences-button">
+                    Save Preferences
+                </button>
+            )}
 
             <SettingsSidebar
                 settingsOpen={settingsOpen}
@@ -236,8 +266,11 @@ function ProfilePage() {
                 </button>
             )}
 
+            {/* PopUp for prompting user to sign in or create an account
+            type = prompt tells the popup what classname it needs, which is what changed
+            how the timed popup looks specifically */}
             <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
-                <h3>Sign in or Create an Account to use save filter preferences</h3>
+                <h3>Sign in or Create an Account to save filter preferences</h3>
                 <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
                     className="prompt-account-button">
                     Create Account
@@ -248,64 +281,80 @@ function ProfilePage() {
                 </button>
             </PopUp>
 
-            {/* PopUp for creating an account */}
+            {/* PopUp for creating an account, type = create tells the popup
+            what classname to use which changes the way the create prompt looks */}
             <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
                 <form onSubmit={handleCreateSubmit}>
                     <h2>Create an Account</h2>
-                    <label>
-                        <input
-                            type="text"
-                            value={firstName}
-                            placeholder="First Name"
-                            onChange={handleFirstName}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            value={lastName}
-                            placeholder="Last Name"
-                            onChange={handleLastName}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={emailCreate}
-                            placeholder="Email"
-                            onChange={handleCreateEmail}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={usernameCreate}
-                            placeholder="Username"
-                            onChange={handleCreateUsername}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={passwordCreate}
-                            placeholder="Password"
-                            onChange={handleCreatePassword}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={confirmPassword}
-                            placeholder="Confirm Password"
-                            onChange={handleConfirmPassword}
-                        />
-                    </label>
-                    <button type="submit">
-                        Submit
+                    <div className="input-columns">
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={firstName}
+                                placeholder="First Name"
+                                onChange={handleFirstName}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={lastName}
+                                placeholder="Last Name"
+                                onChange={handleLastName}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                required
+                                className = "entry-form"
+                                value={emailCreate}
+                                placeholder="Email*"
+                                onChange={handleCreateEmail}
+                            />
+                        </label>
+                        <label>
+                            <input
+                                type="text"
+                                className = "entry-form"
+                                value={usernameCreate}
+                                placeholder="Username"
+                                onChange={handleCreateUsername}
+                            />
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                required
+                                className = "entry-form"
+                                value={passwordCreate}
+                                placeholder="Password*"
+                                onChange={handleCreatePassword}
+                            />
+                            <span className="eye" onClick={togglePasswordVisibility}>
+                                {showPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showConfirmPassword ? "text" : "password"}
+                                required
+                                className = "entry-form"
+                                value={confirmPassword}
+                                placeholder="Confirm Password*"
+                                onChange={handleConfirmPassword}
+                            />
+                            <span className="eye" onClick={toggleConfirmPasswordVisibility}>
+                                {showConfirmPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-create-button">
+                        Create Account
                     </button>
 
                     {/* Remove later, just to show what is being inputted in the form */}
@@ -322,30 +371,39 @@ function ProfilePage() {
                 </button>
             )}
 
-            {/* PopUp for signing in */}
+            {/* PopUp for signing in, type = sign in tells the pop up what classname to use 
+            which controls the way the sign in popup will look*/}
             <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
                 <form onSubmit={handleSignInSubmit}>
                     <h2>Sign in to your Account</h2>
-                    <label>
-                        <input
-                            type="text"
-                            required
-                            value={emailSignIn}
-                            placeholder="Email"
-                            onChange={handleSignInEmail}
-                        />
-                    </label>
-                    <label>
-                        <input
-                            type="password"
-                            required
-                            value={passwordSignIn}
-                            placeholder="Password"
-                            onChange={handleSignInPassword}
-                        />
-                    </label>
-                    <button type="submit">
-                        Submit
+                    <div className="input-columns">
+                        <label>
+                            <input
+                                type="text"
+                                required
+                                className="entry-form"
+                                value={emailSignIn}
+                                placeholder="Email*"
+                                onChange={handleSignInEmail}
+                            />
+                        </label>
+                        <label className = "password-label">
+                            <input
+                                type={showSignInPassword ? "text" : "password"}
+                                required
+                                className="entry-form"
+                                value={passwordSignIn}
+                                placeholder="Password*"
+                                onChange={handleSignInPassword}
+                            />
+                            <span className="eye" onClick={toggleSignInPasswordVisibility}>
+                                {showSignInPassword ? <AiFillEye className = "eye-icon"/> 
+                                : <AiFillEyeInvisible className = "eye-icon"/>}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-signin-button">
+                        Sign In
                     </button>
                 </form>
             </PopUp>
