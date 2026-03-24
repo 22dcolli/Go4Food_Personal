@@ -250,7 +250,8 @@ function ProfilePage() {
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption={source === "Results" ? "Results" : "Finder"}
+                finderOption={source === "Results" ? "Results" : "Finder"}
+                iconOption="Profile"
             />
 
             <button onClick={() => { setSettingsOpen(!settingsOpen); }}

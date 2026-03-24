@@ -19,7 +19,8 @@ function ContactPage(){
             <SettingsSidebar
                 settingsOpen={settingsOpen}
                 setSettingsOpen={setSettingsOpen}
-                iconOption={source === "Results" ? "Results2" : "Finder2"}
+                finderOption={source === "Results" ? "Results" : "Finder2"}
+                iconOption="Contact"
             />
             <button onClick={() => {setSettingsOpen(!settingsOpen)}}
                 className={"settings-button"}>
