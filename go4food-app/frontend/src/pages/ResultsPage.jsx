@@ -367,11 +367,11 @@ function ResultsPage() {
             <label>
               <input
                 type="checkbox"
-                name="Milk"
-                checked={filters.Milk || false}
+                name="Dairy"
+                checked={filters.Dairy || false}
                 onChange={handleFilterChange}
               />
-              Milk
+              Dairy
             </label>
             <label>
               <input
