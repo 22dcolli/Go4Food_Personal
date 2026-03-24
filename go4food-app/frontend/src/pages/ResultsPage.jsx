@@ -398,7 +398,7 @@ function ResultsPage() {
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
-        iconOption="Profile"
+        iconOption="Finder"
       />
 
       <button

@@ -19,7 +19,8 @@ function DisclaimerPage() {
             <SettingsSidebar 
                 settingsOpen={settingsOpen} 
                 setSettingsOpen={setSettingsOpen} 
-                iconOption={source === "Results" ? "Results1" : "Finder1"}
+                finderOption={source === "Results" ? "Results" : "Finder1"}
+                iconOption="Disclaimer"
             />
             <button onClick={() => {setSettingsOpen(!settingsOpen)}}
                 className={"settings-button"}>
