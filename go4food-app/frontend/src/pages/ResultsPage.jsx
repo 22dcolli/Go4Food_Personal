@@ -107,12 +107,15 @@ function ResultsPage() {
 
     fetchCurrent();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [item, distance, price]);
+  }, [item, distance, price, filters]);
 
   async function fetchResults(lat, lon) {
     const q = item;
     const d = Number(distance);
     const p = Number(price);
+    // Take the filters, find the allergens/dietary restrictions that were clicked, and then format it to the way the backend expects
+    // by using map to map each allergen with the format of the expected object
+    const a = Object.keys(filters).filter((key) => filters[key]).map(name => ({ allergen_name: name }));
 
     if (!q.trim()) {
       setResults([]);
@@ -130,6 +133,7 @@ function ResultsPage() {
         price: p,
         lat,
         lon,
+        allergens: a
       });
 
       setResults(response.results || []);

@@ -15,7 +15,7 @@ export const getUserAllergens = async (userId) => {
 };
 
 // Function to send user parameters (food, distance, price, optional location) to the backend
-export const userParameters = async (food, distance, price, lat = null, lon = null) => {
+export const userParameters = async (food, distance, price, lat = null, lon = null, allergens = []) => {
   const parameters = new URLSearchParams();
 
   parameters.append('item', food);
@@ -38,19 +38,25 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
 
   // Get the token from session storage
   const token = sessionStorage.getItem('token');
-  let allergens = [];
+  // Assign to the allergens passed in from the home/results page if any
+  let updatedAllergens = allergens;
 
-  // If there is a token, decode
-  if (token) {
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    // Get the allergen information from the payload
-    const allergenData = await getUserAllergens(payload.user_id);
-    // Allergens either has data or is an empty array
-    allergens = allergenData || [];
+  // If there are no allergens from the filters tab on the home/results page,
+  // choose the allergens saved on the user's profile if they are logged in
+  if(updatedAllergens.length === 0) {
+    // If there is a token, decode
+    if (token) {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      // Get the allergen information from the payload
+      const allergenData = await getUserAllergens(payload.user_id);
+      // Allergens either has data or is an empty array
+      updatedAllergens = allergenData || [];
+    }
   }
 
+
   // For each allergen, add it to the parameters as a separate allergen parameter
-  allergens.forEach((allergen) => parameters.append('allergens', allergen.allergen_name));
+  updatedAllergens.forEach((allergen) => parameters.append('allergens', allergen.allergen_name));
 
   const response = await fetch(`${API_BASE_URL}/api/v1/food?${parameters.toString()}`);
 
@@ -63,8 +69,8 @@ export const userParameters = async (food, distance, price, lat = null, lon = nu
 };
 
 // Function used by the results/map page
-export const searchFood = async ({ item, distance, price, lat, lon }) => {
-  return userParameters(item, distance, price, lat, lon);
+export const searchFood = async ({ item, distance, price, lat, lon, allergens = [] }) => {
+  return userParameters(item, distance, price, lat, lon, allergens);
 };
 
 // Function to send user credentials for authentication in the backend
