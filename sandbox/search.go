@@ -41,8 +41,7 @@ var filters = models.FilterResponse{
 var allergens []string
 
 func main() {
-	get_allergens_from_search("vegetarian vegan no yolk halal no eggs dairy-free intolerance to eggs no dairy or eggs lactose kosher keto no fish intolerant" +
-		"soy-intolerant soy allergy no soy peanut allergy dairy free allergic to peanuts allergic to dairy lactose-intolerant")
+	get_allergens_from_search("allergic to peanuts")
 
 	var c, err = get_coefs([]int{1, 2}, false)
 	fmt.Println(c)
@@ -178,6 +177,8 @@ func get_allergens_from_search(input_text string) []string {
 	appendAllergens(&alist, input_text, `allerg(?:ic|y)\s+to\s+(\S+)`, 1)
 	appendAllergens(&alist, input_text, `(\S+)(?:-|\s+)intolerant`, 1)
 	appendAllergens(&alist, input_text, `intoleran(?:ce|t)\s+to\s+(\S+)`, 1)
+	appendAllergens(&alist, input_text, `hypersensitiv(?:e|ity)\s+to\s+(\S+)`, 1)
+	appendAllergens(&alist, input_text, `react(?:ion|s)\s(?:+to|from)\s+(\S+)`, 1)
 	appendAllergens(&alist, input_text, `(\S+)[-\s]free`, 1)
 	appendAllergens(&alist, input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
 

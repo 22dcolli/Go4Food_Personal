@@ -67,6 +67,8 @@ function HomePage() {
         distance: String(distance),
         price: String(price),
       });
+      // Add each selected filter (allergens/dietary restrictions) to the URL parameters
+      selectedItems.forEach((allergen) => params.append('allergens', allergen));
 
       setSettingsPathOption("Results");
       sessionStorage.setItem("settingsPathOption", "Results");
@@ -290,6 +292,7 @@ function HomePage() {
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
+        iconOption="Finder"
       />
 
       <button
