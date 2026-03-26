@@ -11,6 +11,7 @@
    - https://go.dev/doc/tutorial/database-access
    - https://regex101.com
    - https://www.alexedwards.net/blog/an-introduction-to-packages-imports-and-modules
+   - https://stackoverflow.com/questions/76895145/go-access-struct-property-by-index
 
    Health
    - https://www.who.int/docs/default-source/wpro---documents/posters/food-safety/dietary-restrictions-infographic---digital---english-wpro.pdf?sfvrsn=5b52bc9f_3
@@ -45,10 +46,13 @@ func main() {
 
 	var c, err = get_coefs([]int{1, 2}, false)
 	fmt.Println(c)
-	fmt.Println(err)
+	fmt.Printf("Any error?: %v\n", err)
 	c, err = get_coefs([]int{1, 2, 3}, true)
 	fmt.Println(c)
-	fmt.Println(err)
+	fmt.Printf("Any error?: %v\n", err)
+
+	sort_entry_by(&my_entries, "price")
+	sort_entry_by(&my_entries, "distance")
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -99,7 +103,7 @@ func search(input_text string) error {
 
 	// - Score the rest of entries
 	for i := range entries {
-		entries[i].ResultScore, err = get_score(entries[i], &score_weights, &price_coefs)
+		entries[i].MatchScore, err = get_score(entries[i], &score_weights, &price_coefs)
 		if err != nil {
 			fmt.Printf("Failed to set ResultScore at MenuItemID = %v", entries[i].MenuItemID)
 		}
@@ -109,7 +113,7 @@ func search(input_text string) error {
 	//			Note: score differs between searches, so cache unsorted list because inserting values
 	// 				  because inserting scores into db would require another db access
 	// 				  (1 access to cache list then sort, 2 to insert score and then query by sorting)
-	parallel_merge(&entries)
+	sort_entry_by(&entries, "score")
 
 	// - Display sorted entries in front end (requires frontend call) (may be separated into different method)
 	// RESULTING ENTRIES SHOULD NOT BE DELETED! They can be used for sorting by price, distance, etc
@@ -178,7 +182,7 @@ func get_allergens_from_search(input_text string) []string {
 	appendAllergens(&alist, input_text, `(\S+)(?:-|\s+)intolerant`, 1)
 	appendAllergens(&alist, input_text, `intoleran(?:ce|t)\s+to\s+(\S+)`, 1)
 	appendAllergens(&alist, input_text, `hypersensitiv(?:e|ity)\s+to\s+(\S+)`, 1)
-	appendAllergens(&alist, input_text, `react(?:ion|s)\s(?:+to|from)\s+(\S+)`, 1)
+	appendAllergens(&alist, input_text, `react(?:ion|s)\s+(?:to|from)\s+(\S+)`, 1)
 	appendAllergens(&alist, input_text, `(\S+)[-\s]free`, 1)
 	appendAllergens(&alist, input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
 
@@ -252,6 +256,16 @@ func parseDollarValue(input string) (float64, error) {
 	before, after, _ = strings.Cut(input, "$")
 
 	return strconv.ParseFloat(strings.Join([]string{before, after}, ""), 64)
+}
+
+func dist_min(slice *[]models.SearchResult) float64 {
+	total_min := math.Inf(1)
+	for _, r := range *slice {
+		if *r.DistanceMiles < total_min {
+			total_min = *r.DistanceMiles
+		}
+	}
+	return (total_min)
 }
 
 // // // // // // // // //

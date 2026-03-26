@@ -109,8 +109,7 @@ type SearchResult struct {
 	Allergens     []string `json:"allergens"`
 	DietaryTags   []string `json:"dietary_tags"`
 	DistanceMiles *float64 `json:"distance_miles,omitempty"`
-	MatchScore    int      `json:"match_score"`
-	ResultScore   float64  `json:"result_score"`
+	MatchScore    float64  `json:"match_score"`
 }
 
 type SearchResponse struct {
