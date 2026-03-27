@@ -44,4 +44,18 @@ var my_entries []models.SearchResult = []models.SearchResult{
 		DistanceMiles: &mile5,
 		MatchScore:    0,
 	},
+	{
+		Price:         "$8.00",
+		Allergens:     []string{""},
+		DietaryTags:   []string{""},
+		DistanceMiles: &mile2,
+		MatchScore:    0,
+	},
+	{
+		Price:         "$12.34",
+		Allergens:     []string{""},
+		DietaryTags:   []string{""},
+		DistanceMiles: &mile5,
+		MatchScore:    0,
+	},
 }

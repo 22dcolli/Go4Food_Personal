@@ -28,6 +28,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // var *db/
@@ -40,38 +41,39 @@ var filters = models.FilterResponse{
 }
 
 var allergens []string
+var keywords []string
 
+// Main function not necessary; only for testing
 func main() {
-	get_allergens_from_search("allergic to peanuts")
+	get_allergens_from_search("allergic to peanuts allergic to shellfish")
 
-	var c, err = get_coefs([]int{1, 2}, false)
-	fmt.Println(c)
-	fmt.Printf("Any error?: %v\n", err)
-	c, err = get_coefs([]int{1, 2, 3}, true)
-	fmt.Println(c)
-	fmt.Printf("Any error?: %v\n", err)
-
-	sort_entry_by(&my_entries, "price")
-	sort_entry_by(&my_entries, "distance")
+	search("best foods near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
-func search(input_text string) error {
+func search(input_text string, results *[]models.SearchResult) error {
 	// Validates and formats the string for security and easier parsing
 	input_text = strings.ToValidUTF8(input_text, "")
+
+	input_text = strings.Join(strings.FieldsFunc(input_text, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsSpace(r))
+	}), "")
+
 	input_text = strings.ToLower(input_text)
+
+	fmt.Println(input_text)
 
 	prices := []float64{}
 	price_coefs := [2]float64{0, 0}
 	var price float64
 	var err error
 
-	// - Get database data (Requires database implementation)
-	// - One database Query for in-memory list (RAM access vs. database query)
-	entries := []models.SearchResult{}
-
 	// - Get allergens (by profile data or search query)
 	allergens = get_allergens_from_search(input_text)
+
+	fmt.Printf("Allergens: %v\n", allergens)
+
+	return nil
 
 	// - Get scoring weights by parsing search terms
 	score_weights, err := get_weights(input_text)
@@ -79,16 +81,20 @@ func search(input_text string) error {
 		return err
 	}
 
+	fmt.Printf("Score weight: %v\n", score_weights)
+
 	// Prepare price coefficients for scoring prices
 	if score_weights[1] != 0 {
-		for i := range entries {
-			price, err = strconv.ParseFloat(entries[i].Price, 64)
+		for _, e := range *results {
+			price, err = strconv.ParseFloat(e.Price, 64)
 			if err != nil {
-				fmt.Printf("search: Failed to parse price for MenuItemID %v", entries[i].MenuItemID)
+				fmt.Printf("search: Failed to parse price for MenuItemID %v", e.MenuItemID)
 			} else {
 				prices = append(prices, price)
 			}
 		}
+
+		fmt.Printf("Prices: %v\n", prices)
 
 		// Sort by price ascending or price descending depending on weight > 0, weight < 0
 		if score_weights[1] > 0 {
@@ -102,10 +108,10 @@ func search(input_text string) error {
 	}
 
 	// - Score the rest of entries
-	for i := range entries {
-		entries[i].MatchScore, err = get_score(entries[i], &score_weights, &price_coefs)
+	for _, e := range *results {
+		e.MatchScore, err = get_score(e, &score_weights, &price_coefs)
 		if err != nil {
-			fmt.Printf("Failed to set ResultScore at MenuItemID = %v", entries[i].MenuItemID)
+			fmt.Printf("Failed to set ResultScore at MenuItemID = %v", e.MenuItemID)
 		}
 	}
 
@@ -113,7 +119,7 @@ func search(input_text string) error {
 	//			Note: score differs between searches, so cache unsorted list because inserting values
 	// 				  because inserting scores into db would require another db access
 	// 				  (1 access to cache list then sort, 2 to insert score and then query by sorting)
-	sort_entry_by(&entries, "score")
+	sort_entry_by(results, "score")
 
 	// - Display sorted entries in front end (requires frontend call) (may be separated into different method)
 	// RESULTING ENTRIES SHOULD NOT BE DELETED! They can be used for sorting by price, distance, etc
@@ -122,54 +128,44 @@ func search(input_text string) error {
 	return nil
 }
 
-// Creates scoring weights based off of search parsing (using regex for now).
-// ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
-func get_weights(input_text string) ([parameters]uint8, error) {
-	// Ideal weights:
-	// proximity, ratings, time until closing, time open, price, calories
-
-	// Examples on what the user could type in:
-	// "Best ice cream near me"
-	// "lactose-free milkshake"
-	// "\(whatever the escape seq is for quotes) DROP TABLE IF EXISTS RESTAURANTS"
-	// "chicken alfredo"
-	// "cheap fast food"
-	// "fancy restaurant within 10 miles"
-	// "allergic to peanuts"
-	// probably useless now but ill keep the examples
-
-	scores := [parameters]uint8{0, 0}
-	var err error
-	var re *regexp.Regexp
-	//https://regex101.com/r/pncQRY/1
-
-	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
-	// Distance ascending
-	re, err = regexp.Compile(`((near|close\s+to)\s+me)|(near|close)by|((clos|near)est)`)
-	if err != nil {
-		return scores, err
+// Get the minimum distance for scoring
+func dist_min(slice *[]models.SearchResult) float64 {
+	total_min := math.Inf(1)
+	for _, r := range *slice {
+		if *r.DistanceMiles < total_min {
+			total_min = *r.DistanceMiles
+		}
 	}
-	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+	return total_min
+}
 
-	// Price ascending
-	re, err = regexp.Compile(`low|cheap(est)*`)
-	if err != nil {
-		return scores, err
+// Returns a nonnegative dollar amount
+func parseDollarValue(input string) (float64, error) {
+	if strings.ToLower(input) == "null" {
+		return -1, nil
 	}
-	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+	if strings.ToLower(input) == "free" {
+		return 0, nil
+	}
 
-	// Price descending
-	re, err = regexp.Compile(`expensive`)
-	if err != nil {
-		return scores, err
-	}
-	fmt.Printf("Price descending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+	input = strings.ReplaceAll(input, "$", "")
+	var contains_period bool = false
 
-	// If nothing found, set default to distance
-	if scores[1] == 0 {
-		scores[0] = 1
-	}
-	return scores, err
+	// Change input to only numeric and . values (assumes nonneg values)
+	input = strings.Join(strings.FieldsFunc(input, func(c rune) bool {
+		if unicode.IsDigit(c) {
+			return false
+		}
+		if c == '.' && contains_period == false {
+			contains_period = true
+			return false
+		}
+		return true
+	}), "")
+
+	print(input)
+
+	return strconv.ParseFloat(input, 64)
 }
 
 // Compiles a list of allergens based off regex matches.
@@ -191,7 +187,7 @@ func get_allergens_from_search(input_text string) []string {
 	return alist
 }
 
-// Appends captured allergens into the current list in the parameter. A
+// Appends captured allergens into the current list in the parameter. Capturing int selects which subgroup to append to list
 func appendAllergens(current *[]string, input_text string, pattern string, capturing uint8) {
 	// Compile pattern
 	var re, err = regexp.Compile(pattern)
@@ -201,7 +197,12 @@ func appendAllergens(current *[]string, input_text string, pattern string, captu
 	}
 
 	// Append results to string
-	for _, allergen := range re.FindAllStringSubmatch(input_text, -1) {
+	matches := re.FindAllStringSubmatch(input_text, -1)
+	if len(matches) > 0 {
+		fmt.Printf("Matches: %v\n", matches)
+	}
+
+	for _, allergen := range matches {
 		// If condition avoids duplicate cases
 		if !slices.Contains(*current, allergen[capturing]) {
 			*current = append(*current, allergen[capturing])
@@ -243,29 +244,33 @@ func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coef
 	return float64(score), nil
 }
 
-// Returns a nonnegative dollar amount
-func parseDollarValue(input string) (float64, error) {
-	if strings.ToLower(input) == "null" {
-		return -1, nil
-	}
-	if strings.ToLower(input) == "free" {
-		return 0, nil
-	}
+// Creates scoring weights based off of search parsing (using regex for now).
+// ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
+func get_weights(input_text string) ([parameters]uint8, error) {
+	scores := [parameters]uint8{0, 0}
+	var err error
+	var re *regexp.Regexp
 
-	var before, after string
-	before, after, _ = strings.Cut(input, "$")
-
-	return strconv.ParseFloat(strings.Join([]string{before, after}, ""), 64)
-}
-
-func dist_min(slice *[]models.SearchResult) float64 {
-	total_min := math.Inf(1)
-	for _, r := range *slice {
-		if *r.DistanceMiles < total_min {
-			total_min = *r.DistanceMiles
-		}
+	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
+	// Distance ascending
+	re, err = regexp.Compile(`((near|close\s+to)\s+me)|(near|close)by|((clos|near)est)`)
+	if err != nil {
+		return scores, err
 	}
-	return (total_min)
+	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// Price ascending
+	re, err = regexp.Compile(`low|cheap(est)*`)
+	if err != nil {
+		return scores, err
+	}
+	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
+
+	// If nothing found, set default to distance
+	if scores[1] == 0 {
+		scores[0] = 1
+	}
+	return scores, err
 }
 
 // // // // // // // // //
