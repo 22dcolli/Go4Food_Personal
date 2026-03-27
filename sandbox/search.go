@@ -41,13 +41,11 @@ var filters = models.FilterResponse{
 }
 
 var allergens []string
-var keywords []string
+var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	get_allergens_from_search("allergic to peanuts allergic to shellfish")
-
-	search("best foods near me", &my_entries)
+	search("dairy-free burger near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -78,23 +76,31 @@ func search(input_text string, results *[]models.SearchResult) error {
 
 	fmt.Printf("Score weight: %v\n", score_weights)
 
-	err = set_scores(results, &score_weights)
-
-	if err != nil {
-		fmt.Printf("Error in setting scores: %v\n", err)
-		return err
+	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
+	if score_weights[0] == score_weights[1] {
+		// Sort by
+		err = set_scores(results, &score_weights)
+		if err != nil {
+			fmt.Printf("Error in setting scores: %v\n", err)
+			return err
+		}
+		sort_entry_by(results, "score")
+	} else if score_weights[1] == 1 {
+		sort_entry_by(results, "price")
+	} else {
+		sort_entry_by(results, "distance")
 	}
 
-	// - Sort entries by score by parallel mergesorting or ORDER BY clause (may require benchmarking)
-	//			Note: score differs between searches, so cache unsorted list because inserting values
-	// 				  because inserting scores into db would require another db access
-	// 				  (1 access to cache list then sort, 2 to insert score and then query by sorting)
-	sort_entry_by(results, "score")
+	// Display results in terminal (for debugging)
+	fmt.Printf("All done\n\n")
+	fmt.Printf("Allergens: %v\n", allergens)
+	fmt.Printf("Dietary Restrictions: %v\n", restrictions)
+	fmt.Printf("Results: %v\n", restrictions)
+	for i, r := range *results {
+		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+	}
 
-	// - Display sorted entries in front end (requires frontend call) (may be separated into different method)
-	// RESULTING ENTRIES SHOULD NOT BE DELETED! They can be used for sorting by price, distance, etc
-	//
-	// But what happens when filters are reapplied?
+	// Results are modified in-place; no need to return a new list
 	return nil
 }
 
@@ -143,14 +149,14 @@ func parseDollarValue(input string) (float64, error) {
 func get_allergens_from_search(input_text string) []string {
 	alist := []string{}
 
-	appendAllergens(&alist, input_text, `(\S+)\s+allergy`, 1)
-	appendAllergens(&alist, input_text, `allerg(?:ic|y)\s+to\s+(\S+)`, 1)
-	appendAllergens(&alist, input_text, `(\S+)(?:-|\s+)intolerant`, 1)
-	appendAllergens(&alist, input_text, `intoleran(?:ce|t)\s+to\s+(\S+)`, 1)
-	appendAllergens(&alist, input_text, `hypersensitiv(?:e|ity)\s+to\s+(\S+)`, 1)
-	appendAllergens(&alist, input_text, `react(?:ion|s)\s+(?:to|from)\s+(\S+)`, 1)
-	appendAllergens(&alist, input_text, `(\S+)[-\s]free`, 1)
-	appendAllergens(&alist, input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
+	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)\s+allergy`, 1)
+	appendAllergens(&alist, &input_text, `allerg(?:ic|y)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)(?:-|\s+)intolerant`, 1)
+	appendAllergens(&alist, &input_text, `intoleran(?:ce|t)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	appendAllergens(&alist, &input_text, `hypersensitiv(?:e|ity)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	appendAllergens(&alist, &input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)[-\s]free`, 1)
+	appendAllergens(&alist, &input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
 
 	fmt.Printf("%v\n", alist)
 
@@ -158,27 +164,31 @@ func get_allergens_from_search(input_text string) []string {
 }
 
 // Appends captured allergens into the current list in the parameter. Capturing int selects which subgroup to append to list
-func appendAllergens(current *[]string, input_text string, pattern string, capturing uint8) {
+func appendAllergens(current *[]string, input_text *string, pattern string, capturing uint8) {
 	// Compile pattern
 	var re, err = regexp.Compile(pattern)
 	if err != nil {
-		fmt.Println("Warning: pattern '" + pattern + "' failed to compile")
+		fmt.Println("Error: Pattern '" + pattern + "' failed to compile")
 		return
 	}
 
 	// Append results to string
-	matches := re.FindAllStringSubmatch(input_text, -1)
+	matches := re.FindAllStringSubmatch(*input_text, -1)
 	if len(matches) > 0 {
-		fmt.Printf("Matches: %v\n", matches)
+		fmt.Printf("Matches: %v\n", matches[0][0])
 	}
 
 	for _, allergen := range matches {
 		// If condition avoids duplicate cases
 		if !slices.Contains(*current, allergen[capturing]) {
+			*input_text = strings.ReplaceAll(*input_text, allergen[0], "")
+			*input_text = strings.ReplaceAll(*input_text, allergen[capturing], "")
 			*current = append(*current, allergen[capturing])
 			fmt.Printf("%v\n", *current)
 		}
 	}
+
+	fmt.Printf("Input text: %s\n", *input_text)
 }
 
 // Gets the score of one foodentry; dependent on scoring coefficients
@@ -253,7 +263,6 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]uint8) erro
 				fmt.Printf("Price: %g, Score: %g\n", e, calc)
 				(*results)[index].MatchScore += calc
 			}
-
 		}
 	}
 
@@ -280,7 +289,7 @@ func get_weights(input_text string) ([parameters]uint8, error) {
 	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// Price ascending
-	re, err = regexp.Compile(`low|cheap(est)*`)
+	re, err = regexp.Compile(`low|cheap(|est`)
 	if err != nil {
 		return scores, err
 	}
@@ -293,5 +302,3 @@ func get_weights(input_text string) ([parameters]uint8, error) {
 	}
 	return scores, err
 }
-
-// // // // // // // // //
