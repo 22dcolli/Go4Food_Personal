@@ -45,7 +45,7 @@ var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	search("dairy-free burger near me", &my_entries)
+	search("vegan peskatarian vegatarian lactose- intolerent glutin-freee dairy-free burger near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -54,7 +54,7 @@ func search(input_text string, results *[]models.SearchResult) error {
 	input_text = strings.ToValidUTF8(input_text, "")
 
 	input_text = strings.Join(strings.FieldsFunc(input_text, func(r rune) bool {
-		return !(unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsSpace(r))
+		return !(unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsSpace(r) || r == '-')
 	}), "")
 
 	input_text = strings.ToLower(input_text)
@@ -64,7 +64,7 @@ func search(input_text string, results *[]models.SearchResult) error {
 	// - Get allergens (by profile data or search query)
 	allergens = get_allergens_from_search(input_text)
 
-	fmt.Printf("Allergens: %v\n", allergens)
+	//fmt.Printf("Allergens: %v\n", allergens)
 
 	return nil
 
@@ -148,23 +148,32 @@ func parseDollarValue(input string) (float64, error) {
 // If food entry contains any allergens in this list, it will be removed
 func get_allergens_from_search(input_text string) []string {
 	alist := []string{}
+	dlist := []string{}
 
-	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)\s+allergy`, 1)
-	appendAllergens(&alist, &input_text, `allerg(?:ic|y)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)(?:-|\s+)intolerant`, 1)
-	appendAllergens(&alist, &input_text, `intoleran(?:ce|t)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	appendAllergens(&alist, &input_text, `hypersensitiv(?:e|ity)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	appendAllergens(&alist, &input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	appendAllergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)[-\s]free`, 1)
-	appendAllergens(&alist, &input_text, `veg[ea]n|veg[ae]t[aei]r[ei][ae]n|pes[ck][ae]t[aei]r[ei][ae]n|keto|kosher|halal|pal[ei]o`, 0)
+	// Dietary Restriction detection
+	match_append(&dlist, &input_text, `veg[ea]n`, `Vegan`)
+	match_append(&dlist, &input_text, `veg[ae]t[aei]r[ei][ae]n`, `Vegetarian`)
+	match_append(&dlist, &input_text, `pes[ck][ae]t[aei]r[ei][ae]n`, `Pescatarian`)
+	match_append(&dlist, &input_text, `lacto(es|se)[-\s]+intol(|l)er[ae]nt`, `LactoseIntolerant`)
+	match_append(&dlist, &input_text, `glut[ei]n[-\s]+fre+`, `GlutenFree`)
 
-	fmt.Printf("%v\n", alist)
+	// Allergen detection
+	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)\s+allergy`, 1)
+	append_allergens(&alist, &input_text, `allerg(?:ic|y)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)(?:-|\s+)intolerant`, 1)
+	append_allergens(&alist, &input_text, `intoleran(?:ce|t)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, &input_text, `hypersensitiv(?:e|ity)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, &input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)[-\s]+free`, 1)
+
+	fmt.Printf("Allergens: %v\n", alist)
+	fmt.Printf("Dietary Restrictions: %v\n", dlist)
 
 	return alist
 }
 
 // Appends captured allergens into the current list in the parameter. Capturing int selects which subgroup to append to list
-func appendAllergens(current *[]string, input_text *string, pattern string, capturing uint8) {
+func append_allergens(current *[]string, input_text *string, pattern string, capturing uint8) {
 	// Compile pattern
 	var re, err = regexp.Compile(pattern)
 	if err != nil {
@@ -174,9 +183,6 @@ func appendAllergens(current *[]string, input_text *string, pattern string, capt
 
 	// Append results to string
 	matches := re.FindAllStringSubmatch(*input_text, -1)
-	if len(matches) > 0 {
-		fmt.Printf("Matches: %v\n", matches[0][0])
-	}
 
 	for _, allergen := range matches {
 		// If condition avoids duplicate cases
@@ -184,11 +190,28 @@ func appendAllergens(current *[]string, input_text *string, pattern string, capt
 			*input_text = strings.ReplaceAll(*input_text, allergen[0], "")
 			*input_text = strings.ReplaceAll(*input_text, allergen[capturing], "")
 			*current = append(*current, allergen[capturing])
-			fmt.Printf("%v\n", *current)
 		}
 	}
+}
 
-	fmt.Printf("Input text: %s\n", *input_text)
+// Appends a desired "insert" string to a list if the input text matches the pattern
+func match_append(ls *[]string, input_text *string, pattern, insert string) {
+	var err error
+	var re *regexp.Regexp
+	re, err = regexp.Compile(pattern)
+
+	if err != nil {
+		fmt.Printf("Error: Failed to compile %s\n", pattern)
+		return
+	}
+
+	to_remove := re.FindAllString(*input_text, -1)
+	if len(to_remove) > 0 {
+		*ls = append(*ls, insert)
+		for _, val := range to_remove {
+			*input_text = strings.ReplaceAll(*input_text, val, "")
+		}
+	}
 }
 
 // Gets the score of one foodentry; dependent on scoring coefficients
