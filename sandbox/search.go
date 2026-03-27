@@ -63,11 +63,6 @@ func search(input_text string, results *[]models.SearchResult) error {
 
 	fmt.Println(input_text)
 
-	prices := []float64{}
-	price_coefs := [2]float64{0, 0}
-	var price float64
-	var err error
-
 	// - Get allergens (by profile data or search query)
 	allergens = get_allergens_from_search(input_text)
 
@@ -83,36 +78,11 @@ func search(input_text string, results *[]models.SearchResult) error {
 
 	fmt.Printf("Score weight: %v\n", score_weights)
 
-	// Prepare price coefficients for scoring prices
-	if score_weights[1] != 0 {
-		for _, e := range *results {
-			price, err = strconv.ParseFloat(e.Price, 64)
-			if err != nil {
-				fmt.Printf("search: Failed to parse price for MenuItemID %v", e.MenuItemID)
-			} else {
-				prices = append(prices, price)
-			}
-		}
+	err = set_scores(results, &score_weights)
 
-		fmt.Printf("Prices: %v\n", prices)
-
-		// Sort by price ascending or price descending depending on weight > 0, weight < 0
-		if score_weights[1] > 0 {
-			price_coefs, err = get_coefs(prices, true)
-		} else {
-			price_coefs, err = get_coefs(prices, false)
-		}
-		if err != nil {
-			fmt.Printf("Error encountered in obtaining price coefficients: %v", err)
-		}
-	}
-
-	// - Score the rest of entries
-	for _, e := range *results {
-		e.MatchScore, err = get_score(e, &score_weights, &price_coefs)
-		if err != nil {
-			fmt.Printf("Failed to set ResultScore at MenuItemID = %v", e.MenuItemID)
-		}
+	if err != nil {
+		fmt.Printf("Error in setting scores: %v\n", err)
+		return err
 	}
 
 	// - Sort entries by score by parallel mergesorting or ORDER BY clause (may require benchmarking)
@@ -212,36 +182,86 @@ func appendAllergens(current *[]string, input_text string, pattern string, captu
 }
 
 // Gets the score of one foodentry; dependent on scoring coefficients
-func get_score(entry models.SearchResult, weights *[parameters]uint8, price_coefs *[parameters]float64) (float64, error) {
+func set_scores(results *[]models.SearchResult, weights *[parameters]uint8) error {
 	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
-	var score float64 = 0
-	var err error
-	var val float64
-	// Distance scoring calculation
-	// sum (weights = 0) - default to minimal distance if no scoring coefficients found
-
-	// Weight reference
+	// Weight (desired) reference
 	// Weight >  0 ==> Score ascending
 	// Weight == 0 ==> Do not score
 	// Weight <  0 ==> Score descending
+	var err error
 
+	// Distance calculation
 	if weights[0] != 0 {
-		if weights[0] > 0 {
-			score += 100 / float64(*entry.DistanceMiles) * float64(weights[0])
+		var dm, offset_dist float64
+		// Obtain least distance reference for 100
+		dm = dist_min(results)
+
+		// Add result from distance score model to score
+		for _, e := range *results {
+			if *e.DistanceMiles < 0 {
+				e.MatchScore = -1
+			} else {
+				offset_dist = *e.DistanceMiles - dm
+				fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, 100/(1+offset_dist*offset_dist*math.Pi))
+				e.MatchScore += 100 / (1 + offset_dist*offset_dist*math.Pi)
+			}
 		}
 	}
 
 	// Price calculation
-	if weights[1] != 0 {
-		// Logistic function for prices
-		// - we dont need to find price coefficients if weight is 0)
-		val, err = strconv.ParseFloat(entry.Price, 64)
-		if err != nil {
-			return -1, fmt.Errorf("Failed to parse price for MenuItemID %v", entry.MenuItemID)
+	if (*weights)[1] != 0 {
+		// Exclusive vars to calculate scores for prices
+		var price float64
+		model_prices := []float64{}
+		result_prices := []float64{}
+		price_coefs := [2]float64{0, 0}
+
+		// Prepare price coefficients for scoring prices
+		for _, e := range *results {
+			price, err = strconv.ParseFloat(e.Price, 64)
+			if err != nil {
+				fmt.Printf("search: Failed to parse price for MenuItemID %v", e.MenuItemID)
+				result_prices = append(model_prices, -1)
+			} else {
+				model_prices = append(model_prices, price)
+				result_prices = append(result_prices, price)
+			}
 		}
-		score += 100 / (1 + math.Exp(price_coefs[0]*val-price_coefs[1]))
+		fmt.Printf("Prices: %v\n", model_prices)
+
+		// Sort by price ascending or price descending depending on weight > 0, weight < 0
+		if (*weights)[1] > 0 {
+			price_coefs, err = get_coefs(model_prices, true)
+		} else {
+			price_coefs, err = get_coefs(model_prices, false)
+		}
+		if err != nil {
+			return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
+		}
+
+		fmt.Printf("Price coefficients: %v\n", price_coefs)
+		model_prices = nil // We're done with this
+
+		// Now add scores for each price
+		var calc float64
+		for index, e := range result_prices {
+			if e == -1 || (*results)[index].MatchScore == -1 {
+				// Error happened, set score to 0
+				(*results)[index].MatchScore = -1
+			} else {
+				calc = 100 / (1 + math.Exp(price_coefs[0]*e-price_coefs[1]))
+				fmt.Printf("Price: %g, Score: %g\n", e, calc)
+				(*results)[index].MatchScore += calc
+			}
+
+		}
 	}
-	return float64(score), nil
+
+	fmt.Println("Final scores for search results")
+	for index, e := range *results {
+		fmt.Printf("Index: %d, Distance: %g, Price: %s, Score: %g\n", index, *e.DistanceMiles, e.Price, e.MatchScore)
+	}
+	return nil
 }
 
 // Creates scoring weights based off of search parsing (using regex for now).
@@ -267,6 +287,7 @@ func get_weights(input_text string) ([parameters]uint8, error) {
 	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
 	// If nothing found, set default to distance
+	// Only have one other parameter to check
 	if scores[1] == 0 {
 		scores[0] = 1
 	}
