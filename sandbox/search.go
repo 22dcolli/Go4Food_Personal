@@ -5,6 +5,7 @@
    - https://pkg.go.dev/regexp
    - https://pkg.go.dev/time#Time.Format
    - https://pkg.go.dev/slices#DeleteFunc
+   - https://pkg.go.dev/golang.org/x/text/cases#Caser.String
 
    Misc
    - https://go.dev/tour/moretypes/1
@@ -29,23 +30,20 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+
+	"golang.org/x/text/cases"
+	"golang.org/x/text/language"
 )
 
 // var *db/
 const parameters = 2
-
-var filters = models.FilterResponse{
-	Message:  "Working",
-	Distance: 5.0,
-	Price:    12.34,
-}
 
 var allergens []string
 var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	search("vegan peskatarian vegatarian lactose- intolerent glutin-freee dairy-free burger near me", &my_entries)
+	search("low-cost fast food near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -62,19 +60,36 @@ func search(input_text string, results *[]models.SearchResult) error {
 	fmt.Println(input_text)
 
 	// - Get allergens (by profile data or search query)
-	allergens = get_allergens_from_search(input_text)
+	allergens, restrictions = get_allergens_from_search(&input_text)
 
-	//fmt.Printf("Allergens: %v\n", allergens)
-
-	return nil
+	//fmt.Printf("string: %v\n", input_text)
 
 	// - Get scoring weights by parsing search terms
-	score_weights, err := get_weights(input_text)
+	score_weights, err := get_weights(&input_text)
 	if err != nil {
 		return err
 	}
 
-	fmt.Printf("Score weight: %v\n", score_weights)
+	fmt.Printf("Score weights: %v\n", score_weights)
+	//fmt.Printf("string: %v\n", input_text)
+
+	// !! We get the results here!! //
+
+	// Remove space padding
+	input_text = strings.Join(strings.FieldsFunc(input_text, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsSpace(r))
+	}), "")
+
+	//fmt.Printf("Final string: %s\n", input_text)
+
+	// Perform database query
+
+	// Check if we found anything
+	if len(*results) <= 0 {
+		return fmt.Errorf("Nothing found")
+	}
+
+	// Important above
 
 	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
 	if score_weights[0] == score_weights[1] {
@@ -93,9 +108,10 @@ func search(input_text string, results *[]models.SearchResult) error {
 
 	// Display results in terminal (for debugging)
 	fmt.Printf("All done\n\n")
+	fmt.Printf("Searched String: %v\n", input_text)
 	fmt.Printf("Allergens: %v\n", allergens)
 	fmt.Printf("Dietary Restrictions: %v\n", restrictions)
-	fmt.Printf("Results: %v\n", restrictions)
+	fmt.Printf("Results:\n")
 	for i, r := range *results {
 		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
 	}
@@ -139,37 +155,35 @@ func parseDollarValue(input string) (float64, error) {
 		return true
 	}), "")
 
-	print(input)
-
 	return strconv.ParseFloat(input, 64)
 }
 
 // Compiles a list of allergens based off regex matches.
 // If food entry contains any allergens in this list, it will be removed
-func get_allergens_from_search(input_text string) []string {
+func get_allergens_from_search(input_text *string) ([]string, []string) {
 	alist := []string{}
 	dlist := []string{}
 
 	// Dietary Restriction detection
-	match_append(&dlist, &input_text, `veg[ea]n`, `Vegan`)
-	match_append(&dlist, &input_text, `veg[ae]t[aei]r[ei][ae]n`, `Vegetarian`)
-	match_append(&dlist, &input_text, `pes[ck][ae]t[aei]r[ei][ae]n`, `Pescatarian`)
-	match_append(&dlist, &input_text, `lacto(es|se)[-\s]+intol(|l)er[ae]nt`, `LactoseIntolerant`)
-	match_append(&dlist, &input_text, `glut[ei]n[-\s]+fre+`, `GlutenFree`)
+	match_append(&dlist, input_text, `veg[ea]n`, `Vegan`)
+	match_append(&dlist, input_text, `veg[ae]t[aei]r[ei][ae]n`, `Vegetarian`)
+	match_append(&dlist, input_text, `pes[ck][ae]t[aei]r[ei][ae]n`, `Pescatarian`)
+	match_append(&dlist, input_text, `lacto(es|se)[-\s]+intol(|l)er[ae]nt`, `LactoseIntolerant`)
+	match_append(&dlist, input_text, `glut[ei]n[-\s]+fre+`, `GlutenFree`)
 
 	// Allergen detection
-	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)\s+allergy`, 1)
-	append_allergens(&alist, &input_text, `allerg(?:ic|y)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)(?:-|\s+)intolerant`, 1)
-	append_allergens(&alist, &input_text, `intoleran(?:ce|t)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	append_allergens(&alist, &input_text, `hypersensitiv(?:e|ity)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	append_allergens(&alist, &input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
-	append_allergens(&alist, &input_text, `((tree\s+nut(?:s|))|\S+)[-\s]+free`, 1)
+	append_allergens(&alist, input_text, `((tree\s+nut(?:s|))|\S+)\s+allergy`, 1)
+	append_allergens(&alist, input_text, `allerg(?:ic|y)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, input_text, `((tree\s+nut(?:s|))|\S+)(?:-|\s+)intolerant`, 1)
+	append_allergens(&alist, input_text, `intoleran(?:ce|t)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, input_text, `hypersensitiv(?:e|ity)\s+to\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
+	append_allergens(&alist, input_text, `((tree\s+nut(?:s|))|\S+)[-\s]+free`, 1)
 
-	fmt.Printf("Allergens: %v\n", alist)
-	fmt.Printf("Dietary Restrictions: %v\n", dlist)
+	//fmt.Printf("Allergens: %v\n", alist)
+	//fmt.Printf("Dietary Restrictions: %v\n", dlist)
 
-	return alist
+	return alist, dlist
 }
 
 // Appends captured allergens into the current list in the parameter. Capturing int selects which subgroup to append to list
@@ -189,9 +203,115 @@ func append_allergens(current *[]string, input_text *string, pattern string, cap
 		if !slices.Contains(*current, allergen[capturing]) {
 			*input_text = strings.ReplaceAll(*input_text, allergen[0], "")
 			*input_text = strings.ReplaceAll(*input_text, allergen[capturing], "")
-			*current = append(*current, allergen[capturing])
+			*current = append(*current, cases.Title(language.Und, cases.NoLower).String(allergen[capturing]))
 		}
 	}
+}
+
+// Gets the score of one foodentry; dependent on scoring coefficients
+func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error {
+	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
+	// Weight (desired) reference
+	// Weight >  0 ==> Score ascending
+	// Weight == 0 ==> Do not score
+	// Weight <  0 ==> Score descending
+	var err error
+
+	// Distance calculation
+	if weights[0] != 0 {
+		var dm, offset_dist float64
+		// Obtain least distance reference for 100
+		dm = dist_min(results)
+
+		// Add result from distance score model to score
+		for index, e := range *results {
+			if *e.DistanceMiles < 0 {
+				(*results)[index].MatchScore = -1
+			} else {
+				offset_dist = *e.DistanceMiles - dm
+				//fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, 100/(1+offset_dist*offset_dist*math.Pi))
+				(*results)[index].MatchScore = 100 / (1 + offset_dist*offset_dist*math.Pi)
+			}
+		}
+	}
+
+	// Price calculation
+	if (*weights)[1] != 0 {
+		// Exclusive vars to calculate scores for prices
+		var price float64
+		model_prices := []float64{}
+		result_prices := []float64{}
+		price_coefs := [2]float64{0, 0}
+
+		// Prepare price coefficients for scoring prices
+		for _, e := range *results {
+			//println(e.Price)
+			price, err = parseDollarValue(e.Price)
+			if err != nil {
+				fmt.Printf("search: Failed to parse price for MenuItemID %v\n", e.MenuItemID)
+				result_prices = append(model_prices, -1)
+			} else {
+				model_prices = append(model_prices, price)
+				result_prices = append(result_prices, price)
+			}
+		}
+		//fmt.Printf("Prices: %v\n", model_prices)
+
+		// Sort by price ascending or price descending depending on weight > 0, weight < 0
+		if (*weights)[1] > 0 {
+			price_coefs, err = get_coefs(model_prices, true)
+		} else {
+			price_coefs, err = get_coefs(model_prices, false)
+		}
+		if err != nil {
+			return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
+		}
+
+		//fmt.Printf("Price coefficients: %v\n", price_coefs)
+		model_prices = nil // We're done with this
+
+		// Now add scores for each price
+		var calc float64
+		for index, e := range result_prices {
+			if e == -1 || (*results)[index].MatchScore == -1 {
+				// Error happened, set score to 0
+				(*results)[index].MatchScore = -1
+			} else {
+				calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
+				//fmt.Printf("Price: %g, Score: %g\n", e, calc)
+				(*results)[index].MatchScore += calc
+			}
+		}
+	}
+
+	/*fmt.Println("Final scores for search results")
+	for index, e := range *results {
+		fmt.Printf("Index: %d, Distance: %g, Price: %s, Score: %g\n", index, *e.DistanceMiles, e.Price, e.MatchScore)
+	}*/
+	return nil
+}
+
+// Creates scoring weights based off of search parsing (using regex for now).
+// ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
+func get_weights(input_text *string) ([parameters]int8, error) {
+	scores := [parameters]int8{0, 0}
+
+	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
+	// Distance ascending
+	match_indicate(&scores, input_text, 0,
+		`((near|around|(close|next)\s+to)\s+(here|me))|(near|close)by|((clos|near)est)|in\s+(proximity|(a\s+|)short\s+(distance))`+
+			`|(low|small|close|short(est|))[-\s]+distance`)
+
+	// Price ascending
+	match_indicate(&scores, input_text, 1, `(low(est|)|best)[-\s]+(value|cost|price)|cheap(est|)|affordable|budget`)
+
+	// If nothing found, set default to distance
+	// Only have one other parameter to check
+	if scores[1] == 0 {
+		fmt.Println("Price not indicated, resorting to distance default")
+		scores[0] = 1
+	}
+	return scores, nil
 }
 
 // Appends a desired "insert" string to a list if the input text matches the pattern
@@ -214,114 +334,24 @@ func match_append(ls *[]string, input_text *string, pattern, insert string) {
 	}
 }
 
-// Gets the score of one foodentry; dependent on scoring coefficients
-func set_scores(results *[]models.SearchResult, weights *[parameters]uint8) error {
-	// Scores based on the weighting. Should be easy to decide since weights are same across every entry
-	// Weight (desired) reference
-	// Weight >  0 ==> Score ascending
-	// Weight == 0 ==> Do not score
-	// Weight <  0 ==> Score descending
-	var err error
-
-	// Distance calculation
-	if weights[0] != 0 {
-		var dm, offset_dist float64
-		// Obtain least distance reference for 100
-		dm = dist_min(results)
-
-		// Add result from distance score model to score
-		for _, e := range *results {
-			if *e.DistanceMiles < 0 {
-				e.MatchScore = -1
-			} else {
-				offset_dist = *e.DistanceMiles - dm
-				fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, 100/(1+offset_dist*offset_dist*math.Pi))
-				e.MatchScore += 100 / (1 + offset_dist*offset_dist*math.Pi)
-			}
-		}
-	}
-
-	// Price calculation
-	if (*weights)[1] != 0 {
-		// Exclusive vars to calculate scores for prices
-		var price float64
-		model_prices := []float64{}
-		result_prices := []float64{}
-		price_coefs := [2]float64{0, 0}
-
-		// Prepare price coefficients for scoring prices
-		for _, e := range *results {
-			price, err = strconv.ParseFloat(e.Price, 64)
-			if err != nil {
-				fmt.Printf("search: Failed to parse price for MenuItemID %v", e.MenuItemID)
-				result_prices = append(model_prices, -1)
-			} else {
-				model_prices = append(model_prices, price)
-				result_prices = append(result_prices, price)
-			}
-		}
-		fmt.Printf("Prices: %v\n", model_prices)
-
-		// Sort by price ascending or price descending depending on weight > 0, weight < 0
-		if (*weights)[1] > 0 {
-			price_coefs, err = get_coefs(model_prices, true)
-		} else {
-			price_coefs, err = get_coefs(model_prices, false)
-		}
-		if err != nil {
-			return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
-		}
-
-		fmt.Printf("Price coefficients: %v\n", price_coefs)
-		model_prices = nil // We're done with this
-
-		// Now add scores for each price
-		var calc float64
-		for index, e := range result_prices {
-			if e == -1 || (*results)[index].MatchScore == -1 {
-				// Error happened, set score to 0
-				(*results)[index].MatchScore = -1
-			} else {
-				calc = 100 / (1 + math.Exp(price_coefs[0]*e-price_coefs[1]))
-				fmt.Printf("Price: %g, Score: %g\n", e, calc)
-				(*results)[index].MatchScore += calc
-			}
-		}
-	}
-
-	fmt.Println("Final scores for search results")
-	for index, e := range *results {
-		fmt.Printf("Index: %d, Distance: %g, Price: %s, Score: %g\n", index, *e.DistanceMiles, e.Price, e.MatchScore)
-	}
-	return nil
-}
-
-// Creates scoring weights based off of search parsing (using regex for now).
-// ex. "cheap" adds weight to price (ascending), "near me" adds weight to distance (ascending)
-func get_weights(input_text string) ([parameters]uint8, error) {
-	scores := [parameters]uint8{0, 0}
-	var err error
+// Is nearly identical to match_append except instead of appending to a list, the match lights an indicator
+func match_indicate(indicators *[parameters]int8, input_text *string, index uint8, pattern string) {
 	var re *regexp.Regexp
+	var err error
 
-	// WIP - testing to find matches, use if regexp.MatchString(``, input_text) -> score[parameter] +/- 1 depending on ascending/descending order
-	// Distance ascending
-	re, err = regexp.Compile(`((near|close\s+to)\s+me)|(near|close)by|((clos|near)est)`)
+	re, err = regexp.Compile(pattern)
 	if err != nil {
-		return scores, err
+		fmt.Printf(`Error: Failed to compile %s\n`, pattern)
+		return
 	}
-	fmt.Printf("Distance ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
 
-	// Price ascending
-	re, err = regexp.Compile(`low|cheap(|est`)
-	if err != nil {
-		return scores, err
+	to_remove := re.FindAllString(*input_text, -1)
+	if len(to_remove) > 0 {
+		//fmt.Printf("found: %v\n", to_remove)
+		indicators[index] = 1
+		for _, val := range to_remove {
+			//fmt.Println(val)
+			*input_text = strings.ReplaceAll(*input_text, val, "")
+		}
 	}
-	fmt.Printf("Price ascending indicator: %s\n", re.FindAllStringSubmatch(input_text, -1))
-
-	// If nothing found, set default to distance
-	// Only have one other parameter to check
-	if scores[1] == 0 {
-		scores[0] = 1
-	}
-	return scores, err
 }

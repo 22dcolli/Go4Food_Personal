@@ -60,7 +60,7 @@ func sort_entry_by(slice *[]models.SearchResult, metric string) error {
 
 	// Here, we want to get positions from the list of metric values. We defer to parallel_merge for this
 	new_slice := []models.SearchResult{}
-	fmt.Printf("nums: %v\n", nums)
+	//fmt.Printf("nums: %v\n", nums)
 	var positions []int = parallel_merge(&nums)
 
 	// Append the sorted positions into the new slice
@@ -94,14 +94,14 @@ func parallel_merge(slice *[]float64) []int {
 	for index := range *slice {
 		positions = append(positions, index)
 	}
-	fmt.Printf("%v\n", positions)
+	//fmt.Printf("%v\n", positions)
 
 	pos, step, r := uint8(0), uint8(2), uint8(0)
 	var countdown sync.WaitGroup
 	var paramutex sync.Mutex
 	for step < slicelen {
 		pos = 0
-		println(slicelen / step)
+		//println(slicelen / step)
 		for range slicelen / step {
 			// Start threads Here (tmerge calls)
 			countdown.Add(1)
@@ -130,16 +130,9 @@ func parallel_merge(slice *[]float64) []int {
 	}
 	// Once all threads finish, complete final pass through in one go
 	tmerge(slice, &positions, 0, step/2-1, slicelen-1)
-	fmt.Printf("slice: %v\n", *slice)
+	//fmt.Printf("slice: %v\n", *slice)
 
 	return positions
-}
-
-// Basic thread example
-func tsays(val int) {
-	for range 1 {
-		fmt.Println("Hello from thread ", val)
-	}
 }
 
 // Reused from merge.go; recursive cases aren't used

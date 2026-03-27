@@ -53,8 +53,8 @@ func get_coefs[N Number](nums []N, positivedir bool) ([parameters]float64, error
 	}
 
 	slices.Sort(nums) // This will be used later
-	fmt.Printf("%v\n", nums)
-	fmt.Printf("%v\n", (len(nums) - 1))
+	//fmt.Printf("%v\n", nums)
+	//fmt.Printf("%v\n", (len(nums) - 1))
 
 	// Obtain median of dataset (score 50)
 	// Did not consider average; small dataset may be heavily skewed by outliers
@@ -78,8 +78,8 @@ func get_coefs[N Number](nums []N, positivedir bool) ([parameters]float64, error
 	}
 	var n1_qua float64 = float64(nums[qrt_index])
 
-	fmt.Printf("Quartile index: %v, median index: %v\n", qrt_index, med_index)
-	fmt.Printf("Quartile value: %v, median value: %v\n", n1_qua, n2_med)
+	//fmt.Printf("Quartile index: %v, median index: %v\n", qrt_index, med_index)
+	//fmt.Printf("Quartile value: %v, median value: %v\n", n1_qua, n2_med)
 
 	// Store x_1 - x_0 for multiple uses
 	var denominator = n1_qua - n2_med
