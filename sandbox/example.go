@@ -9,7 +9,7 @@ var mile4 float64 = 2.3
 var mile5 float64 = 8.7
 
 var my_entries []models.SearchResult = []models.SearchResult{
-	/*{
+	{
 		Price:         "null",
 		Allergens:     []string{"Dairy, Soy"},
 		DietaryTags:   []string{""},
@@ -59,5 +59,5 @@ var my_entries []models.SearchResult = []models.SearchResult{
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile5,
 		MatchScore:    0,
-	},*/
+	},
 }

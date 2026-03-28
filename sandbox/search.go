@@ -288,6 +288,8 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 				if price >= 0 && (*results)[index].MatchScore >= 0 {
 					result_pos = append(result_pos, index)
 					result_prices = append(result_prices, price)
+				} else {
+					(*results)[index].MatchScore = -1
 				}
 			}
 		}
