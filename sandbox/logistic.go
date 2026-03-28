@@ -47,6 +47,10 @@ func get_coefs[N Number](nums []N, positivedir bool) ([parameters]float64, error
 	// Initialize coefficients
 	coefs := [parameters]float64{0, 0}
 
+	nums = slices.DeleteFunc(nums, func(k N) bool {
+		return k < N(0)
+	})
+
 	// Base: length of dataset <= 1 (i.e., max == median)
 	if len(nums) < 3 {
 		return coefs, errors.New("Length of nums is less than 3")
