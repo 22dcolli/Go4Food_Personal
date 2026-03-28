@@ -99,11 +99,11 @@ func search(input_text string, results *[]models.SearchResult) error {
 			fmt.Printf("Error in setting scores: %v\n", err)
 			return err
 		}
-		sort_entry_by(results, "score")
+		sort_entry_by(results, "score", true)
 	} else if score_weights[1] == 1 {
-		sort_entry_by(results, "price")
+		sort_entry_by(results, "price", false)
 	} else {
-		sort_entry_by(results, "distance")
+		sort_entry_by(results, "distance", false)
 	}
 
 	// Display results in terminal (for debugging)
@@ -121,14 +121,18 @@ func search(input_text string, results *[]models.SearchResult) error {
 }
 
 // Get the minimum distance for scoring
-func dist_min(slice *[]models.SearchResult) float64 {
+func dist_stats(slice *[]models.SearchResult) (float64, float64) {
 	total_min := math.Inf(1)
+	total_max := math.Inf(-1)
 	for _, r := range *slice {
 		if *r.DistanceMiles < total_min {
 			total_min = *r.DistanceMiles
 		}
+		if *r.DistanceMiles > total_max {
+			total_max = *r.DistanceMiles
+		}
 	}
-	return total_min
+	return total_min, total_max
 }
 
 // Returns a nonnegative dollar amount
@@ -219,18 +223,27 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 
 	// Distance calculation
 	if weights[0] != 0 {
-		var dm, offset_dist float64
+		var dmin, dmax, offset_dist, control, calc float64
 		// Obtain least distance reference for 100
-		dm = dist_min(results)
+		dmin, dmax = dist_stats(results)
+		dmax -= dmin
+
+		println(dmin, dmax)
+
+		// See derivations.pdf for further reference
+		control = 99 / (math.Pi * dmax * dmax)
+
+		println(control)
 
 		// Add result from distance score model to score
 		for index, e := range *results {
 			if *e.DistanceMiles < 0 {
 				(*results)[index].MatchScore = -1
 			} else {
-				offset_dist = *e.DistanceMiles - dm
-				//fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, 100/(1+offset_dist*offset_dist*math.Pi))
-				(*results)[index].MatchScore = 100 / (1 + offset_dist*offset_dist*math.Pi)
+				offset_dist = (*e.DistanceMiles - dmin)
+				calc = 100 / (1 + control*offset_dist*offset_dist*math.Pi)
+				fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, calc)
+				(*results)[index].MatchScore = calc
 			}
 		}
 	}
@@ -278,7 +291,7 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 				(*results)[index].MatchScore = -1
 			} else {
 				calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
-				//fmt.Printf("Price: %g, Score: %g\n", e, calc)
+				fmt.Printf("Price: %g, Score: %g\n", e, calc)
 				(*results)[index].MatchScore += calc
 			}
 		}

@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"math"
 	"models/models"
+	"slices"
 	"sync"
 )
 
@@ -24,7 +25,7 @@ import (
 // The methodology is to obtain a list of the metric values from each entry and get the sorted position.
 // Then, use the positions to sort the list of search results.
 // For information about scoring, see search.go
-func sort_entry_by(slice *[]models.SearchResult, metric string) error {
+func sort_entry_by(slice *[]models.SearchResult, metric string, descending bool) error {
 	// Values of each metric
 	nums := []float64{}
 
@@ -63,6 +64,10 @@ func sort_entry_by(slice *[]models.SearchResult, metric string) error {
 	//fmt.Printf("nums: %v\n", nums)
 	var positions []int = parallel_merge(&nums)
 
+	if descending {
+		slices.Reverse(positions)
+	}
+
 	// Append the sorted positions into the new slice
 	for _, value := range positions {
 		new_slice = append(new_slice, (*slice)[value])
@@ -70,16 +75,6 @@ func sort_entry_by(slice *[]models.SearchResult, metric string) error {
 
 	// Set the slice to the new sorted slice
 	copy(*slice, new_slice)
-
-	/* Test if pointers are true
-	if metric == "distance" {
-		for _, value := range *slice {
-			fmt.Printf("%v\n", *value.DistanceMiles)
-		}
-	} */
-
-	// Final test print
-	// fmt.Printf("%v\n", *slice)
 
 	return nil
 }
