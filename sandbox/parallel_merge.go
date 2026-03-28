@@ -45,6 +45,9 @@ func sort_entry_by(slice *[]models.SearchResult, metric string, descending bool)
 			if err != nil {
 				fmt.Printf("Error: Price %s cannot be parsed\n", p.Price)
 				nums = append(nums, math.Inf(1))
+			} else if temp_price < 0 {
+				fmt.Printf("Note: Price %g < 0\n", temp_price)
+				nums = append(nums, math.Inf(1))
 			} else {
 				nums = append(nums, temp_price)
 			}
@@ -52,7 +55,11 @@ func sort_entry_by(slice *[]models.SearchResult, metric string, descending bool)
 
 	case "distance":
 		for _, d := range *slice {
-			nums = append(nums, *d.DistanceMiles)
+			if *d.DistanceMiles < 0 {
+				nums = append(nums, math.Inf(1))
+			} else {
+				nums = append(nums, *d.DistanceMiles)
+			}
 		}
 
 	default:

@@ -43,7 +43,7 @@ var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	search("low-cost fast food near me", &my_entries)
+	search("cheapest vegetarian burger near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
