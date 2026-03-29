@@ -10,7 +10,7 @@ var mile5 float64 = 8.7
 
 var my_entries []models.SearchResult = []models.SearchResult{
 	{
-		Price:         "null",
+		Price:         "N/A",
 		Allergens:     []string{"Dairy, Soy"},
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile1,
@@ -24,14 +24,14 @@ var my_entries []models.SearchResult = []models.SearchResult{
 		MatchScore:    0,
 	},
 	{
-		Price:         "5.67",
+		Price:         "n/a",
 		Allergens:     []string{"Fish"},
 		DietaryTags:   []string{"Gluten-Free"},
 		DistanceMiles: &mile3,
 		MatchScore:    0,
 	},
 	{
-		Price:         "null",
+		Price:         "NULL",
 		Allergens:     []string{"Dairy"},
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile4,

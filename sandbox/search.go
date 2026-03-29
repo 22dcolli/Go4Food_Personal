@@ -145,10 +145,12 @@ func dist_stats(slice *[]models.SearchResult) (float64, float64, int) {
 
 // Returns a nonnegative dollar amount
 func parseDollarValue(input string) (float64, error) {
-	if strings.ToLower(input) == "null" {
+
+	input = strings.ToLower(input)
+	if input == "null" || input == "n/a" {
 		return -1, nil
 	}
-	if strings.ToLower(input) == "free" {
+	if input == "free" {
 		return 0, nil
 	}
 

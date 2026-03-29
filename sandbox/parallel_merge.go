@@ -8,8 +8,6 @@
    - https://go.dev/tour/moretypes
 */
 
-// NOTE: To run everything in backend, do "go run *.go" in the terminal at CWD
-
 package main
 
 import (
@@ -68,9 +66,9 @@ func sort_entry_by(slice *[]models.SearchResult, metric string, descending bool)
 
 	// Here, we want to get positions from the list of metric values. We defer to parallel_merge for this
 	new_slice := []models.SearchResult{}
-	//fmt.Printf("nums: %v\n", nums)
 	var positions []int = parallel_merge(&nums)
 
+	// parallel_merge sorts ascending, so we need to reverse the order if descending
 	if descending {
 		slices.Reverse(positions)
 	}
