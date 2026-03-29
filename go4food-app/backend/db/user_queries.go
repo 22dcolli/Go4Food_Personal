@@ -2,9 +2,12 @@ package db
 
 import (
 	"backend/models"
+	searchlogic "backend/search_logic"
 	"database/sql"
 	"fmt"
+	"slices"
 	"strings"
+	"unicode"
 )
 
 // Following functions are for user related database queries
@@ -277,8 +280,31 @@ func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
 
 // Queries the database to search restaurants/menu items for the map/results page
 func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon *float64, allergens []string) ([]models.SearchResult, error) {
-	itemLike := "%" + item + "%"
-	itemLower := strings.ToLower(item)
+
+	// Validates and formats the string for security and easier parsing
+	item = strings.ToValidUTF8(item, "")
+
+	item = strings.Join(strings.FieldsFunc(item, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsSpace(r) || r == '-')
+	}), "")
+
+	item = strings.ToLower(item)
+
+	fmt.Println(item)
+
+	// Get allergens (by profile data or search query)
+	newAllergens, newRestrictions := searchlogic.GetAllergensFromSearch(&item)
+
+	fmt.Printf("string: %v\n", item)
+
+	// Get scoring weights by parsing search terms
+	score_weights, err := searchlogic.GetWeights(&item)
+	if err != nil {
+		fmt.Printf("Failed to get score weights\n")
+		return nil, err
+	}
+
+	fmt.Printf("Score weights: %v\n", score_weights)
 
 	// This formula estimates miles between the user and the restaurant using latitude/longitude.
 	distanceExpr := `
@@ -299,8 +325,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		if allergens[i] == "Pescatarian" ||
 			allergens[i] == "Vegan" ||
 			allergens[i] == "Vegetarian" {
+			newRestrictions = slices.DeleteFunc(newRestrictions, func(a string) bool { return a == allergens[i] })
 			dietaryRestrictions = append(dietaryRestrictions, allergens[i])
 		} else {
+			newAllergens = slices.DeleteFunc(newAllergens, func(a string) bool { return a == allergens[i] })
 			// Check if the allergen is lactose intolerant or gluten free
 			// These should be changed to dairy and gluten, since they should be treated as allergens to exclude from search results
 			if allergens[i] == "LactoseIntolerant" {
@@ -312,6 +340,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 			}
 		}
 	}
+
+	// Add new allergens
+	updatedAllergens = slices.Concat(updatedAllergens, newAllergens)
+
 	// Gets allergens in a format that can be added to the search query
 	allergenFilter := ""
 	if len(updatedAllergens) > 0 {
@@ -342,6 +374,21 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		`, placeholders)
 	}
 
+	// Clean input text
+	item = strings.Join(strings.FieldsFunc(item, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsSpace(r))
+	}), "")
+
+	string_splits := strings.Split(item, " ")
+	string_splits = slices.DeleteFunc(string_splits, func(s string) bool { return s == "" })
+	fmt.Printf("Splits: %v\n", string_splits)
+	item = strings.Join(string_splits, " ")
+
+	fmt.Printf("Final string: %s\n", item)
+
+	itemLike := "%" + item + "%"
+
+	// Perform database query on new item
 	query := fmt.Sprintf(`
 		SELECT
 			r.id,
@@ -398,8 +445,8 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	args := []any{
 		lat, lon, // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
 		lat, lon, lat, // distance expression in SELECT
-		itemLower,          // exact match gets highest score
-		itemLower,          // starts-with match
+		item,               // exact match gets highest score
+		item,               // starts-with match
 		itemLike,           // contains match
 		itemLike,           // WHERE clause for item
 		maxPrice, maxPrice, // optional price filter
@@ -472,6 +519,42 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("SearchRestaurants rows: %v", err)
+	}
+
+	// Check if we found anything
+	if len(results) <= 0 {
+		return nil, fmt.Errorf("Nothing found")
+	}
+
+	// Found results, begin scoring
+	fmt.Printf("Found Results:\n")
+	for i, r := range results {
+		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+	}
+
+	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
+	if score_weights[0] == score_weights[1] {
+		// Sort by
+		err = searchlogic.SetScores(&results, &score_weights)
+		if err != nil {
+			fmt.Printf("Error in setting scores: %v\n", err)
+			return nil, err
+		}
+		searchlogic.SortEntryBy(&results, "score", true)
+	} else if score_weights[1] == 1 {
+		searchlogic.SortEntryBy(&results, "price", false)
+	} else {
+		searchlogic.SortEntryBy(&results, "distance", false)
+	}
+
+	// Display results in terminal (for debugging)
+	fmt.Printf("All done\n\n")
+	fmt.Printf("Searched String: %v\n", item)
+	fmt.Printf("Allergens: %v\n", updatedAllergens)
+	fmt.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
+	fmt.Printf("Filtered Results:\n")
+	for i, r := range results {
+		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
 	}
 
 	return results, nil
