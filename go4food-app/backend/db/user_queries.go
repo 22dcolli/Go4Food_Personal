@@ -5,6 +5,7 @@ import (
 	searchlogic "backend/search_logic"
 	"database/sql"
 	"fmt"
+	"log"
 	"slices"
 	"strings"
 	"unicode"
@@ -381,10 +382,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	string_splits := strings.Split(item, " ")
 	string_splits = slices.DeleteFunc(string_splits, func(s string) bool { return s == "" })
-	fmt.Printf("Splits: %v\n", string_splits)
+	log.Printf("Splits: %v\n", string_splits)
 	item = strings.Join(string_splits, " ")
 
-	fmt.Printf("Final string: %s\n", item)
+	log.Printf("Final string: %s\n", item)
 
 	itemLike := "%" + item + "%"
 
@@ -416,12 +417,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 				WHEN ? IS NOT NULL AND ? IS NOT NULL THEN %s
 				ELSE NULL
 			END AS distance_miles,
-			CASE
-				WHEN LOWER(mi.item_name) = ? THEN 100
-				WHEN LOWER(mi.item_name) LIKE CONCAT(?, '%%') THEN 80
-				WHEN LOWER(mi.item_name) LIKE ? THEN 60
-				ELSE 40
-			END AS match_score
+			0 AS match_score
 		FROM Restaurants r
 		JOIN Menu_Items mi ON r.id = mi.restaurant_id
 		WHERE LOWER(mi.item_name) LIKE LOWER(?)
@@ -445,9 +441,6 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	args := []any{
 		lat, lon, // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
 		lat, lon, lat, // distance expression in SELECT
-		item,               // exact match gets highest score
-		item,               // starts-with match
-		itemLike,           // contains match
 		itemLike,           // WHERE clause for item
 		maxPrice, maxPrice, // optional price filter
 		lat, lon, // check if user location exists
@@ -527,9 +520,9 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	}
 
 	// Found results, begin scoring
-	fmt.Printf("Found Results:\n")
+	log.Printf("Found Results:\n")
 	for i, r := range results {
-		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+		log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
 	}
 
 	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
@@ -548,13 +541,13 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	}
 
 	// Display results in terminal (for debugging)
-	fmt.Printf("All done\n\n")
-	fmt.Printf("Searched String: %v\n", item)
-	fmt.Printf("Allergens: %v\n", updatedAllergens)
-	fmt.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
-	fmt.Printf("Filtered Results:\n")
+	log.Printf("All done\n\n")
+	log.Printf("Searched String: %v\n", item)
+	log.Printf("Allergens: %v\n", updatedAllergens)
+	log.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
+	log.Printf("Filtered Results:\n")
 	for i, r := range results {
-		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+		log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
 	}
 
 	return results, nil
