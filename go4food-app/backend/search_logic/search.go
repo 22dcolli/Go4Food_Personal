@@ -62,7 +62,7 @@ func DistStats(slice *[]models.SearchResult) (float64, float64, int) {
 func ParseDollarValue(input string) (float64, error) {
 
 	input = strings.ToLower(input)
-	if input == "null" || input == "n/a" {
+	if input == "null" || input == "n/a" || input == "" {
 		return -1, nil
 	}
 	if input == "free" {
@@ -83,6 +83,10 @@ func ParseDollarValue(input string) (float64, error) {
 		}
 		return true
 	}), "")
+
+	if input == "" {
+		return -1, nil
+	}
 
 	return strconv.ParseFloat(input, 64)
 }

@@ -19,8 +19,10 @@ type Number interface {
 }
 
 var MAX_REF = y_value(1.0)
-var QRT_REF = y_value(0.75)
+var TRD_QRT_REF = y_value(0.75)
 var MED_REF = y_value(0.5)
+var FST_QRT_REF = y_value(0.25)
+var MIN_REF = y_value(0)
 
 func y_value[N Number](n N) float64 {
 	return math.Log(1/float64(n) - (1 - math.Pow(1/float64(2), 7)))
@@ -94,8 +96,8 @@ func GetCoefs[N Number](nums []N, positivedir bool) ([parameters]float64, error)
 		coefs[0] = (MAX_REF - MED_REF) / denominator
 		coefs[1] = MAX_REF - coefs[0]*n1_qua
 	} else {
-		coefs[0] = (QRT_REF - MED_REF) / denominator
-		coefs[1] = QRT_REF - coefs[0]*n1_qua
+		coefs[0] = (TRD_QRT_REF - MED_REF) / denominator
+		coefs[1] = FST_QRT_REF - coefs[0]*n1_qua
 	}
 
 	return coefs, nil
