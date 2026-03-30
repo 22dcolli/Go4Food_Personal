@@ -2,7 +2,7 @@ package main
 
 import "models/models"
 
-var mile1 float64 = -1
+var mile1 float64 = 0.5
 var mile2 float64 = 0.8
 var mile3 float64 = -0.67
 var mile4 float64 = 2.3
@@ -10,14 +10,14 @@ var mile5 float64 = 8.7
 
 var my_entries []models.SearchResult = []models.SearchResult{
 	{
-		Price:         "8",
+		Price:         "7",
 		Allergens:     []string{"Dairy, Soy"},
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile1,
 		MatchScore:    0,
 	},
 	{
-		Price:         "8",
+		Price:         "7",
 		Allergens:     []string{"Dairy, Soy"},
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile2,
@@ -44,8 +44,7 @@ var my_entries []models.SearchResult = []models.SearchResult{
 		DistanceMiles: &mile5,
 		MatchScore:    0,
 	},
-
-	{
+	/*{
 		Price:         "8$",
 		Allergens:     []string{""},
 		DietaryTags:   []string{""},
@@ -54,10 +53,10 @@ var my_entries []models.SearchResult = []models.SearchResult{
 	},
 
 	{
-		Price:         "1",
+		Price:         "8",
 		Allergens:     []string{""},
 		DietaryTags:   []string{""},
 		DistanceMiles: &mile5,
 		MatchScore:    0,
-	},
+	},*/
 }

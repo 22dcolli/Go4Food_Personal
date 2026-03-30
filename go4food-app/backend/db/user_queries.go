@@ -432,10 +432,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		  )
 		  %s
 		  %s
-		ORDER BY match_score DESC,
-		         distance_miles IS NULL,
-		         distance_miles ASC,
-		         r.name ASC
+		ORDER BY r.name ASC
 	`, distanceExpr, distanceExpr, allergenFilter, dietaryFilter)
 
 	args := []any{

@@ -43,7 +43,13 @@ var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	search("cheapest vegetarian burger near me", &my_entries)
+	set_scores(&my_entries, &[2]int8{1, 1})
+	sort_entry_by(&my_entries, "score", true)
+
+	fmt.Printf("Results:\n")
+	for i, r := range my_entries {
+		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+	}
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -102,6 +108,9 @@ func search(input_text string, results *[]models.SearchResult) error {
 			fmt.Printf("Error in setting scores: %v\n", err)
 			return err
 		}
+	}
+
+	if score_weights[0] == score_weights[1] {
 		sort_entry_by(results, "score", true)
 	} else if score_weights[1] == 1 {
 		sort_entry_by(results, "price", false)
@@ -246,11 +255,13 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 		if dmax != 0 {
 			// See derivations.pdf for further reference
 			control = 99 / (math.Pi * dmax * dmax)
+			var bad_dist_ctr int = 0
 
 			// Add result from distance score model to score
 			for index, e := range *results {
 				if *e.DistanceMiles < 0 {
-					(*results)[index].MatchScore = -1
+					bad_dist_ctr++
+					(*results)[index].MatchScore = 0
 				} else {
 					offset_dist = (*e.DistanceMiles - dmin)
 					calc = 100 / (1 + control*offset_dist*offset_dist*math.Pi)
@@ -258,12 +269,17 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 					(*results)[index].MatchScore = calc
 				}
 			}
+
+			if bad_dist_ctr == len(*results) {
+				fmt.Printf("No valid distances found; cannot sort by distance")
+				weights[0] = 0
+			}
 		} else {
 			// Only one reference point found; no need to find model
 			(*results)[dpos].MatchScore += 100
 			for index, e := range *results {
 				if *e.DistanceMiles < 0 {
-					(*results)[index].MatchScore = -1
+					(*results)[index].MatchScore = 0
 				}
 			}
 		}
@@ -287,11 +303,9 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 				model_prices = append(model_prices, -1)
 			} else {
 				model_prices = append(model_prices, price)
-				if price >= 0 && (*results)[index].MatchScore >= 0 {
+				if price >= 0 {
 					result_pos = append(result_pos, index)
 					result_prices = append(result_prices, price)
-				} else {
-					(*results)[index].MatchScore = -1
 				}
 			}
 		}
@@ -301,13 +315,15 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 		// Sort by price ascending or price descending depending on weight > 0, weight < 0
 		if len(result_prices) > 2 {
 			result_pos = nil
-			if (*weights)[1] > 0 {
-				price_coefs, err = get_coefs(model_prices, true)
-			} else {
-				price_coefs, err = get_coefs(model_prices, false)
-			}
+			price_coefs, err = get_coefs(model_prices)
 			if err != nil {
 				return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
+			}
+
+			if price_coefs[0] == 0 && price_coefs[1] == 0 {
+				weights[1] = 0
+				fmt.Println("Warning: all prices equal")
+				return nil
 			}
 
 			//fmt.Printf("Price coefficients: %v\n", price_coefs)
@@ -316,15 +332,11 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 			// Now add scores for each price
 			var calc float64
 			for index, e := range result_prices {
-				if e == -1 || (*results)[index].MatchScore == -1 {
-					// Error happened, set score to 0
-					(*results)[index].MatchScore = -1
-				} else {
-					calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
-					fmt.Printf("Price: %g, Score: %g\n", e, calc)
-					(*results)[index].MatchScore += calc
-				}
+				calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
+				fmt.Printf("Price: %g, Score: %g\n", e, calc)
+				(*results)[index].MatchScore += calc
 			}
+
 		} else if len(result_prices) == 2 {
 			// Only two non-null prices found
 			if result_prices[0] > result_prices[1] {
@@ -332,10 +344,12 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 			} else {
 				(*results)[result_pos[0]].MatchScore += 100.0
 			}
-			fmt.Println("Warning: no prices found")
 		} else if len(result_prices) == 1 {
 			// Only one non-null price found
 			(*results)[result_pos[0]].MatchScore += 100.0
+		} else {
+			weights[1] = 0
+			fmt.Println("Warning: no prices found")
 		}
 	}
 
