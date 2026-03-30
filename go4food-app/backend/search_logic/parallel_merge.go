@@ -27,6 +27,11 @@ func SortEntryBy(slice *[]models.SearchResult, metric string, descending bool) e
 	// Values of each metric
 	nums := []float64{}
 
+	// Base - 1 or less entries
+	if len(*slice) <= 1 {
+		return nil
+	}
+
 	// Append selected metric value of each entry to nums
 	switch metric {
 	case "score":
@@ -41,10 +46,8 @@ func SortEntryBy(slice *[]models.SearchResult, metric string, descending bool) e
 		for _, p := range *slice {
 			temp_price, err = ParseDollarValue(p.Price)
 			if err != nil {
-				fmt.Printf("Error: Price %s cannot be parsed\n", p.Price)
 				nums = append(nums, math.Inf(1))
 			} else if temp_price < 0 {
-				fmt.Printf("Note: Price %g < 0\n", temp_price)
 				nums = append(nums, math.Inf(1))
 			} else {
 				nums = append(nums, temp_price)
@@ -94,50 +97,45 @@ func parallel_merge(slice *[]float64) []int {
 	for index := range *slice {
 		positions = append(positions, index)
 	}
-	//fmt.Printf("%v\n", positions)
 
 	pos, step, r := uint8(0), uint8(2), uint8(0)
 	var countdown sync.WaitGroup
 	var paramutex sync.Mutex
 	for step < slicelen {
-		pos = 0
-		//println(slicelen / step)
-		for range slicelen / step {
-			// Start threads Here (tmerge calls)
-			countdown.Add(1)
-			go func() {
-				paramutex.Lock()
-				r = pos + step - 1
-				var store_l, store_r uint8 = pos, r
-				pos += step
-				paramutex.Unlock()
-				//println("new params: ", store_l, (store_l+store_r)/2, store_r)
-				defer countdown.Done()
-				tmerge(slice, &positions, store_l, (store_l+store_r)/2, store_r)
-			}()
-		}
-		// Also start one below (cut off by stringlen)
-		// fmt.Printf("interval: %d, step/2 val: %d\n", slicelen-1-pos, step/2)
+		if step > 0 {
+			pos = 0
+			for range slicelen / step {
+				// Start threads Here (tmerge calls)
+				countdown.Add(1)
+				go func() {
+					paramutex.Lock()
+					r = pos + step - 1
+					var store_l, store_r uint8 = pos, r
+					pos += step
+					paramutex.Unlock()
+					defer countdown.Done()
+					tmerge(slice, &positions, store_l, (store_l+store_r)/2, store_r)
+				}()
+			}
 
-		countdown.Wait()
-		// println("a: ", step/2, " b: ", slicelen-1-pos)
+			countdown.Wait()
+		}
+
+		// Also start one below (cut off by stringlen)
 		if step/2 <= slicelen-1-pos {
 			tmerge(slice, &positions, pos, pos+step/2-1, slicelen-1)
 		}
 
-		// fmt.Printf("slice after step %d: %v\n", step, *slice)
 		step *= 2
 	}
 	// Once all threads finish, complete final pass through in one go
 	tmerge(slice, &positions, 0, step/2-1, slicelen-1)
-	//fmt.Printf("slice: %v\n", *slice)
 
 	return positions
 }
 
 // Reused from merge.go; recursive cases aren't used
 func tmerge(slice *[]float64, positions *[]int, left uint8, center uint8, right uint8) {
-	//fmt.Printf("Left: %d, middle: %d, right: %d\n", left, center, right)
 	var length uint8 = (right - left + 1)
 
 	// Trivial cases
@@ -148,7 +146,6 @@ func tmerge(slice *[]float64, positions *[]int, left uint8, center uint8, right 
 			(*slice)[left], (*slice)[right] = (*slice)[right], (*slice)[left]
 			(*positions)[left], (*positions)[right] = (*positions)[right], (*positions)[left]
 		}
-		//fmt.Printf("New list: %v\n", (*slice))
 		return
 	}
 
@@ -168,13 +165,11 @@ func tmerge(slice *[]float64, positions *[]int, left uint8, center uint8, right 
 			newpos = append(newpos, (*positions)[rightIter])
 			rightIter++
 		}
-		//fmt.Printf("newlist: %v\n", newlist)
 	}
 	for rightIter <= right {
 		newlist = append(newlist, (*slice)[rightIter])
 		newpos = append(newpos, (*positions)[rightIter])
 		rightIter++
-		//fmt.Printf("newlist: %v\n", newlist)
 	}
 
 	// Set piece of list as new list
@@ -182,6 +177,4 @@ func tmerge(slice *[]float64, positions *[]int, left uint8, center uint8, right 
 		(*slice)[left+i] = newlist[i]
 		(*positions)[left+i] = newpos[i]
 	}
-	//fmt.Printf("slice: %v\n", (*slice))
-	//fmt.Printf("positions: %v\n", (*positions))
 }

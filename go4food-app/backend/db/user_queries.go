@@ -11,6 +11,12 @@ import (
 	"unicode"
 )
 
+// DEBUG
+// To which degree you wish the output to be printed
+// 0 or less - no debug logging whatsoever
+// 1
+const DEBUG_STRENGTH = 0
+
 // Following functions are for user related database queries
 
 // Queries the database to create a user with the information in request with selected db connection
@@ -291,12 +297,8 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	item = strings.ToLower(item)
 
-	fmt.Println(item)
-
 	// Get allergens (by profile data or search query)
 	newAllergens, newRestrictions := searchlogic.GetAllergensFromSearch(&item)
-
-	fmt.Printf("string: %v\n", item)
 
 	// Get scoring weights by parsing search terms
 	score_weights, err := searchlogic.GetWeights(&item)
@@ -304,8 +306,6 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		fmt.Printf("Failed to get score weights\n")
 		return nil, err
 	}
-
-	fmt.Printf("Score weights: %v\n", score_weights)
 
 	// This formula estimates miles between the user and the restaurant using latitude/longitude.
 	distanceExpr := `
@@ -382,10 +382,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	string_splits := strings.Split(item, " ")
 	string_splits = slices.DeleteFunc(string_splits, func(s string) bool { return s == "" })
-	log.Printf("Splits: %v\n", string_splits)
+	//log.Printf("Splits: %v\n", string_splits)
 	item = strings.Join(string_splits, " ")
 
-	log.Printf("Final string: %s\n", item)
+	//log.Printf("Final string: %s\n", item)
 
 	itemLike := "%" + item + "%"
 
@@ -516,12 +516,6 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		return nil, fmt.Errorf("Nothing found")
 	}
 
-	// Found results, begin scoring
-	log.Printf("Found Results:\n")
-	for i, r := range results {
-		log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
-	}
-
 	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
 	if score_weights[0] == score_weights[1] {
 		// Sort by
@@ -530,6 +524,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 			fmt.Printf("Error in setting scores: %v\n", err)
 			return nil, err
 		}
+	}
+
+	// Score weights may have changed; reassess if score sorting is desired
+	if score_weights[0] == score_weights[1] {
 		searchlogic.SortEntryBy(&results, "score", true)
 	} else if score_weights[1] == 1 {
 		searchlogic.SortEntryBy(&results, "price", false)
@@ -538,13 +536,17 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	}
 
 	// Display results in terminal (for debugging)
-	log.Printf("All done\n\n")
-	log.Printf("Searched String: %v\n", item)
-	log.Printf("Allergens: %v\n", updatedAllergens)
-	log.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
-	log.Printf("Filtered Results:\n")
-	for i, r := range results {
-		log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+	if DEBUG_STRENGTH > 0 {
+		log.Printf("All done\n\n")
+		log.Printf("Searched String: %v\n", item)
+		log.Printf("Allergens: %v\n", updatedAllergens)
+		log.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
+	}
+	if DEBUG_STRENGTH > 1 {
+		log.Printf("Filtered Results:\n")
+		for i, r := range results {
+			log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+		}
 	}
 
 	return results, nil

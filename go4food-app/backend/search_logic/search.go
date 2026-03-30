@@ -166,24 +166,29 @@ func SetScores(results *[]models.SearchResult, weights *[parameters]int8) error 
 		if dmax != 0 {
 			// See derivations.pdf for further reference
 			control = 99 / (math.Pi * dmax * dmax)
+			var bad_dist_ctr int = 0
 
 			// Add result from distance score model to score
 			for index, e := range *results {
 				if *e.DistanceMiles < 0 {
-					(*results)[index].MatchScore = -1
+					bad_dist_ctr++
+					(*results)[index].MatchScore = 0
 				} else {
 					offset_dist = (*e.DistanceMiles - dmin)
 					calc = 100 / (1 + control*offset_dist*offset_dist*math.Pi)
-					fmt.Printf("Distance: %g, Score: %g\n", *e.DistanceMiles, calc)
 					(*results)[index].MatchScore = calc
 				}
+			}
+
+			if bad_dist_ctr == len(*results) {
+				weights[0] = 0
 			}
 		} else {
 			// Only one reference point found; no need to find model
 			(*results)[dpos].MatchScore += 100
 			for index, e := range *results {
 				if *e.DistanceMiles < 0 {
-					(*results)[index].MatchScore = -1
+					(*results)[index].MatchScore = 0
 				}
 			}
 		}
@@ -196,55 +201,47 @@ func SetScores(results *[]models.SearchResult, weights *[parameters]int8) error 
 		model_prices := []float64{}
 		result_prices := []float64{}
 		result_pos := []int{}
-		price_coefs := [2]float64{0, 0}
 
 		// Prepare price coefficients for scoring prices
 		for index, e := range *results {
-			//println(e.Price)
 			price, err = ParseDollarValue(e.Price)
 			if err != nil {
-				fmt.Printf("search: Failed to parse price for MenuItemID %v\n", e.MenuItemID)
 				model_prices = append(model_prices, -1)
 			} else {
 				model_prices = append(model_prices, price)
-				if price >= 0 && (*results)[index].MatchScore >= 0 {
+				if price >= 0 {
 					result_pos = append(result_pos, index)
 					result_prices = append(result_prices, price)
-				} else {
-					(*results)[index].MatchScore = -1
 				}
 			}
 		}
-		fmt.Printf("Model Prices: %v\n", model_prices)
-		fmt.Printf("Result Prices: %v\n", result_prices)
 
 		// Sort by price ascending or price descending depending on weight > 0, weight < 0
 		if len(result_prices) > 2 {
-			result_pos = nil
-			if (*weights)[1] > 0 {
-				price_coefs, err = GetCoefs(model_prices, true)
-			} else {
-				price_coefs, err = GetCoefs(model_prices, false)
-			}
+			price_coefs := [2]float64{0, 0}
+			price_coefs, err = GetCoefs(model_prices)
+
+			model_prices = nil // We're done with this
+
 			if err != nil {
 				return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
 			}
 
-			//fmt.Printf("Price coefficients: %v\n", price_coefs)
-			model_prices = nil // We're done with this
+			// Check if price model is a straight line (all the entries would be scored 50 -> extra calculations)
+			if price_coefs[0] == 0 && price_coefs[1] == 0 {
+				weights[1] = 0
+				return nil
+			}
 
 			// Now add scores for each price
 			var calc float64
 			for index, e := range result_prices {
-				if e == -1 || (*results)[index].MatchScore == -1 {
-					// Error happened, set score to 0
-					(*results)[index].MatchScore = -1
-				} else {
+				if e >= 0 {
 					calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
-					fmt.Printf("Price: %g, Score: %g\n", e, calc)
-					(*results)[index].MatchScore += calc
+					(*results)[result_pos[index]].MatchScore += calc
 				}
 			}
+
 		} else if len(result_prices) == 2 {
 			// Only two non-null prices found
 			if result_prices[0] > result_prices[1] {
@@ -252,17 +249,14 @@ func SetScores(results *[]models.SearchResult, weights *[parameters]int8) error 
 			} else {
 				(*results)[result_pos[0]].MatchScore += 100.0
 			}
-			fmt.Println("Warning: no prices found")
 		} else if len(result_prices) == 1 {
 			// Only one non-null price found
 			(*results)[result_pos[0]].MatchScore += 100.0
+		} else {
+			weights[1] = 0
 		}
 	}
 
-	/*fmt.Println("Final scores for search results")
-	for index, e := range *results {
-		fmt.Printf("Index: %d, Distance: %g, Price: %s, Score: %g\n", index, *e.DistanceMiles, e.Price, e.MatchScore)
-	} */
 	return nil
 }
 
@@ -283,7 +277,6 @@ func GetWeights(input_text *string) ([parameters]int8, error) {
 	// If nothing found, set default to distance
 	// Only have one other parameter to check
 	if scores[1] == 0 {
-		fmt.Println("Price not indicated, resorting to distance default")
 		scores[0] = 1
 	}
 	return scores, nil
@@ -322,10 +315,8 @@ func MatchIndicate(indicators *[parameters]int8, input_text *string, index int, 
 
 	to_remove := re.FindAllString(*input_text, -1)
 	if len(to_remove) > 0 {
-		//fmt.Printf("found: %v\n", to_remove)
 		indicators[index] = 1
 		for _, val := range to_remove {
-			//fmt.Println(val)
 			*input_text = strings.ReplaceAll(*input_text, val, "")
 		}
 	}
