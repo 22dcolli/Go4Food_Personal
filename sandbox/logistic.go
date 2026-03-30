@@ -129,8 +129,8 @@ func get_coefs[N Number](nums []N) ([parameters]float64, error) {
 	// Remember, nums is sorted at this point
 	var n1 float64 = float64(nums[n1_index])
 
-	fmt.Printf("Quartile index: %v, median index: %v\n", n1_index, n2_index)
-	fmt.Printf("Quartile value: %v, median value: %v\n", n1, n2)
+	//fmt.Printf("Quartile index: %v, median index: %v\n", n1_index, n2_index)
+	//fmt.Printf("Quartile value: %v, median value: %v\n", n1, n2)
 
 	// Obtain coefficients of dataset based on 0-100 logistic scoring
 	coefs[0] = (N1_REF - N2_REF) / (n1 - n2)

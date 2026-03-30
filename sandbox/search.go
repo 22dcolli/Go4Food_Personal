@@ -43,13 +43,7 @@ var restrictions []string
 
 // Main function not necessary; only for testing
 func main() {
-	set_scores(&my_entries, &[2]int8{1, 1})
-	sort_entry_by(&my_entries, "score", true)
-
-	fmt.Printf("Results:\n")
-	for i, r := range my_entries {
-		fmt.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
-	}
+	search("cheapest vegetarian burger near me", &my_entries)
 }
 
 // Obtains a sorted list of entries based on what the user searches for
@@ -292,7 +286,6 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 		model_prices := []float64{}
 		result_prices := []float64{}
 		result_pos := []int{}
-		price_coefs := [2]float64{0, 0}
 
 		// Prepare price coefficients for scoring prices
 		for index, e := range *results {
@@ -309,32 +302,37 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 				}
 			}
 		}
-		fmt.Printf("Model Prices: %v\n", model_prices)
-		fmt.Printf("Result Prices: %v\n", result_prices)
+		//fmt.Printf("Model Prices: %v\n", model_prices)
+		//fmt.Printf("Result Prices: %v\n", result_prices)
+		//fmt.Printf("Result Pos: %v\n", result_pos)
 
 		// Sort by price ascending or price descending depending on weight > 0, weight < 0
 		if len(result_prices) > 2 {
-			result_pos = nil
+			price_coefs := [2]float64{0, 0}
 			price_coefs, err = get_coefs(model_prices)
+
+			//fmt.Printf("Price coefficients: %v\n", price_coefs)
+			model_prices = nil // We're done with this
+
 			if err != nil {
 				return fmt.Errorf("Error encountered in obtaining price coefficients: %v", err)
 			}
 
+			// Check if price model is a straight line (all the entries would be scored 50 -> extra calculations)
 			if price_coefs[0] == 0 && price_coefs[1] == 0 {
 				weights[1] = 0
 				fmt.Println("Warning: all prices equal")
 				return nil
 			}
 
-			//fmt.Printf("Price coefficients: %v\n", price_coefs)
-			model_prices = nil // We're done with this
-
 			// Now add scores for each price
 			var calc float64
 			for index, e := range result_prices {
-				calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
-				fmt.Printf("Price: %g, Score: %g\n", e, calc)
-				(*results)[index].MatchScore += calc
+				if e >= 0 {
+					calc = 100 / (1 + math.Exp(-price_coefs[0]*e-price_coefs[1]))
+					fmt.Printf("Price: %g, Score: %g\n", e, calc)
+					(*results)[result_pos[index]].MatchScore += calc
+				}
 			}
 
 		} else if len(result_prices) == 2 {
@@ -353,10 +351,6 @@ func set_scores(results *[]models.SearchResult, weights *[parameters]int8) error
 		}
 	}
 
-	/*fmt.Println("Final scores for search results")
-	for index, e := range *results {
-		fmt.Printf("Index: %d, Distance: %g, Price: %s, Score: %g\n", index, *e.DistanceMiles, e.Price, e.MatchScore)
-	} */
 	return nil
 }
 
