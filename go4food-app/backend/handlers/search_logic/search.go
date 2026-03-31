@@ -114,9 +114,6 @@ func GetAllergensFromSearch(input_text *string) ([]string, []string) {
 	AppendAllergens(&alist, input_text, `react(?:ion|s)\s+(?:to|from)\s+((tree\s+nut(?:s|))|\S+)`, 1)
 	AppendAllergens(&alist, input_text, `((tree\s+nut(?:s|))|\S+)[-\s]+free`, 1)
 
-	fmt.Printf("Allergens: %v\n", alist)
-	fmt.Printf("Dietary Restrictions: %v\n", dlist)
-
 	return alist, dlist
 }
 

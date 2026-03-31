@@ -1,8 +1,9 @@
 package db
 
 import (
+	searchlogic "backend/handlers/search_logic"
 	"backend/models"
-	searchlogic "backend/search_logic"
+	"cmp"
 	"database/sql"
 	"fmt"
 	"log"
@@ -344,6 +345,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	// Add new allergens
 	updatedAllergens = slices.Concat(updatedAllergens, newAllergens)
+	dietaryRestrictions = slices.Concat(dietaryRestrictions, newRestrictions)
 
 	// Gets allergens in a format that can be added to the search query
 	allergenFilter := ""
@@ -502,6 +504,9 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		if distance.Valid {
 			d := distance.Float64
 			result.DistanceMiles = &d
+		} else {
+			missing := -1.0
+			result.DistanceMiles = &missing
 		}
 
 		results = append(results, result)
@@ -513,7 +518,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	// Check if we found anything
 	if len(results) <= 0 {
-		return nil, fmt.Errorf("Nothing found")
+		return []models.SearchResult{}, nil
 	}
 
 	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
@@ -527,12 +532,34 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 	}
 
 	// Score weights may have changed; reassess if score sorting is desired
+	// https://www.reddit.com/r/golang/comments/1fnyydy/anyone_knows_how_can_go_sort_struct_by_multiple/
 	if score_weights[0] == score_weights[1] {
-		searchlogic.SortEntryBy(&results, "score", true)
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			return -cmp.Compare(a.MatchScore, b.MatchScore)
+		})
 	} else if score_weights[1] == 1 {
-		searchlogic.SortEntryBy(&results, "price", false)
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			var a_price, b_price float64
+			a_price, err = searchlogic.ParseDollarValue(a.Price)
+			if err != nil {
+				return 1
+			}
+			b_price, err = searchlogic.ParseDollarValue(b.Price)
+			if err != nil {
+				return -1
+			}
+			return -cmp.Compare(a_price, b_price)
+		})
 	} else {
-		searchlogic.SortEntryBy(&results, "distance", false)
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			if *a.DistanceMiles < 0 {
+				return 1
+			}
+			if *b.DistanceMiles < 0 {
+				return -1
+			}
+			return -cmp.Compare(*a.DistanceMiles, *b.DistanceMiles)
+		})
 	}
 
 	// Display results in terminal (for debugging)
