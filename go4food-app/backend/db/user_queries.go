@@ -541,14 +541,14 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
 			var a_price, b_price float64
 			a_price, err = searchlogic.ParseDollarValue(a.Price)
-			if err != nil {
+			if a_price < 0 || err != nil {
 				return 1
 			}
 			b_price, err = searchlogic.ParseDollarValue(b.Price)
-			if err != nil {
+			if b_price < 0 || err != nil {
 				return -1
 			}
-			return -cmp.Compare(a_price, b_price)
+			return cmp.Compare(a_price, b_price)
 		})
 	} else {
 		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
@@ -558,7 +558,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 			if *b.DistanceMiles < 0 {
 				return -1
 			}
-			return -cmp.Compare(*a.DistanceMiles, *b.DistanceMiles)
+			return cmp.Compare(*a.DistanceMiles, *b.DistanceMiles)
 		})
 	}
 
