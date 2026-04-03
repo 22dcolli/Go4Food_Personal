@@ -1,11 +1,22 @@
 package db
 
 import (
+	searchlogic "backend/handlers/search_logic"
 	"backend/models"
+	"cmp"
 	"database/sql"
 	"fmt"
+	"log"
+	"slices"
 	"strings"
+	"unicode"
 )
+
+// DEBUG
+// To which degree you wish the output to be printed
+// 0 or less - no debug logging whatsoever
+// 1
+const DEBUG_STRENGTH = 0
 
 // Following functions are for user related database queries
 
@@ -277,8 +288,25 @@ func GetRestaurantByID(db *sql.DB, id int64) (*models.Restaurant, error) {
 
 // Queries the database to search restaurants/menu items for the map/results page
 func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon *float64, allergens []string) ([]models.SearchResult, error) {
-	itemLike := "%" + item + "%"
-	itemLower := strings.ToLower(item)
+
+	// Validates and formats the string for security and easier parsing
+	item = strings.ToValidUTF8(item, "")
+
+	item = strings.Join(strings.FieldsFunc(item, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsSpace(r) || r == '-')
+	}), "")
+
+	item = strings.ToLower(item)
+
+	// Get allergens (by profile data or search query)
+	newAllergens, newRestrictions := searchlogic.GetAllergensFromSearch(&item)
+
+	// Get scoring weights by parsing search terms
+	score_weights, err := searchlogic.GetWeights(&item)
+	if err != nil {
+		fmt.Printf("Failed to get score weights\n")
+		return nil, err
+	}
 
 	// This formula estimates miles between the user and the restaurant using latitude/longitude.
 	distanceExpr := `
@@ -299,8 +327,10 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		if allergens[i] == "Pescatarian" ||
 			allergens[i] == "Vegan" ||
 			allergens[i] == "Vegetarian" {
+			newRestrictions = slices.DeleteFunc(newRestrictions, func(a string) bool { return a == allergens[i] })
 			dietaryRestrictions = append(dietaryRestrictions, allergens[i])
 		} else {
+			newAllergens = slices.DeleteFunc(newAllergens, func(a string) bool { return a == allergens[i] })
 			// Check if the allergen is lactose intolerant or gluten free
 			// These should be changed to dairy and gluten, since they should be treated as allergens to exclude from search results
 			if allergens[i] == "LactoseIntolerant" {
@@ -312,6 +342,11 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 			}
 		}
 	}
+
+	// Add new allergens
+	updatedAllergens = slices.Concat(updatedAllergens, newAllergens)
+	dietaryRestrictions = slices.Concat(dietaryRestrictions, newRestrictions)
+
 	// Gets allergens in a format that can be added to the search query
 	allergenFilter := ""
 	if len(updatedAllergens) > 0 {
@@ -342,6 +377,21 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		`, placeholders)
 	}
 
+	// Clean input text
+	item = strings.Join(strings.FieldsFunc(item, func(r rune) bool {
+		return !(unicode.IsLetter(r) || unicode.IsSpace(r))
+	}), "")
+
+	string_splits := strings.Split(item, " ")
+	string_splits = slices.DeleteFunc(string_splits, func(s string) bool { return s == "" })
+	//log.Printf("Splits: %v\n", string_splits)
+	item = strings.Join(string_splits, " ")
+
+	//log.Printf("Final string: %s\n", item)
+
+	itemLike := "%" + item + "%"
+
+	// Perform database query on new item
 	query := fmt.Sprintf(`
 		SELECT
 			r.id,
@@ -369,12 +419,7 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 				WHEN ? IS NOT NULL AND ? IS NOT NULL THEN %s
 				ELSE NULL
 			END AS distance_miles,
-			CASE
-				WHEN LOWER(mi.item_name) = ? THEN 100
-				WHEN LOWER(mi.item_name) LIKE CONCAT(?, '%%') THEN 80
-				WHEN LOWER(mi.item_name) LIKE ? THEN 60
-				ELSE 40
-			END AS match_score
+			0 AS match_score
 		FROM Restaurants r
 		JOIN Menu_Items mi ON r.id = mi.restaurant_id
 		WHERE LOWER(mi.item_name) LIKE LOWER(?)
@@ -389,18 +434,12 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		  )
 		  %s
 		  %s
-		ORDER BY match_score DESC,
-		         distance_miles IS NULL,
-		         distance_miles ASC,
-		         r.name ASC
+		ORDER BY r.name ASC
 	`, distanceExpr, distanceExpr, allergenFilter, dietaryFilter)
 
 	args := []any{
 		lat, lon, // CASE WHEN ? IS NOT NULL AND ? IS NOT NULL
 		lat, lon, lat, // distance expression in SELECT
-		itemLower,          // exact match gets highest score
-		itemLower,          // starts-with match
-		itemLike,           // contains match
 		itemLike,           // WHERE clause for item
 		maxPrice, maxPrice, // optional price filter
 		lat, lon, // check if user location exists
@@ -465,6 +504,9 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 		if distance.Valid {
 			d := distance.Float64
 			result.DistanceMiles = &d
+		} else {
+			missing := -1.0
+			result.DistanceMiles = &missing
 		}
 
 		results = append(results, result)
@@ -472,6 +514,66 @@ func SearchRestaurants(db *sql.DB, item string, maxDistance, maxPrice, lat, lon 
 
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("SearchRestaurants rows: %v", err)
+	}
+
+	// Check if we found anything
+	if len(results) <= 0 {
+		return []models.SearchResult{}, nil
+	}
+
+	// Since default is distance = 1 if nothing was indicated, both weights are one when score_weights[0] == score_weights[1]
+	if score_weights[0] == score_weights[1] {
+		// Sort by
+		err = searchlogic.SetScores(&results, &score_weights)
+		if err != nil {
+			fmt.Printf("Error in setting scores: %v\n", err)
+			return nil, err
+		}
+	}
+
+	// Score weights may have changed; reassess if score sorting is desired
+	// https://www.reddit.com/r/golang/comments/1fnyydy/anyone_knows_how_can_go_sort_struct_by_multiple/
+	if score_weights[0] == score_weights[1] {
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			return -cmp.Compare(a.MatchScore, b.MatchScore)
+		})
+	} else if score_weights[1] == 1 {
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			var a_price, b_price float64
+			a_price, err = searchlogic.ParseDollarValue(a.Price)
+			if a_price < 0 || err != nil {
+				return 1
+			}
+			b_price, err = searchlogic.ParseDollarValue(b.Price)
+			if b_price < 0 || err != nil {
+				return -1
+			}
+			return cmp.Compare(a_price, b_price)
+		})
+	} else {
+		slices.SortStableFunc(results, func(a, b models.SearchResult) int {
+			if *a.DistanceMiles < 0 {
+				return 1
+			}
+			if *b.DistanceMiles < 0 {
+				return -1
+			}
+			return cmp.Compare(*a.DistanceMiles, *b.DistanceMiles)
+		})
+	}
+
+	// Display results in terminal (for debugging)
+	if DEBUG_STRENGTH > 0 {
+		log.Printf("All done\n\n")
+		log.Printf("Searched String: %v\n", item)
+		log.Printf("Allergens: %v\n", updatedAllergens)
+		log.Printf("Dietary Restrictions: %v\n", dietaryRestrictions)
+	}
+	if DEBUG_STRENGTH > 1 {
+		log.Printf("Filtered Results:\n")
+		for i, r := range results {
+			log.Printf("[Rank %d] Name: %s, Distance: %g, Price: %s, Score: %g\n", i, r.Name, *r.DistanceMiles, r.Price, r.MatchScore)
+		}
 	}
 
 	return results, nil

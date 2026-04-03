@@ -1,0 +1,286 @@
+Go4Food v8 Seed Wiring Notes
+Created: 2026-03-27
+
+WHAT CHANGED AT A HIGH LEVEL
+
+The app now uses after_agent_menu_v8.json as the source for seed generation.
+generate_seed.py turns that JSON into seed_data.sql.
+docker-compose.yml mounts the schema file first and the generated seed file second.
+On a fresh MySQL volume, MySQL runs:
+1. 01_schema.sql
+2. 02_seed.sql
+
+After that:
+- MySQL serves the seeded data
+- the backend reads from MySQL on localhost:8080
+- the frontend calls the backend from localhost:5173
+
+
+HOW THE PIECES WORK TOGETHER
+
+1. Source data
+- database/after_agent_menu_v8.json is the menu/restaurant dataset.
+
+2. Seed generation
+- database/generate_seed.py reads after_agent_menu_v8.json.
+- It converts the JSON into SQL INSERT statements and writes database/seed_data.sql.
+
+3. Database initialization
+- database/go4food_schema.sql contains schema only.
+- database/seed_data.sql contains the restaurant/menu seed inserts.
+- docker-compose.yml mounts them into the MySQL container as:
+  - /docker-entrypoint-initdb.d/01_schema.sql
+  - /docker-entrypoint-initdb.d/02_seed.sql
+
+4. Runtime
+- MySQL initializes the schema and data when the database volume is fresh.
+- The backend starts after MySQL is reachable and serves GET /api/v1/food on port 8080.
+- The frontend runs on port 5173 and uses VITE_API_URL=http://localhost:8080 to call the backend.
+
+
+TEST COMMANDS
+
+Run these from:
+C:\Users\super\Desktop\Go4Food\daniel-branch-data-update\Go4Food\go4food-app
+
+Command:
+Set-Location 'C:\Users\super\Desktop\Go4Food\daniel-branch-data-update\Go4Food\go4food-app'
+
+What it does:
+- Moves PowerShell into the app folder so the rest of the commands run against the right compose file and database scripts.
+
+
+Command:
+python .\database\generate_seed.py
+
+What it does:
+- Rebuilds database/seed_data.sql from database/after_agent_menu_v8.json.
+
+What success looks like:
+- The script should print:
+  - 79 restaurants
+  - 1335 menu items
+
+
+Command:
+docker compose config
+
+What it does:
+- Validates docker-compose.yml and expands env vars so you can catch config problems before starting containers.
+
+
+Command:
+docker compose down -v
+
+What it does:
+- Stops the containers and deletes the MySQL volume.
+
+Why this matters:
+- MySQL only reruns the init scripts on a fresh data volume.
+- If you skip this, it may keep old seeded data.
+
+
+Command:
+docker compose up -d --build
+
+What it does:
+- Builds the backend/frontend images and starts MySQL, backend, and frontend in the background.
+
+
+Command:
+docker compose ps
+
+What it does:
+- Shows whether mysql, backend, and frontend are running.
+
+What success looks like:
+- All three services should show Up.
+
+
+Command:
+docker compose logs mysql --tail=200 | Select-String '01_schema|02_seed|ready for connections'
+
+What it does:
+- Checks the MySQL logs for proof that the schema file and seed file were executed.
+
+What success looks like:
+- You should see references to:
+  - 01_schema.sql
+  - 02_seed.sql
+  - ready for connections
+
+
+Command:
+docker compose exec -T mysql mysql -uroot -prootpassword -D go4food_db -e "SELECT COUNT(*) AS restaurants FROM Restaurants; SELECT COUNT(*) AS menu_items FROM Menu_Items;"
+
+What it does:
+- Queries MySQL directly to verify the new seed actually loaded.
+
+What success looks like:
+- restaurants = 79
+- menu_items = 1335
+
+
+Command:
+docker compose logs backend --tail=80
+
+What it does:
+- Shows whether the backend connected to MySQL and started successfully.
+
+What success looks like:
+- You should see:
+  - Connected to database successfully!
+  - Starting server on port 8080
+
+
+Command:
+Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/food?item=burger&distance=10&price=20' -Method GET | ConvertTo-Json -Depth 5
+
+What it does:
+- Hits the live backend search endpoint the same way the frontend does.
+
+What success looks like:
+- JSON with:
+  - item
+  - count
+  - results
+
+
+Command:
+Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/food?item=salad&distance=25&price=25&allergens=Vegetarian' -Method GET | ConvertTo-Json -Depth 5
+
+What it does:
+- Tests a filtered search so you can verify dietary-tag filtering still works with the v8 seed.
+
+
+Command:
+Invoke-WebRequest -Uri 'http://localhost:5173' -UseBasicParsing | Select-Object StatusCode
+
+What it does:
+- Checks whether the frontend is serving.
+
+What success looks like:
+- StatusCode = 200
+
+
+Command:
+Start-Process 'http://localhost:5173'
+
+What it does:
+- Opens the frontend in your browser for a manual click-through test.
+
+
+USEFUL EXTRA CHECKS
+
+Command:
+(Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/food?item=burger&price=20').results | Select-Object -First 5 name, matched_item, price
+
+What it does:
+- Shows a small readable sample of live API results without dumping the whole response.
+
+
+Command:
+(Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/food?item=burger&price=20').results | Where-Object { $_.price -ne '' -and [decimal]$_.price -gt 20 } | Select-Object name, matched_item, price
+
+What it does:
+- Reproduces the known price-filter bug.
+
+Why this matters:
+- If this returns rows, the seed is still wired correctly.
+- It means the current backend price filter is truncating decimal strings during SQL comparison.
+
+
+Command:
+docker compose down
+
+What it does:
+- Stops the stack without deleting the seeded database volume.
+
+
+SHORTEST RELIABLE RETEST LOOP
+
+python .\database\generate_seed.py
+docker compose down -v
+docker compose up -d --build
+docker compose exec -T mysql mysql -uroot -prootpassword -D go4food_db -e "SELECT COUNT(*) AS restaurants FROM Restaurants; SELECT COUNT(*) AS menu_items FROM Menu_Items;"
+Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/food?item=burger' -Method GET | ConvertTo-Json -Depth 3
+
+
+FILES CHANGED DURING THE WIRING WORK
+
+1. database/generate_seed.py
+- Changed the input source to database/after_agent_menu_v8.json.
+- Reworked the script so it handles real JSON null values correctly.
+- Added escaping/literal handling so nullable values such as website_url, price, and description can be emitted safely into SQL.
+- Regenerates database/seed_data.sql from the v8 dataset.
+- Prints record counts after generation.
+
+2. database/seed_data.sql
+- Regenerated from after_agent_menu_v8.json.
+- Now contains inserts for:
+  - 79 restaurants
+  - 1335 menu items
+- This file is now the active seed data mounted into MySQL.
+
+3. database/go4food_schema.sql
+- Removed the old inline seed INSERT block.
+- Left this file as schema only.
+- It now creates the database and tables, but does not preload restaurant/menu rows itself.
+
+4. docker-compose.yml
+- Changed the MySQL init mounts so Docker now loads two separate files:
+  - ./database/go4food_schema.sql -> /docker-entrypoint-initdb.d/01_schema.sql
+  - ./database/seed_data.sql -> /docker-entrypoint-initdb.d/02_seed.sql
+- This separates schema setup from seed loading.
+
+5. .env
+- Added a local .env file so docker compose has concrete values for:
+  - DBUSER
+  - DBPASS
+  - MYSQL_DATABASE
+  - MYSQL_ROOT_PASSWORD
+  - JWT_SECRET
+  - VITE_GOOGLE_MAPS_API_KEY
+- This uses the example file values and keeps compose from starting with blank database settings.
+
+
+WHAT I DID NOT CHANGE DURING THE WIRING STEP
+
+- I did not change the backend or frontend application logic to support new v8-only fields such as category, options, source, size, or currency.
+- I did not fix every null price or null description.
+- I did not change the search API shape.
+- I did not edit after_agent_menu_v8.json as part of the actual wiring step. The wiring work used the existing v8 file as input.
+
+
+RUNTIME VERIFICATION COMPLETED
+
+- docker compose down -v was run to reset the MySQL volume.
+- docker compose up -d --build was run successfully.
+- MySQL logs confirmed both 01_schema.sql and 02_seed.sql were executed.
+- Direct MySQL checks confirmed:
+  - 79 restaurants
+  - 1335 menu items
+- The backend connected to MySQL successfully and started on port 8080.
+- The frontend served successfully on port 5173.
+- Live API tests for burger and salad searches returned normal results.
+
+
+KNOWN REMAINING ISSUES
+
+1. Price filter bug
+- The current SQL search logic truncates decimal prices while filtering.
+- Example: 20.29 is being treated as 20.00 in the current query.
+- Blank prices also pass the budget filter as if they were 0.
+- This is a backend query behavior issue, not a seed wiring failure.
+
+2. Null values still exist
+- Some items still have null/blank price and description values.
+- The app tolerates this now:
+  - blank prices display as Price N/A
+  - blank descriptions are simply hidden
+
+3. Text encoding issues
+- Some values in the dataset still have mojibake, for example:
+  - Bernie's MÃ©xican Restaurant
+  - Chefâ€™s Salad
+- This affects display quality, not database initialization.
