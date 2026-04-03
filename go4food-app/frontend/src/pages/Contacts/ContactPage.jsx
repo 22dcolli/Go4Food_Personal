@@ -26,10 +26,19 @@ function ContactPage(){
                 className={"settings-button"}>
                 <Hamburger />
             </button>
-            <h1>Contact Us</h1>
-            <div className="contact-info">
-                <p>If you have any questions, feedback, or concerns about our app, please feel free to reach out to us. We value your input and are here to assist you.</p>
-                <p>Email: <a href={`mailto:${emailAddress}`}>{emailAddress}</a></p>
+            <div className="contact-card">
+                <h1 className="contact-title">Contact Us</h1>
+                <p className="contact-intro">
+                    Have questions, feedback, or concerns about Go4Food? We'd love to hear from you.
+                    Reach out and we'll do our best to get back to you promptly.
+                </p>
+                <div className="contact-email-card">
+                    <span className="contact-email-icon">✉️</span>
+                    <div>
+                        <p className="contact-email-label">Email</p>
+                        <a className="contact-email-link" href={`mailto:${emailAddress}`}>{emailAddress}</a>
+                    </div>
+                </div>
             </div>
         </div>
     );

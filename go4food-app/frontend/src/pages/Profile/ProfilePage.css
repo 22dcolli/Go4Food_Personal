@@ -1,31 +1,18 @@
-
-
-.checkbox-section {
-  display: flex;
-  justify-content: center;
-  gap: 50px;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  font-weight: bold;
-}
-
 .profilePage {
   position: relative;
   min-height: 100vh;
   overflow-y: auto;
-  z-index: 0;
+  padding: 2rem 1rem 3rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .profilePage::before {
-  content: ""; 
+  content: "";
   position: fixed;
   inset: 0;
-
   background-image: url("./Gradient.png");
   background-size: cover;
   background-position: center;
@@ -39,117 +26,210 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background-color: rgb(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
   z-index: 10;
 }
 
-.gapReduce {
-  margin-bottom: 6px;
-  margin-top: 6px;
+/* Main card */
+.profile-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
+  max-width: 700px;
+  width: 100%;
+  padding: 2.5rem;
+  margin-top: 4.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
 }
 
-.profileGap {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+.profile-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid rgba(0, 67, 105, 0.18);
 }
 
-.save-preferences-button {
-  position: fixed;
-  top: 2rem;
-  right: 10rem;
-  font-size: 20px;
+.profile-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(106, 215, 229, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.profile-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #0b3040;
+  margin: 0 0 0.2rem 0;
+}
+
+.profile-subtitle {
+  font-size: 0.88rem;
+  color: #556;
+  margin: 0;
+}
+
+/* Preference sections */
+.preferences-section {
+  margin-bottom: 1.75rem;
+}
+
+.preferences-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.preferences-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #557;
+  margin: 0 0 0.85rem 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.checkbox-grid label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.97rem;
+  color: #1e2e36;
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+
+.checkbox-grid input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #004369;
+  flex-shrink: 0;
+}
+
+/* Selected tags */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.selected-tag {
+  background: rgba(106, 215, 229, 0.25);
+  border: 1px solid rgba(106, 215, 229, 0.6);
   border-radius: 20px;
-  padding: 8px 15px;
-  background-color: #D9D9D9;
-  border: none;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  color: #0b3040;
+  font-weight: 500;
 }
 
+/* Card footer save button */
+.profile-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.profile-save-btn {
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-size: 0.97rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 67, 105, 0.22);
+  transition: opacity 0.15s;
+}
+
+.profile-save-btn:hover {
+  opacity: 0.88;
+}
+
+/* Fixed top-right auth buttons */
 .log-out-button {
   position: fixed;
   top: 2rem;
   right: 2rem;
-  font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 8px 18px;
   color: white;
-  background-color: black;
+  background-color: #1a1a2e;
   border: none;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 5;
 }
 
 .create-account-button {
   position: fixed;
   top: 2rem;
   right: 9rem;
-  font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
-  background-color: #D9D9D9;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 8px 18px;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
   border: none;
-  font-weight: bold;
+  font-weight: 600;
   z-index: 5;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
+  box-shadow: 0 3px 8px rgba(0, 67, 105, 0.25);
+  cursor: pointer;
 }
 
 .sign-in-button {
   position: fixed;
   top: 2rem;
   right: 2rem;
-  font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
-  background-color: #D9D9D9;
-  border: none;
-  font-weight: bold;
-  z-index:5;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  cursor:pointer;
-}
-
-.submit-create-button {
-  width: 304px;
-  padding: 12px 0px;
-  border: none;
-  margin-top: 15px;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 8px 18px;
   background-image: linear-gradient(180deg, #004369, #035781);
   color: white;
-  font-size: 15px;
+  border: none;
+  font-weight: 600;
+  z-index: 5;
+  box-shadow: 0 3px 8px rgba(0, 67, 105, 0.25);
   cursor: pointer;
 }
 
-.submit-signin-button {
-  width: 304px;
-  padding: 12px 0px;
-  border: none;
-  margin-top: 15px;
-  background-image: linear-gradient(180deg, #004369, #035781);
-  color: white;
-  font-size: 15px;
+.sign-in-button.active { z-index: 20; }
+.sign-in-button.hidden { display: none; }
+.create-account-button.active { z-index: 20; }
+.create-account-button.hidden { display: none; }
+
+.hamburger-active {
+  z-index: 20;
   cursor: pointer;
 }
 
-.sign-in-button.active {
-  z-index:20;
-}
-
-.sign-in-button.hidden {
-  display: none;
-}
-
-.create-account-button.active {
-  z-index:20;
-}
-
-.create-account-button.hidden {
-  display: none;
-}
-
+/* Popup form styles */
 .input-columns {
   display: flex;
   flex-direction: column;
@@ -165,20 +245,38 @@
 .password-label {
   position: relative;
 }
+
 .eye {
   position: absolute;
   cursor: pointer;
   right: 10px;
   top: 25%;
 }
-.eye {
-  position: absolute;
-  cursor: pointer;
-  right: 10px;
-  top: 25%;
-}
+
 .eye-icon {
   font-size: 20px;
+}
+
+.submit-create-button {
+  width: 304px;
+  padding: 12px 0;
+  border: none;
+  margin-top: 15px;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.submit-signin-button {
+  width: 304px;
+  padding: 12px 0;
+  border: none;
+  margin-top: 15px;
+  background-image: linear-gradient(180deg, #004369, #035781);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 .prompt-account-button {
@@ -186,12 +284,11 @@
   top: 65%;
   right: 20%;
   width: 150px;
-  padding: 12px 0px;
+  padding: 12px 0;
   border: none;
   background-image: linear-gradient(180deg, #004369, #035781);
   color: white;
   border-radius: 22px;
-  /*box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
   font-size: 15px;
   cursor: pointer;
 }
@@ -201,18 +298,62 @@
   top: 65%;
   left: 20%;
   width: 150px;
-  padding: 12px 0px;
+  padding: 12px 0;
   border: none;
   background-image: linear-gradient(180deg, #004369, #035781);
   color: white;
   border-radius: 22px;
   font-size: 15px;
-  /*box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
   cursor: pointer;
 }
 
-.hamburger-active {
-  z-index: 20;
-  cursor: pointer;
+/* Responsive */
+@media (max-width: 600px) {
+  .create-account-button,
+  .sign-in-button,
+  .log-out-button {
+    font-size: 13px;
+    padding: 6px 12px;
+    top: 1rem;
+  }
+
+  .create-account-button {
+    right: 7.5rem;
+  }
+
+  .profile-card {
+    padding: 1.5rem;
+    margin-top: 5rem;
+  }
+
+  .profile-title {
+    font-size: 1.4rem;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
 }
 
+@media (max-width: 400px) {
+  .create-account-button {
+    right: 6rem;
+  }
+
+  .entry-form {
+    width: 240px;
+  }
+
+  .submit-create-button,
+  .submit-signin-button {
+    width: 240px;
+  }
+
+  .prompt-account-button {
+    right: 5%;
+  }
+
+  .prompt-sign-button {
+    left: 5%;
+  }
+}

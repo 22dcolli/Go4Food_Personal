@@ -1,4 +1,13 @@
-
+.contact-page {
+    position: relative;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 2rem 1rem 3rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .contact-background {
     position: fixed;
@@ -7,17 +16,84 @@
     width: 100%;
     height: 100%;
     background-color: rgb(185, 223, 220);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     z-index: -1;
 }
 
-.contact-info {
-    font-size: 20px;
-    font-weight: 600;
+.contact-card {
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 16px;
+    max-width: 680px;
+    width: 100%;
+    padding: 2.5rem;
+    margin-top: 4.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
 }
 
-.contact-page {
-    overflow-y: auto;
+.contact-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b3040;
+    margin: 0 0 0.4rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(0, 67, 105, 0.18);
+}
+
+.contact-intro {
+    margin: 1.25rem 0 1.75rem;
+    line-height: 1.75;
+    color: #1e2e36;
+    font-size: 1rem;
+}
+
+.contact-email-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(106, 215, 229, 0.18);
+    border: 1px solid rgba(106, 215, 229, 0.55);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.contact-email-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.contact-email-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #556;
+    margin: 0 0 0.2rem 0;
+}
+
+.contact-email-link {
+    color: #0a49b0;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: block;
+    margin: 0;
+}
+
+.contact-email-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .contact-card {
+        padding: 1.5rem;
+        margin-top: 5rem;
+    }
+
+    .contact-title {
+        font-size: 1.4rem;
+    }
+
+    .contact-intro {
+        font-size: 0.95rem;
+    }
 }
