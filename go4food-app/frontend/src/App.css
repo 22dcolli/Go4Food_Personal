@@ -645,7 +645,7 @@ input:focus::placeholder {
 .map-marker {
   width: 28px;
   height: 28px;
-  background: #d62828;
+  background: #004369;
   color: white;
   border-radius: 50%;
   border: 2px solid white;

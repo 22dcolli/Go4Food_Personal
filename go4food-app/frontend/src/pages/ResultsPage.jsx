@@ -263,10 +263,10 @@ function ResultsPage() {
             <p className="filter-section-title">Allergens</p>
             <div className="filter-checkbox-grid">
               <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleFilterChange} />Peanut</label>
-              <label><input type="checkbox" name="TreeNut" checked={filters.TreeNut || false} onChange={handleFilterChange} />Tree Nuts</label>
+              <label><input type="checkbox" name="Tree Nut" checked={filters["Tree Nut"] || false} onChange={handleFilterChange} />Tree Nuts</label>
               <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleFilterChange} />Fish</label>
               <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleFilterChange} />Shellfish</label>
-              <label><input type="checkbox" name="Seasame" checked={filters.Seasame || false} onChange={handleFilterChange} />Sesame</label>
+              <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleFilterChange} />Sesame</label>
               <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleFilterChange} />Dairy</label>
               <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
               <label><input type="checkbox" name="Soybeans" checked={filters.Soybeans || false} onChange={handleFilterChange} />Soybeans</label>
