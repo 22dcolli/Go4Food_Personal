@@ -121,8 +121,12 @@
 
 /* Container for the gopher illustration */
 .contact-image {
-    flex: 1 1 280px;
-    min-width: 280px;
+    /* The image panel complements the contact card.  It grows and shrinks
+       with the available space but never becomes too small or too large.
+       On larger screens, the card and illustration sit side‑by‑side; on
+       smaller screens they stack vertically. */
+    flex: 1 1 320px;
+    min-width: 320px;
     max-width: 480px;
     display: flex;
     justify-content: center;
@@ -134,11 +138,16 @@
     padding: 1rem;
 }
 
-.contact-image img {
+/* Style the gopher illustration */
+.contact-gopher {
     width: 100%;
     height: auto;
     object-fit: contain;
     display: block;
+    /* Limit the illustration height so it doesn't overpower the page and avoid
+       causing vertical scrolling.  With the horizontal image, a slightly larger
+       max height keeps the character legible without dominating the layout. */
+    max-height: 320px;
 }
 
 @media (max-width: 480px) {

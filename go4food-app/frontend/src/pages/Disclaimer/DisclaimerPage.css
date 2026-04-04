@@ -20,14 +20,12 @@
 }
 
 .disclaimer-card {
-    /* Flex sizing: allow the card to grow and shrink within a layout */
     background: rgba(255, 255, 255, 0.78);
     border-radius: 16px;
-    flex: 1 1 400px;
-    min-width: 320px;
     max-width: 780px;
     width: 100%;
     padding: 2.5rem;
+    margin-top: 4.5rem;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
 }
@@ -71,6 +69,7 @@
 @media (max-width: 480px) {
     .disclaimer-card {
         padding: 1.5rem;
+        margin-top: 5rem;
     }
 
     .disclaimer-title {
@@ -79,57 +78,5 @@
 
     .disclaimer-section {
         font-size: 0.95rem;
-    }
-}
-
-/*
- * Layout wrapper for the disclaimer page.  It holds the card and the gopher
- * illustration side‑by‑side on larger screens.  On smaller screens the
- * contents stack vertically.  This mirrors the split design from the
- * original UI while maintaining the modern card appearance from the new UI.
- */
-.disclaimer-layout {
-    width: 100%;
-    max-width: 1040px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
-    gap: 2rem;
-    margin-top: 4.5rem;
-    box-sizing: border-box;
-}
-
-/* Image panel for the gopher illustration */
-.disclaimer-image {
-    flex: 1 1 320px;
-    min-width: 280px;
-    max-width: 500px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.58);
-    border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    padding: 1rem;
-}
-
-.disclaimer-image img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-
-@media (max-width: 480px) {
-    .disclaimer-layout {
-        margin-top: 5rem;
-        gap: 1.5rem;
-    }
-
-    .disclaimer-image {
-        max-width: none;
-        padding: 0.5rem;
     }
 }

@@ -5,11 +5,14 @@ import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import { useState, useEffect } from 'react';
 
-// Import the playful gopher illustration from the original UI.  The new design
-// deliberately omits imagery, but to strike a balance between the two UIs
-// we bring the character back.  Copying the PNG into this directory makes
-// it easy to reference relative to this file.
-import gopher from './gopherContact.png';
+// Import the gopher illustration for the contact page.  To make the image
+// feel more horizontal without distorting the character, we created a new
+// asset (`gopher1_horizontal.png`) by extending the left and right edges of
+// the original picture.  This file lives alongside this component so that
+// it can be referenced relative to the code.
+// Import the horizontal gopher image with full kitchen background.
+// The asset (gopher1.png) is placed in this directory.
+import gopher from './gopher1.png';
 
 function ContactPage(){
     const [settingsOpen, setSettingsOpen] = useState(false);
@@ -57,9 +60,9 @@ function ContactPage(){
                     </div>
                 </div>
 
-                {/* Illustration container: the gopher adds personality without overwhelming the content */}
+                {/* Illustration container: show only the gopher from the disclaimer page */}
                 <div className="contact-image">
-                    <img src={gopher} alt="Stressed gopher illustration" />
+                    <img src={gopher} alt="Gopher illustration" className="contact-gopher" />
                 </div>
             </div>
         </div>
