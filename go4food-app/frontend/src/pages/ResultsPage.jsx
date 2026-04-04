@@ -291,7 +291,7 @@ function ResultsPage() {
           setSidebarOpen(!sidebarOpen);
           setSettingsOpen(false);
         }}
-        className="filters-button results-floating-button"
+        className="results-floating-button"
       >
         Filters
       </button>
