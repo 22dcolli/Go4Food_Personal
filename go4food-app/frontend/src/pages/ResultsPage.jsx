@@ -254,7 +254,7 @@ function ResultsPage() {
               <label><input type="checkbox" name="Pescatarian" checked={filters.Pescatarian || false} onChange={handleFilterChange} />Pescatarian</label>
               <label><input type="checkbox" name="Vegetarian" checked={filters.Vegetarian || false} onChange={handleFilterChange} />Vegetarian</label>
               <label><input type="checkbox" name="Vegan" checked={filters.Vegan || false} onChange={handleFilterChange} />Vegan</label>
-              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Intolerant</label>
+              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Free</label>
               <label><input type="checkbox" name="GlutenFree" checked={filters.GlutenFree || false} onChange={handleFilterChange} />Gluten Free</label>
             </div>
           </div>
@@ -269,8 +269,8 @@ function ResultsPage() {
               <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleFilterChange} />Sesame</label>
               <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleFilterChange} />Dairy</label>
               <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
-              <label><input type="checkbox" name="Soybeans" checked={filters.Soybeans || false} onChange={handleFilterChange} />Soybeans</label>
-              <label><input type="checkbox" name="Wheat" checked={filters.Wheat || false} onChange={handleFilterChange} />Wheat</label>
+              <label><input type="checkbox" name="Soy" checked={filters.Soy || false} onChange={handleFilterChange} />Soy</label>
+              <label><input type="checkbox" name="Gluten" checked={filters.Gluten || false} onChange={handleFilterChange} />Wheat/Gluten</label>
             </div>
           </div>
         </div>

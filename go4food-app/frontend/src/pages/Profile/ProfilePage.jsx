@@ -363,15 +363,15 @@ function ProfilePage() {
                 <div className="preferences-section">
                     <p className="preferences-section-title">Allergens</p>
                     <div className="checkbox-grid">
-                        <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleChange} />Peanut</label>
-                        <label><input type="checkbox" name="TreeNut" checked={filters.TreeNut || false} onChange={handleChange} />Tree Nuts</label>
-                        <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleChange} />Fish</label>
-                        <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleChange} />Shellfish</label>
-                        <label><input type="checkbox" name="Seasame" checked={filters.Seasame || false} onChange={handleChange} />Sesame</label>
-                        <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleChange} />Dairy</label>
-                        <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleChange} />Eggs</label>
-                        <label><input type="checkbox" name="Soybeans" checked={filters.Soybeans || false} onChange={handleChange} />Soybeans</label>
-                        <label><input type="checkbox" name="Wheat" checked={filters.Wheat || false} onChange={handleChange} />Wheat</label>
+                        <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleFilterChange} />Peanut</label>
+                        <label><input type="checkbox" name="Tree Nut" checked={filters["Tree Nut"] || false} onChange={handleFilterChange} />Tree Nuts</label>
+                        <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleFilterChange} />Fish</label>
+                        <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleFilterChange} />Shellfish</label>
+                        <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleFilterChange} />Sesame</label>
+                        <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleFilterChange} />Dairy</label>
+                        <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
+                        <label><input type="checkbox" name="Soy" checked={filters.Soy || false} onChange={handleFilterChange} />Soy</label>
+                        <label><input type="checkbox" name="Gluten" checked={filters.Gluten || false} onChange={handleFilterChange} />Wheat/Gluten</label>
                     </div>
                 </div>
 
