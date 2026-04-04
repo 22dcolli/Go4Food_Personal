@@ -73,7 +73,7 @@
 .links {
   text-decoration: none;
   color: #3a4a55;
-  font-size: 0.97rem;
+  font-size: 1rem;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -103,7 +103,7 @@
 }
 
 .icons {
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
 }
 

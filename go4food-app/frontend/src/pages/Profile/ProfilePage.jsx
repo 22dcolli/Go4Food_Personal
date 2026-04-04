@@ -6,7 +6,7 @@ import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
 import { userCredentials, createUser, updateUserAllergens, getUserAllergens } from '../../api/client';
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"
-
+import gopherSvg from '../../assets/gopher.svg'
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -342,7 +342,7 @@ function ProfilePage() {
             {/* Main profile card */}
             <div className="profile-card">
                 <div className="profile-card-header">
-                   
+                    <div className="profile-avatar"><img src={gopherSvg} alt="Go Gopher" /></div>
                     <div>
                         <h1 className="profile-title">My Profile</h1>
                         <p className="profile-subtitle">Manage your dietary preferences and allergens</p>
