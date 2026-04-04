@@ -1,4 +1,13 @@
-
+.contact-page {
+    position: relative;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 2rem 1rem 3rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .contact-background {
     position: fixed;
@@ -7,17 +16,139 @@
     width: 100%;
     height: 100%;
     background-color: rgb(185, 223, 220);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     z-index: -1;
 }
 
-.contact-info {
-    font-size: 20px;
-    font-weight: 600;
+.contact-card {
+    /* The card is flex‑based now: set a minimum size and allow it to shrink */
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 16px;
+    flex: 1 1 320px;
+    min-width: 280px;
+    max-width: 680px;
+    width: 100%;
+    padding: 2.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
 }
 
-.contact-page {
-    overflow-y: auto;
+.contact-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b3040;
+    margin: 0 0 0.4rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(0, 67, 105, 0.18);
+}
+
+.contact-intro {
+    margin: 1.25rem 0 1.75rem;
+    line-height: 1.75;
+    color: #1e2e36;
+    font-size: 1rem;
+}
+
+.contact-email-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(106, 215, 229, 0.18);
+    border: 1px solid rgba(106, 215, 229, 0.55);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.contact-email-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.contact-email-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #556;
+    margin: 0 0 0.2rem 0;
+}
+
+.contact-email-link {
+    color: #0a49b0;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: block;
+    margin: 0;
+}
+
+.contact-email-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .contact-card {
+        padding: 1.5rem;
+    }
+
+    .contact-title {
+        font-size: 1.4rem;
+    }
+
+    .contact-intro {
+        font-size: 0.95rem;
+    }
+}
+
+/*
+ * New layout rules
+ *
+ * The original UI placed a gopher illustration next to the contact information.  To
+ * merge the two designs we introduce a flexbox wrapper that holds the existing
+ * contact card and a new image panel.  On larger screens the items sit
+ * side‑by‑side with a gap; on smaller screens they stack vertically.
+ */
+.contact-layout {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    margin-top: 4.5rem;
+    box-sizing: border-box;
+}
+
+/* Container for the gopher illustration */
+.contact-image {
+    flex: 1 1 280px;
+    min-width: 280px;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.58);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.contact-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .contact-layout {
+        margin-top: 5rem;
+        gap: 1.5rem;
+    }
+
+    .contact-image {
+        max-width: none;
+        padding: 0.5rem;
+    }
 }

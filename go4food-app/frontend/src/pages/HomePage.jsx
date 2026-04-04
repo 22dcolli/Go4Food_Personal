@@ -4,8 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import '../App.css';
 import Hamburger from '../components/Hamburger';
 import SettingsSidebar from '../components/SettingsSidebar';
-import { FaArrowCircleUp } from "react-icons/fa";
-import { FaUser } from 'react-icons/fa';
+import { FaArrowCircleUp, FaUser } from "react-icons/fa";
 
 function HomePage() {
   const [item, setItem] = useState("");
@@ -100,195 +99,58 @@ function HomePage() {
 
   return (
     <div className="homePage">
-      {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-        <button onClick={() => setSidebarOpen(false)} className="close-button">
-          Back
-        </button>
-        <button onClick={() => applyButtonLogic()} className="apply-button">
-          Apply Filters
-        </button>
-
-        <div className="slider-group">
-          <label>
-            Within This Distance: {distance} miles
-          </label>
-          <input
-            type="range"
-            min="0"
-            max="50"
-            value={distance}
-            onChange={(e) => setDistance(Number(e.target.value))}
-          />
-          <label>
-            Max Price: ${price}
-          </label>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={price}
-            onChange={(e) => setPrice(Number(e.target.value))}
-          />
+        <div className="sidebar-filter-header">
+          <span className="sidebar-filter-title">Filters</span>
+          <button onClick={() => setSidebarOpen(false)} className="filter-close-btn">✕</button>
         </div>
-        {/* its the filter.item || false so that it remains
-           true or false and doesn't become undefined */}
-        <div className="checkbox-row">
-          <div className="checkbox-column">
-            <h3 className="title">Dietary Restrictions: </h3>
-            <label>
-                <input
-                    type="checkbox"
-                    name="Pescatarian"
-                    checked={filters.Pescatarian || false}
-                    onChange={handleFilterChange}
-                />
-                Pescatarian
-            </label>
 
-            <label>
-                <input
-                    type="checkbox"
-                    name="Vegetarian"
-                    checked={filters.Vegetarian || false}
-                    onChange={handleFilterChange}
-                />
-                Vegetarian
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Vegan"
-                    checked={filters.Vegan || false}
-                    onChange={handleFilterChange}
-                />
-                Vegan
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="LactoseIntolerant"
-                    checked={filters.LactoseIntolerant || false}
-                    onChange={handleFilterChange}
-                />
-                Lactose Intolerant
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="GlutenFree"
-                    checked={filters.GlutenFree || false}
-                    onChange={handleFilterChange}
-                />
-                Gluten Free
-            </label>
+        <div className="sidebar-filter-body">
+          <div className="slider-group">
+            <label>Within this distance: {distance} miles</label>
+            <input type="range" min="0" max="50" value={distance}
+              onChange={(e) => setDistance(Number(e.target.value))} />
+            <label>Max price: ${price}</label>
+            <input type="range" min="0" max="100" value={price}
+              onChange={(e) => setPrice(Number(e.target.value))} />
           </div>
-          <div className="checkbox-column">
-            <h3 className="title">Allergens: </h3>
-            <label>
-                <input
-                    type="checkbox"
-                    name="Peanut"
-                    checked={filters.Peanut || false}
-                    onChange={handleFilterChange}
-                />
-                Peanut
-            </label>
 
-            <label>
-                <input
-                    type="checkbox"
-                    name="TreeNut"
-                    checked={filters.TreeNut || false}
-                    onChange={handleFilterChange}
-                />
-                Tree Nuts
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Fish"
-                    checked={filters.Fish || false}
-                    onChange={handleFilterChange}
-                />
-                Fish
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Shellfish"
-                    checked={filters.Shellfish || false}
-                    onChange={handleFilterChange}
-                />
-                Shellfish
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Seasame"
-                    checked={filters.Seasame || false}
-                    onChange={handleFilterChange}
-                />
-                Seasame
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Milk"
-                    checked={filters.Milk || false}
-                    onChange={handleFilterChange}
-                />
-                Milk
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Eggs"
-                    checked={filters.Eggs || false}
-                    onChange={handleFilterChange}
-                />
-                Eggs
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Soybeans"
-                    checked={filters.Soybeans || false}
-                    onChange={handleFilterChange}
-                />
-                Soybeans
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    name="Wheat"
-                    checked={filters.Wheat || false}
-                    onChange={handleFilterChange}
-                />
-                Wheat
-            </label>
+          <div className="filter-section">
+            <p className="filter-section-title">Dietary Restrictions</p>
+            <div className="filter-checkbox-grid">
+              <label><input type="checkbox" name="Pescatarian" checked={filters.Pescatarian || false} onChange={handleFilterChange} />Pescatarian</label>
+              <label><input type="checkbox" name="Vegetarian" checked={filters.Vegetarian || false} onChange={handleFilterChange} />Vegetarian</label>
+              <label><input type="checkbox" name="Vegan" checked={filters.Vegan || false} onChange={handleFilterChange} />Vegan</label>
+              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Intolerant</label>
+              <label><input type="checkbox" name="GlutenFree" checked={filters.GlutenFree || false} onChange={handleFilterChange} />Gluten Free</label>
+            </div>
           </div>
+
+          <div className="filter-section">
+            <p className="filter-section-title">Allergens</p>
+            <div className="filter-checkbox-grid">
+              <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleFilterChange} />Peanut</label>
+              <label><input type="checkbox" name="TreeNut" checked={filters.TreeNut || false} onChange={handleFilterChange} />Tree Nuts</label>
+              <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleFilterChange} />Fish</label>
+              <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleFilterChange} />Shellfish</label>
+              <label><input type="checkbox" name="Seasame" checked={filters.Seasame || false} onChange={handleFilterChange} />Sesame</label>
+              <label><input type="checkbox" name="Milk" checked={filters.Milk || false} onChange={handleFilterChange} />Milk</label>
+              <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
+              <label><input type="checkbox" name="Soybeans" checked={filters.Soybeans || false} onChange={handleFilterChange} />Soybeans</label>
+              <label><input type="checkbox" name="Wheat" checked={filters.Wheat || false} onChange={handleFilterChange} />Wheat</label>
+            </div>
+          </div>
+
+          <p className="filter-signin-note">
+            Save preferences by signing in: <Link to="/profile"><FaUser /> Profile</Link>
+          </p>
         </div>
-        <p>If you would like to save your dietary restrictions and allergen preferences,
-          please sign in here: <Link to="/profile"><FaUser /></Link> 
-        </p>
-        {/* Used to display selection, will remove later */}
-        {selectedItems.length > 0 && (
-            <p>Selected: {selectedItems.join(", ")}</p>
-        )}
+
+        <div className="sidebar-filter-footer">
+          <button onClick={() => applyButtonLogic()} className="filter-apply-btn">Apply Filters</button>
+        </div>
       </aside>
 
-      {/* Settings Sidebar (Left sidebar) */}
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
@@ -296,47 +158,49 @@ function HomePage() {
       />
 
       <button
-        onClick={() => {
-          setSidebarOpen(!sidebarOpen);
-          setSettingsOpen(false);
-        }}
+        onClick={() => { setSidebarOpen(!sidebarOpen); setSettingsOpen(false); }}
         className="filters-button"
       >
         Filters
       </button>
 
       <button
-        onClick={() => {
-          setSettingsOpen(!settingsOpen);
-          setSidebarOpen(false);
-        }}
+        onClick={() => { setSettingsOpen(!settingsOpen); setSidebarOpen(false); }}
         className="settings-button"
       >
         <Hamburger />
       </button>
 
-      {/* Main content */}
+      <div className="home-overlay" />
+
       <main className={`main ${sidebarOpen ? "left-shifted" : ""} ${settingsOpen ? "right-shifted" : ""}`}>
-        <div className="search-container">
+        <div className="home-center">
+          <h1 className="home-title">Go4Food</h1>
+          <p className="home-tagline">Search any menu item and find the best price near you</p>
+
           <form className="search-form" onSubmit={handleSubmit}>
-            <label>
-              <input
-                className="bar"
-                type="text"
-                value={item}
-                onChange={handleChange}
-                placeholder="Ex. Cheapest Milkshake Near Me..."
-              />
-            </label>
+            <input
+              className="bar"
+              type="text"
+              value={item}
+              onChange={handleChange}
+              placeholder="Ex. Cheapest milkshake near me..."
+            />
             <button type="submit" className="submit-button" disabled={loading}>
               <FaArrowCircleUp className="arrow-icon" />
             </button>
           </form>
-        </div>
 
-        {/* Keep lightweight error handling on the page */}
-        {error && <p className="error-text">{error}</p>}
-      
+          <div className="home-suggestions">
+            <span className="home-suggestions-label">Try:</span>
+            {["Cheapest burger", "Vegan pizza", "Gluten-free pasta"].map((s) => (
+              <button key={s} className="home-suggestion-chip" onClick={() => setItem(s)}>{s}</button>
+            ))}
+          </div>
+
+          {error && <p className="error-text home-error">{error}</p>}
+
+        </div>
       </main>
     </div>
   );
