@@ -25,7 +25,7 @@ function ContactPage(){
     return (
         <div className="contact-page">
             {/* Background tint */}
-            <div className="contact-background" />
+            {/*<div className="contact-background" />*/}
 
             {/* Settings sidebar and hamburger are unchanged */}
             <SettingsSidebar
