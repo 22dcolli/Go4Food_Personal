@@ -101,8 +101,8 @@ function HomePage() {
     <div className="homePage">
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-filter-header">
-          <span className="sidebar-filter-title">Filters</span>
           <button onClick={() => setSidebarOpen(false)} className="filter-close-btn">✕</button>
+          <span className="sidebar-filter-title">Filters</span>
         </div>
 
         <div className="sidebar-filter-body">

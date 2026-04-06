@@ -14,7 +14,7 @@ function SettingsSidebar({settingsOpen, setSettingsOpen, finderOption, iconOptio
       <div className="sidebar-header">
         <p className="sidebar-app-name">Go4Food</p>
         <button onClick={() => setSettingsOpen(false)} className="settings-close-button">
-          <FaArrowRightLong className="close-icon" />
+          ✕
         </button>
       </div>
 

@@ -293,7 +293,7 @@ input:focus::placeholder {
 }
 
 .sidebar-filter-title {
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #0b3040;
 }
@@ -304,10 +304,9 @@ input:focus::placeholder {
   cursor: pointer;
   color: #778;
   font-size: 1.1rem;
-  padding: 5px 8px;
+  padding: 2px 7px;
   border-radius: 7px;
   transition: background 0.15s;
-  line-height: 1;
 }
 
 .filter-close-btn:hover {
