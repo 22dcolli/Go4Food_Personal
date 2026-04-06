@@ -186,6 +186,14 @@ function ResultsPage() {
   }, [filters]);
 
   useEffect(() => {
+    sessionStorage.setItem("distance", String(distance));
+  }, [distance]);
+
+  useEffect(() => {
+    sessionStorage.setItem("price", String(price));
+  }, [price]);
+
+  useEffect(() => {
     const stateToSave = {
       item,
       distance,
