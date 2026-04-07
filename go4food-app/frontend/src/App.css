@@ -253,6 +253,7 @@ input:focus::placeholder {
   color: #0b3040;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   cursor: pointer;
+  z-index: 15;
   transition: background 0.15s;
 }
 
