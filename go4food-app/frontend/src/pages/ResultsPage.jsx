@@ -349,17 +349,20 @@ function ResultsPage() {
               <button className="toolbar-button" onClick={() => { sessionStorage.setItem("settingsPathOption", "Find"); navigate('/home') }}>
                 New Search
               </button>
-
-              <select
-                className="sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="relevance">Sort by Relevance</option>
-                <option value="distance">Sort by Distance</option>
-                <option value="price">Sort by Price</option>
-                <option value="name">Sort by Name</option>
-              </select>
+              <div className='sort-select-wrap'>
+                <select
+                  className="sort-select"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                >
+                  <option value="relevance">Sort by Relevance</option>
+                  <option value="distance">Sort by Distance</option>
+                  <option value="price">Sort by Price</option>
+                  <option value="name">Sort by Name</option>
+                </select>
+                {/* Custom arrow since default select arrows can't be styled */}
+                <span className="sort-select-arrow">▼</span> 
+              </div>
             </div>
           </div>
 

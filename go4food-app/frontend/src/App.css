@@ -513,15 +513,38 @@ input:focus::placeholder {
   background: rgba(255, 255, 255, 1);
 }
 
+.sort-select-wrap {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .sort-select {
+  width: auto;
   border: none;
   border-radius: 10px;
-  padding: 9px 14px;
-  background: rgba(255, 255, 255, 0.85);
+  padding: 0.5rem 2.2rem 0.5rem 0.75rem; /* smaller right padding = smaller box */
+  background-color: rgba(255, 255, 255, 0.85);
   font-weight: 600;
   font-size: 0.9rem;
   color: #0b3040;
   cursor: pointer;
+  appearance: none; /* Remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-sizing: border-box;
+}
+
+/* Custom arrow for select and customization */
+.sort-select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 0.75rem;
+  color: #0b3040;
 }
 
 .results-summary {
@@ -849,10 +872,26 @@ input:focus::placeholder {
     flex-wrap: wrap;
   }
 
-  .toolbar-button,
-  .sort-select {
+  .toolbar-button {
     font-size: 0.85rem;
     padding: 8px 10px;
+  }
+
+  .sort-select-wrap {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sort-select {
+    width: auto;
+    min-width: 0;
+    padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .sort-select-arrow {
+    right: 0.7rem;
   }
 }
 
