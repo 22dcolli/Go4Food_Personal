@@ -274,7 +274,7 @@ input:focus::placeholder {
   height: 100vh;
   background-color: #ffffff;
   color: #1e2e36;
-  z-index: 30;
+  z-index: 37;
   transform: translateX(100%);
   transition: transform 0.3s ease;
   box-shadow: -4px 0 20px rgba(0, 0, 0, 0.12);

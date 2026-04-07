@@ -193,7 +193,7 @@ function HomePage() {
 
           <div className="home-suggestions">
             <span className="home-suggestions-label">Try:</span>
-            {["Cheapest burger", "Vegetarian pizza", "Vegetarian pasta"].map((s) => (
+            {["Cheapest burger", "Chicken near me", "Vegetarian pasta"].map((s) => (
               <button key={s} className="home-suggestion-chip" onClick={() => setItem(s)}>{s}</button>
             ))}
           </div>
