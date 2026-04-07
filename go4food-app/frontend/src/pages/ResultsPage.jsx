@@ -186,6 +186,14 @@ function ResultsPage() {
   }, [filters]);
 
   useEffect(() => {
+    sessionStorage.setItem("distance", String(distance));
+  }, [distance]);
+
+  useEffect(() => {
+    sessionStorage.setItem("price", String(price));
+  }, [price]);
+
+  useEffect(() => {
     const stateToSave = {
       item,
       distance,
@@ -254,7 +262,7 @@ function ResultsPage() {
               <label><input type="checkbox" name="Pescatarian" checked={filters.Pescatarian || false} onChange={handleFilterChange} />Pescatarian</label>
               <label><input type="checkbox" name="Vegetarian" checked={filters.Vegetarian || false} onChange={handleFilterChange} />Vegetarian</label>
               <label><input type="checkbox" name="Vegan" checked={filters.Vegan || false} onChange={handleFilterChange} />Vegan</label>
-              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Intolerant</label>
+              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Free</label>
               <label><input type="checkbox" name="GlutenFree" checked={filters.GlutenFree || false} onChange={handleFilterChange} />Gluten Free</label>
             </div>
           </div>
@@ -263,14 +271,14 @@ function ResultsPage() {
             <p className="filter-section-title">Allergens</p>
             <div className="filter-checkbox-grid">
               <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleFilterChange} />Peanut</label>
-              <label><input type="checkbox" name="TreeNut" checked={filters.TreeNut || false} onChange={handleFilterChange} />Tree Nuts</label>
+              <label><input type="checkbox" name="Tree Nut" checked={filters["Tree Nut"] || false} onChange={handleFilterChange} />Tree Nuts</label>
               <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleFilterChange} />Fish</label>
               <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleFilterChange} />Shellfish</label>
-              <label><input type="checkbox" name="Seasame" checked={filters.Seasame || false} onChange={handleFilterChange} />Sesame</label>
+              <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleFilterChange} />Sesame</label>
               <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleFilterChange} />Dairy</label>
               <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
-              <label><input type="checkbox" name="Soybeans" checked={filters.Soybeans || false} onChange={handleFilterChange} />Soybeans</label>
-              <label><input type="checkbox" name="Wheat" checked={filters.Wheat || false} onChange={handleFilterChange} />Wheat</label>
+              <label><input type="checkbox" name="Soy" checked={filters.Soy || false} onChange={handleFilterChange} />Soy</label>
+              <label><input type="checkbox" name="Gluten" checked={filters.Gluten || false} onChange={handleFilterChange} />Wheat/Gluten</label>
             </div>
           </div>
         </div>
@@ -291,7 +299,7 @@ function ResultsPage() {
           setSidebarOpen(!sidebarOpen);
           setSettingsOpen(false);
         }}
-        className="filters-button results-floating-button"
+        className="results-floating-button"
       >
         Filters
       </button>
@@ -341,17 +349,20 @@ function ResultsPage() {
               <button className="toolbar-button" onClick={() => { sessionStorage.setItem("settingsPathOption", "Find"); navigate('/home') }}>
                 New Search
               </button>
-
-              <select
-                className="sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="relevance">Sort by Relevance</option>
-                <option value="distance">Sort by Distance</option>
-                <option value="price">Sort by Price</option>
-                <option value="name">Sort by Name</option>
-              </select>
+              <div className='sort-select-wrap'>
+                <select
+                  className="sort-select"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                >
+                  <option value="relevance">Sort by Relevance</option>
+                  <option value="distance">Sort by Distance</option>
+                  <option value="price">Sort by Price</option>
+                  <option value="name">Sort by Name</option>
+                </select>
+                {/* Custom arrow since default select arrows can't be styled */}
+                <span className="sort-select-arrow">▼</span> 
+              </div>
             </div>
           </div>
 
@@ -360,7 +371,7 @@ function ResultsPage() {
             {!loading && error && <p className="error-text">{error}</p>}
             {!loading && !error && (
               <p>
-                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{searchParams.get('q') || ''}"
+                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{((sortedResults.length === 0 ? item==='' ? '' : item : item) || '')}"
               </p>
             )}
           </div>

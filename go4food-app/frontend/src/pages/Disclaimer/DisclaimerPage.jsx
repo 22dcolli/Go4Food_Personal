@@ -5,6 +5,13 @@ import SettingsSidebar from '../../components/SettingsSidebar';
 import Hamburger from '../../components/Hamburger';
 import { useState, useEffect } from 'react';
 
+// Pull in the gopher illustration from the original UI.  Including this asset
+// helps bridge the two versions of the design by preserving some playful
+// personality.  The file is copied into this folder so the import works
+// relative to this component.
+// The disclaimer page no longer features a gopher illustration.  This keeps
+// the focus on the text content and simplifies the layout.
+
 function DisclaimerPage() {
     const [settingsOpen, setSettingsOpen] = useState(false);
     const emailAddress = "go4foodcontact@gmail.com";
@@ -15,25 +22,34 @@ function DisclaimerPage() {
     }, []);
     return (
         <div className="disclaimerPage">
-            <div className="disclaimer-background" />
-            <SettingsSidebar 
-                settingsOpen={settingsOpen} 
-                setSettingsOpen={setSettingsOpen} 
+            {/* Persistent background tint 
+            <div className="disclaimer-background" />*/}
+
+            {/* Settings sidebar and hamburger button remain unchanged */}
+            <SettingsSidebar
+                settingsOpen={settingsOpen}
+                setSettingsOpen={setSettingsOpen}
                 finderOption={source === "Results" ? "Results" : "Finder1"}
                 iconOption="Disclaimer"
             />
-            <button onClick={() => {setSettingsOpen(!settingsOpen)}}
-                className={"settings-button"}>
+            <button
+                onClick={() => {
+                    setSettingsOpen(!settingsOpen);
+                }}
+                className={"settings-button"}
+            >
                 <Hamburger />
             </button>
+
+            {/* Disclaimer content card.  The illustration has been removed. */}
             <div className="disclaimer-card">
                 <h1 className="disclaimer-title">Disclaimer</h1>
-                <p className="disclaimer-subtitle">Last updated: Spring 2025</p>
+                <p className="disclaimer-subtitle">Last updated: Spring 2026</p>
                 <p className="disclaimer-section">
                     This application was developed as part of a senior design school project.
                     It is intended for academic and demonstrative purposes.
                     Some features that may normally be expected in a full production app
-                    (such as favorites, saved preferences, or additional filtering tools)
+                    (such as favorites, multiple saved preferences, or additional filtering tools)
                     may not be available.
                 </p>
                 <p className="disclaimer-section">

@@ -9,7 +9,7 @@
     align-items: center;
 }
 
-.contact-background {
+/*.contact-background {
     position: fixed;
     top: 0;
     left: 0;
@@ -17,15 +17,29 @@
     height: 100%;
     background-color: rgb(185, 223, 220);
     z-index: -1;
+} */
+
+.contact-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../Profile/Gradient.png");
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.8;
 }
 
 .contact-card {
+    /* The card is flex‑based now: set a minimum size and allow it to shrink */
     background: rgba(255, 255, 255, 0.78);
     border-radius: 16px;
+    flex: 1 1 320px;
+    min-width: 280px;
     max-width: 680px;
     width: 100%;
     padding: 2.5rem;
-    margin-top: 4.5rem;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
 }
@@ -86,7 +100,6 @@
 @media (max-width: 480px) {
     .contact-card {
         padding: 1.5rem;
-        margin-top: 5rem;
     }
 
     .contact-title {
@@ -95,5 +108,68 @@
 
     .contact-intro {
         font-size: 0.95rem;
+    }
+}
+
+/*
+ * New layout rules
+ *
+ * The original UI placed a gopher illustration next to the contact information.  To
+ * merge the two designs we introduce a flexbox wrapper that holds the existing
+ * contact card and a new image panel.  On larger screens the items sit
+ * side‑by‑side with a gap; on smaller screens they stack vertically.
+ */
+.contact-layout {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    margin-top: 4.5rem;
+    box-sizing: border-box;
+}
+
+/* Container for the gopher illustration */
+.contact-image {
+    /* The image panel complements the contact card.  It grows and shrinks
+       with the available space but never becomes too small or too large.
+       On larger screens, the card and illustration sit side‑by‑side; on
+       smaller screens they stack vertically. */
+    flex: 1 1 320px;
+    min-width: 320px;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.58);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 1rem;
+}
+
+/* Style the gopher illustration */
+.contact-gopher {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    /* Limit the illustration height so it doesn't overpower the page and avoid
+       causing vertical scrolling.  With the horizontal image, a slightly larger
+       max height keeps the character legible without dominating the layout. */
+    max-height: 320px;
+}
+
+@media (max-width: 480px) {
+    .contact-layout {
+        margin-top: 5rem;
+        gap: 1.5rem;
+    }
+
+    .contact-image {
+        max-width: none;
+        padding: 0.5rem;
     }
 }

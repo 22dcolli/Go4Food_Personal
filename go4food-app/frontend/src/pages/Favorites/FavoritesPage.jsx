@@ -15,7 +15,7 @@ function FavoritesPage() {
 
   return (
     <div className="favoritesPage">
-      <div className="favorites-background" />
+      {/* <div className="favorites-background" /> */}
       <SettingsSidebar
         settingsOpen={settingsOpen}
         setSettingsOpen={setSettingsOpen}
