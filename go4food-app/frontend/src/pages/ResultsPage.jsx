@@ -371,7 +371,7 @@ function ResultsPage() {
             {!loading && error && <p className="error-text">{error}</p>}
             {!loading && !error && (
               <p>
-                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{searchParams.get('q') || ''}"
+                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{item || ''}"
               </p>
             )}
           </div>
