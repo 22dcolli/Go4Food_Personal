@@ -6,6 +6,7 @@ import Hamburger from '../../components/Hamburger';
 import PopUp from '../../components/PopUp';
 import { userCredentials, createUser, updateUserAllergens, getUserAllergens } from '../../api/client';
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai"
+import gopherSvg from '../../assets/gopher.svg'
 
 function ProfilePage() {
     const [filters, setFilters] = useState({});
@@ -228,24 +229,6 @@ function ProfilePage() {
     return (
         <div className="profilePage">
             {!isLoggedIn && <div className="locked-overlay" />}
-            <h1 className="profileGap">Profile Page</h1>
-
-            {/* Temporailiy removing these buttons, if we have time
-                look into how to save preferences  
-            <button onClick={preference1} className="preference-button">
-                Preference 1
-            </button>
-            <button onClick={preference2} className="preference-button">
-                Preference 2
-            </button>
-            <button onClick={preference3} className="preference-button">
-                Preference 3
-            </button> */}  
-            {isLoggedIn && (
-                <button onClick={handleSavePreferences} className="save-preferences-button">
-                    Save Preferences
-                </button>
-            )}
 
             <SettingsSidebar
                 settingsOpen={settingsOpen}
@@ -255,318 +238,159 @@ function ProfilePage() {
             />
 
             <button onClick={() => { setSettingsOpen(!settingsOpen); }}
-                className={"settings-button"}>
+                className="settings-button">
                 <Hamburger />
             </button>
 
-            { !isLoggedIn && (
-                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); }}
-                    className={`create-account-button 
-                    ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
-                    Create Account
-                </button>
-            )}
-
-            {/* PopUp for prompting user to sign in or create an account
-            type = prompt tells the popup what classname it needs, which is what changed
-            how the timed popup looks specifically */}
-            <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
-                <h3>Sign in or Create an Account to save filter preferences</h3>
-                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
-                    className="prompt-account-button">
-                    Create Account
-                </button>
-                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); setTimedPopup(false); }}
-                    className={"prompt-sign-button"}>
-                    Sign in
-                </button>
-            </PopUp>
-
-            {/* PopUp for creating an account, type = create tells the popup
-            what classname to use which changes the way the create prompt looks */}
-            <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
-                <form onSubmit={handleCreateSubmit}>
-                    <h2>Create an Account</h2>
-                    <div className="input-columns">
-                        <label>
-                            <input
-                                type="text"
-                                className = "entry-form"
-                                value={firstName}
-                                placeholder="First Name"
-                                onChange={handleFirstName}
-                            />
-                        </label>
-                        <label>
-                            <input
-                                type="text"
-                                className = "entry-form"
-                                value={lastName}
-                                placeholder="Last Name"
-                                onChange={handleLastName}
-                            />
-                        </label>
-                        <label>
-                            <input
-                                type="text"
-                                required
-                                className = "entry-form"
-                                value={emailCreate}
-                                placeholder="Email*"
-                                onChange={handleCreateEmail}
-                            />
-                        </label>
-                        <label>
-                            <input
-                                type="text"
-                                className = "entry-form"
-                                value={usernameCreate}
-                                placeholder="Username"
-                                onChange={handleCreateUsername}
-                            />
-                        </label>
-                        <label className = "password-label">
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                required
-                                className = "entry-form"
-                                value={passwordCreate}
-                                placeholder="Password*"
-                                onChange={handleCreatePassword}
-                            />
-                            <span className="eye" onClick={togglePasswordVisibility}>
-                                {showPassword ? <AiFillEye className = "eye-icon"/> 
-                                : <AiFillEyeInvisible className = "eye-icon"/>}
-                            </span>
-                        </label>
-                        <label className = "password-label">
-                            <input
-                                type={showConfirmPassword ? "text" : "password"}
-                                required
-                                className = "entry-form"
-                                value={confirmPassword}
-                                placeholder="Confirm Password*"
-                                onChange={handleConfirmPassword}
-                            />
-                            <span className="eye" onClick={toggleConfirmPasswordVisibility}>
-                                {showConfirmPassword ? <AiFillEye className = "eye-icon"/> 
-                                : <AiFillEyeInvisible className = "eye-icon"/>}
-                            </span>
-                        </label>
-                    </div>
-                    <button type="submit" className="submit-create-button">
-                        Create Account
-                    </button>
-
-                    {/* Remove later, just to show what is being inputted in the form */}
-                    {firstName && lastName && emailCreate && usernameCreate &&
-                        <p>Info: {firstName} {lastName} {emailCreate} {usernameCreate}</p>}
-                </form>
-            </PopUp>
-
-            { !isLoggedIn && (
-                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); }}
-                    className={`sign-in-button 
-                    ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
-                    Sign in
-                </button>
-            )}
-
-            {/* PopUp for signing in, type = sign in tells the pop up what classname to use 
-            which controls the way the sign in popup will look*/}
-            <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
-                <form onSubmit={handleSignInSubmit}>
-                    <h2>Sign in to your Account</h2>
-                    <div className="input-columns">
-                        <label>
-                            <input
-                                type="text"
-                                required
-                                className="entry-form"
-                                value={emailSignIn}
-                                placeholder="Email*"
-                                onChange={handleSignInEmail}
-                            />
-                        </label>
-                        <label className = "password-label">
-                            <input
-                                type={showSignInPassword ? "text" : "password"}
-                                required
-                                className="entry-form"
-                                value={passwordSignIn}
-                                placeholder="Password*"
-                                onChange={handleSignInPassword}
-                            />
-                            <span className="eye" onClick={toggleSignInPasswordVisibility}>
-                                {showSignInPassword ? <AiFillEye className = "eye-icon"/> 
-                                : <AiFillEyeInvisible className = "eye-icon"/>}
-                            </span>
-                        </label>
-                    </div>
-                    <button type="submit" className="submit-signin-button">
-                        Sign In
-                    </button>
-                </form>
-            </PopUp>
-
-            <div className="checkbox-section">
-                <div className="column">
-                    <h3 className="gapReduce">Dietary Restrictions: </h3>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Pescatarian"
-                            checked={filters.Pescatarian || false}
-                            onChange={handleChange}
-                        />
-                        Pescatarian
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Vegetarian"
-                            checked={filters.Vegetarian || false}
-                            onChange={handleChange}
-                        />
-                        Vegetarian
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Vegan"
-                            checked={filters.Vegan || false}
-                            onChange={handleChange}
-                        />
-                        Vegan
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="LactoseIntolerant"
-                            checked={filters.LactoseIntolerant || false}
-                            onChange={handleChange}
-                        />
-                        Lactose Intolerant
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="GlutenFree"
-                            checked={filters.GlutenFree || false}
-                            onChange={handleChange}
-                        />
-                        Gluten Free
-                    </label>
-                </div>
-
-                <div className="column">
-                    <h3 className="gapReduce">Allergens: </h3>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Peanut"
-                            checked={filters.Peanut || false}
-                            onChange={handleChange}
-                        />
-                        Peanut
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="TreeNut"
-                            checked={filters.TreeNut || false}
-                            onChange={handleChange}
-                        />
-                        Tree Nuts
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Fish"
-                            checked={filters.Fish || false}
-                            onChange={handleChange}
-                        />
-                        Fish
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Shellfish"
-                            checked={filters.Shellfish || false}
-                            onChange={handleChange}
-                        />
-                        Shellfish
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Seasame"
-                            checked={filters.Seasame || false}
-                            onChange={handleChange}
-                        />
-                        Seasame
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Dairy"
-                            checked={filters.Dairy || false}
-                            onChange={handleChange}
-                        />
-                        Milk
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Eggs"
-                            checked={filters.Eggs || false}
-                            onChange={handleChange}
-                        />
-                        Eggs
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Soybeans"
-                            checked={filters.Soybeans || false}
-                            onChange={handleChange}
-                        />
-                        Soybeans
-                    </label>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="Wheat"
-                            checked={filters.Wheat || false}
-                            onChange={handleChange}
-                        />
-                        Wheat
-                    </label>
-                </div>
-            </div>
-
-            { isLoggedIn && (
+            {isLoggedIn && (
                 <button onClick={handleLogOut} className="log-out-button">
                     Log Out
                 </button>
             )}
 
-            {/* Used to display selection, will remove later */}
-            {selectedItems.length > 0 && (
-                <p>Selected: {selectedItems.join(", ")}</p>
+            {!isLoggedIn && (
+                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); }}
+                    className={`create-account-button ${buttonPopup ? "" : timedPopup ? "hidden" : "active"}`}>
+                    Create Account
+                </button>
             )}
+
+            {!isLoggedIn && (
+                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); }}
+                    className={`sign-in-button ${signInPopup ? "" : timedPopup ? "hidden" : "active"}`}>
+                    Sign In
+                </button>
+            )}
+
+            {/* Prompt popup */}
+            <PopUp trigger={timedPopup} setTrigger={setTimedPopup} type="prompt">
+                <h3>Sign in or create an account to save your preferences</h3>
+                <button onClick={() => { setButtonPopup(true); setSignInPopup(false); setTimedPopup(false); }}
+                    className="prompt-account-button">
+                    Create Account
+                </button>
+                <button onClick={() => { setSignInPopup(true); setButtonPopup(false); setTimedPopup(false); }}
+                    className="prompt-sign-button">
+                    Sign In
+                </button>
+            </PopUp>
+
+            {/* Create account popup */}
+            <PopUp trigger={buttonPopup} setTrigger={setButtonPopup} type="create">
+                <form onSubmit={handleCreateSubmit}>
+                    <h2>Create an Account</h2>
+                    <div className="input-columns">
+                        <label>
+                            <input type="text" className="entry-form" value={firstName}
+                                placeholder="First Name" onChange={handleFirstName} />
+                        </label>
+                        <label>
+                            <input type="text" className="entry-form" value={lastName}
+                                placeholder="Last Name" onChange={handleLastName} />
+                        </label>
+                        <label>
+                            <input type="text" required className="entry-form" value={emailCreate}
+                                placeholder="Email*" onChange={handleCreateEmail} />
+                        </label>
+                        <label>
+                            <input type="text" className="entry-form" value={usernameCreate}
+                                placeholder="Username" onChange={handleCreateUsername} />
+                        </label>
+                        <label className="password-label">
+                            <input type={showPassword ? "text" : "password"} required
+                                className="entry-form" value={passwordCreate}
+                                placeholder="Password*" onChange={handleCreatePassword} />
+                            <span className="eye" onClick={togglePasswordVisibility}>
+                                {showPassword ? <AiFillEye className="eye-icon" /> : <AiFillEyeInvisible className="eye-icon" />}
+                            </span>
+                        </label>
+                        <label className="password-label">
+                            <input type={showConfirmPassword ? "text" : "password"} required
+                                className="entry-form" value={confirmPassword}
+                                placeholder="Confirm Password*" onChange={handleConfirmPassword} />
+                            <span className="eye" onClick={toggleConfirmPasswordVisibility}>
+                                {showConfirmPassword ? <AiFillEye className="eye-icon" /> : <AiFillEyeInvisible className="eye-icon" />}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-create-button">Create Account</button>
+                </form>
+            </PopUp>
+
+            {/* Sign in popup */}
+            <PopUp trigger={signInPopup} setTrigger={setSignInPopup} type="sign-in">
+                <form onSubmit={handleSignInSubmit}>
+                    <h2>Sign In</h2>
+                    <div className="input-columns">
+                        <label>
+                            <input type="text" required className="entry-form" value={emailSignIn}
+                                placeholder="Email*" onChange={handleSignInEmail} />
+                        </label>
+                        <label className="password-label">
+                            <input type={showSignInPassword ? "text" : "password"} required
+                                className="entry-form" value={passwordSignIn}
+                                placeholder="Password*" onChange={handleSignInPassword} />
+                            <span className="eye" onClick={toggleSignInPasswordVisibility}>
+                                {showSignInPassword ? <AiFillEye className="eye-icon" /> : <AiFillEyeInvisible className="eye-icon" />}
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" className="submit-signin-button">Sign In</button>
+                </form>
+            </PopUp>
+
+            {/* Main profile card */}
+            <div className="profile-card">
+                <div className="profile-card-header">
+                    <div className="profile-avatar"><img src={gopherSvg} alt="Go Gopher" /></div>
+                    <div>
+                        <h1 className="profile-title">My Profile</h1>
+                        <p className="profile-subtitle">Manage your dietary preferences and allergens</p>
+                    </div>
+                </div>
+
+                <div className="preferences-section">
+                    <p className="preferences-section-title">Dietary Restrictions</p>
+                    <div className="checkbox-grid">
+                        <label><input type="checkbox" name="Pescatarian" checked={filters.Pescatarian || false} onChange={handleChange} />Pescatarian</label>
+                        <label><input type="checkbox" name="Vegetarian" checked={filters.Vegetarian || false} onChange={handleChange} />Vegetarian</label>
+                        <label><input type="checkbox" name="Vegan" checked={filters.Vegan || false} onChange={handleChange} />Vegan</label>
+                        <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleChange} />Lactose Free</label>
+                        <label><input type="checkbox" name="GlutenFree" checked={filters.GlutenFree || false} onChange={handleChange} />Gluten Free</label>
+                    </div>
+                </div>
+
+                <div className="preferences-section">
+                    <p className="preferences-section-title">Allergens</p>
+                    <div className="checkbox-grid">
+                        <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleChange} />Peanut</label>
+                        <label><input type="checkbox" name="Tree Nut" checked={filters["Tree Nut"] || false} onChange={handleChange} />Tree Nuts</label>
+                        <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleChange} />Fish</label>
+                        <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleChange} />Shellfish</label>
+                        <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleChange} />Sesame</label>
+                        <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleChange} />Dairy</label>
+                        <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleChange} />Eggs</label>
+                        <label><input type="checkbox" name="Soy" checked={filters.Soy || false} onChange={handleChange} />Soy</label>
+                        <label><input type="checkbox" name="Wheat" checked={filters.Wheat || false} onChange={handleChange} />Wheat/Gluten</label>
+                    </div>
+                </div>
+
+                {selectedItems.length > 0 && (
+                    <div className="selected-tags">
+                        {selectedItems.map(item => (
+                            <span key={item} className="selected-tag">{item}</span>
+                        ))}
+                    </div>
+                )}
+
+                {isLoggedIn && (
+                    <div className="profile-card-footer">
+                        <button onClick={handleSavePreferences} className="profile-save-btn">
+                            Save Preferences
+                        </button>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

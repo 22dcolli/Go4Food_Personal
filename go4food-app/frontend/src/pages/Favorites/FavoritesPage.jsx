@@ -14,23 +14,27 @@ function FavoritesPage() {
     }, []);
 
   return (
-    <div>
-        <div className="favorites-background" />
-        <SettingsSidebar
-            settingsOpen={settingsOpen}
-            setSettingsOpen={setSettingsOpen}
-            finderOption={source === "Results" ? "Results" : "Finder3"}
-            iconOption="Favorites"
-        />
-        <button onClick={() => {setSettingsOpen(!settingsOpen)}}
-            className={"settings-button"}>
-            <Hamburger />
-        </button>
-        <div className="favorites-text">
-            <h1>Favorites Page</h1>
-            <p>This is where your favorite searches will be displayed.</p>
-            <p>Coming Soon!</p>
-        </div>
+    <div className="favoritesPage">
+      {/* <div className="favorites-background" /> */}
+      <SettingsSidebar
+        settingsOpen={settingsOpen}
+        setSettingsOpen={setSettingsOpen}
+        finderOption={source === "Results" ? "Results" : "Finder3"}
+        iconOption="Favorites"
+      />
+      <button onClick={() => { setSettingsOpen(!settingsOpen); }}
+        className="settings-button">
+        <Hamburger />
+      </button>
+
+      <div className="favorites-card">
+        <span className="favorites-icon">♡</span>
+        <h1 className="favorites-title">Favorites</h1>
+        <p className="favorites-description">
+          Your saved menu items and restaurants will appear here.
+        </p>
+        <span className="favorites-coming-soon">Coming Soon</span>
+      </div>
     </div>
   );
 }

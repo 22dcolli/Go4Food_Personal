@@ -50,6 +50,7 @@ function ResultsPage() {
   );
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mobileView, setMobileView] = useState('list');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [coords, setCoords] = useState({ lat: null, lon: null });
@@ -185,6 +186,14 @@ function ResultsPage() {
   }, [filters]);
 
   useEffect(() => {
+    sessionStorage.setItem("distance", String(distance));
+  }, [distance]);
+
+  useEffect(() => {
+    sessionStorage.setItem("price", String(price));
+  }, [price]);
+
+  useEffect(() => {
     const stateToSave = {
       item,
       distance,
@@ -232,166 +241,50 @@ function ResultsPage() {
   return (
     <div className="resultsPage">
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-        <button onClick={() => setSidebarOpen(false)} className="close-button">
-          Back
-        </button>
-        <button onClick={applyButtonLogic} className="apply-button">
-          Apply Filters
-        </button>
-
-        <div className="slider-group">
-          <label>Within This Distance: {distance} miles</label>
-          <input
-            type="range"
-            min="1"
-            max="50"
-            value={distance}
-            onChange={(e) => setDistance(Number(e.target.value))}
-          />
-
-          <label>Max Price: ${price}</label>
-          <input
-            type="range"
-            min="1"
-            max="100"
-            value={price}
-            onChange={(e) => setPrice(Number(e.target.value))}
-          />
+        <div className="sidebar-filter-header">
+          <span className="sidebar-filter-title">Filters</span>
+          <button onClick={() => setSidebarOpen(false)} className="filter-close-btn">✕</button>
         </div>
 
-        <div className="checkbox-row">
-          <div className="checkbox-column">
-            <h3 className="title">Dietary Restrictions:</h3>
-            <label>
-              <input
-                type="checkbox"
-                name="Pescatarian"
-                checked={filters.Pescatarian || false}
-                onChange={handleFilterChange}
-              />
-              Pescatarian
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Vegetarian"
-                checked={filters.Vegetarian || false}
-                onChange={handleFilterChange}
-              />
-              Vegetarian
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Vegan"
-                checked={filters.Vegan || false}
-                onChange={handleFilterChange}
-              />
-              Vegan
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="LactoseIntolerant"
-                checked={filters.LactoseIntolerant || false}
-                onChange={handleFilterChange}
-              />
-              Lactose Intolerant
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="GlutenFree"
-                checked={filters.GlutenFree || false}
-                onChange={handleFilterChange}
-              />
-              Gluten Free
-            </label>
+        <div className="sidebar-filter-body">
+          <div className="slider-group">
+            <label>Within this distance: {distance} miles</label>
+            <input type="range" min="1" max="50" value={distance}
+              onChange={(e) => setDistance(Number(e.target.value))} />
+            <label>Max price: ${price}</label>
+            <input type="range" min="1" max="100" value={price}
+              onChange={(e) => setPrice(Number(e.target.value))} />
           </div>
-          <div className="checkbox-column">
-            <h3 className="title">Allergens:</h3>
-            <label>
-              <input
-                type="checkbox"
-                name="Peanut"
-                checked={filters.Peanut || false}
-                onChange={handleFilterChange}
-              />
-              Peanut
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="TreeNut"
-                checked={filters.TreeNut || false}
-                onChange={handleFilterChange}
-              />
-              Tree Nuts
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Fish"
-                checked={filters.Fish || false}
-                onChange={handleFilterChange}
-              />
-              Fish
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Shellfish"
-                checked={filters.Shellfish || false}
-                onChange={handleFilterChange}
-              />
-              Shellfish
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Soybeans"
-                checked={filters.Soybeans || false}
-                onChange={handleFilterChange}
-              />
-              Soybeans
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Seasame"
-                checked={filters.Seasame || false}
-                onChange={handleFilterChange}
-              />
-              Seasame
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Dairy"
-                checked={filters.Dairy || false}
-                onChange={handleFilterChange}
-              />
-              Dairy
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Eggs"
-                checked={filters.Eggs || false}
-                onChange={handleFilterChange}
-              />
-              Eggs
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                name="Wheat"
-                checked={filters.Wheat || false}
-                onChange={handleFilterChange}
-              />
-              Wheat
-            </label>
+
+          <div className="filter-section">
+            <p className="filter-section-title">Dietary Restrictions</p>
+            <div className="filter-checkbox-grid">
+              <label><input type="checkbox" name="Pescatarian" checked={filters.Pescatarian || false} onChange={handleFilterChange} />Pescatarian</label>
+              <label><input type="checkbox" name="Vegetarian" checked={filters.Vegetarian || false} onChange={handleFilterChange} />Vegetarian</label>
+              <label><input type="checkbox" name="Vegan" checked={filters.Vegan || false} onChange={handleFilterChange} />Vegan</label>
+              <label><input type="checkbox" name="LactoseIntolerant" checked={filters.LactoseIntolerant || false} onChange={handleFilterChange} />Lactose Free</label>
+              <label><input type="checkbox" name="GlutenFree" checked={filters.GlutenFree || false} onChange={handleFilterChange} />Gluten Free</label>
+            </div>
           </div>
+
+          <div className="filter-section">
+            <p className="filter-section-title">Allergens</p>
+            <div className="filter-checkbox-grid">
+              <label><input type="checkbox" name="Peanut" checked={filters.Peanut || false} onChange={handleFilterChange} />Peanut</label>
+              <label><input type="checkbox" name="Tree Nut" checked={filters["Tree Nut"] || false} onChange={handleFilterChange} />Tree Nuts</label>
+              <label><input type="checkbox" name="Fish" checked={filters.Fish || false} onChange={handleFilterChange} />Fish</label>
+              <label><input type="checkbox" name="Shellfish" checked={filters.Shellfish || false} onChange={handleFilterChange} />Shellfish</label>
+              <label><input type="checkbox" name="Sesame" checked={filters.Sesame || false} onChange={handleFilterChange} />Sesame</label>
+              <label><input type="checkbox" name="Dairy" checked={filters.Dairy || false} onChange={handleFilterChange} />Dairy</label>
+              <label><input type="checkbox" name="Eggs" checked={filters.Eggs || false} onChange={handleFilterChange} />Eggs</label>
+              <label><input type="checkbox" name="Soy" checked={filters.Soy || false} onChange={handleFilterChange} />Soy</label>
+              <label><input type="checkbox" name="Gluten" checked={filters.Gluten || false} onChange={handleFilterChange} />Wheat/Gluten</label>
+            </div>
+          </div>
+        </div>
+
+        <div className="sidebar-filter-footer">
+          <button onClick={applyButtonLogic} className="filter-apply-btn">Apply Filters</button>
         </div>
       </aside>
 
@@ -406,7 +299,7 @@ function ResultsPage() {
           setSidebarOpen(!sidebarOpen);
           setSettingsOpen(false);
         }}
-        className="filters-button results-floating-button"
+        className="results-floating-button"
       >
         Filters
       </button>
@@ -421,7 +314,22 @@ function ResultsPage() {
         <Hamburger />
       </button>
 
-      <div className="results-layout">
+      <div className="mobile-tab-bar">
+        <button
+          className={`mobile-tab ${mobileView === 'list' ? 'active' : ''}`}
+          onClick={() => setMobileView('list')}
+        >
+          Results
+        </button>
+        <button
+          className={`mobile-tab ${mobileView === 'map' ? 'active' : ''}`}
+          onClick={() => setMobileView('map')}
+        >
+          Map
+        </button>
+      </div>
+
+      <div className={`results-layout mobile-${mobileView}`}>
         <section className="results-panel">
           <div className="results-topbar">
             <form onSubmit={handleSubmit} className="results-search-form">
@@ -441,17 +349,20 @@ function ResultsPage() {
               <button className="toolbar-button" onClick={() => { sessionStorage.setItem("settingsPathOption", "Find"); navigate('/home') }}>
                 New Search
               </button>
-
-              <select
-                className="sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="relevance">Sort by Relevance</option>
-                <option value="distance">Sort by Distance</option>
-                <option value="price">Sort by Price</option>
-                <option value="name">Sort by Name</option>
-              </select>
+              <div className='sort-select-wrap'>
+                <select
+                  className="sort-select"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                >
+                  <option value="relevance">Sort by Relevance</option>
+                  <option value="distance">Sort by Distance</option>
+                  <option value="price">Sort by Price</option>
+                  <option value="name">Sort by Name</option>
+                </select>
+                {/* Custom arrow since default select arrows can't be styled */}
+                <span className="sort-select-arrow">▼</span> 
+              </div>
             </div>
           </div>
 
@@ -460,7 +371,7 @@ function ResultsPage() {
             {!loading && error && <p className="error-text">{error}</p>}
             {!loading && !error && (
               <p>
-                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{searchParams.get('q') || ''}"
+                {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for "{((sortedResults.length === 0 ? item==='' ? '' : item : item) || '')}"
               </p>
             )}
           </div>
