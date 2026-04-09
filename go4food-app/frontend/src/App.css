@@ -570,7 +570,7 @@ input:focus::placeholder {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 0.5rem; /* optional, keeps scrollbar off cards a bit */
+  padding-right: 0.75rem; 
 }
 
 .result-card {
