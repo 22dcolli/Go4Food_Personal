@@ -442,9 +442,13 @@ input:focus::placeholder {
 .results-panel {
   background: #6AD7E5;
   padding: 1rem;
-  overflow-y: auto;
   height: 100vh;
   box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* important: panel itself should not scroll */
+  min-height: 0;      /* important for nested scrolling */
 }
 
 .map-panel {
@@ -459,6 +463,7 @@ input:focus::placeholder {
 
 .results-topbar {
   padding-top: 4.8rem;
+  flex-shrink: 0;
 }
 
 .results-search-form {
@@ -495,7 +500,7 @@ input:focus::placeholder {
   display: flex;
   gap: 0.6rem;
   align-items: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
 .toolbar-button {
@@ -550,16 +555,22 @@ input:focus::placeholder {
 
 .results-summary {
   text-align: left;
-  margin-bottom: 1rem;
+  margin-bottom: 0rem;
   color: #102733;
   font-weight: 600;
   font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 .results-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.5rem; /* optional, keeps scrollbar off cards a bit */
 }
 
 .result-card {

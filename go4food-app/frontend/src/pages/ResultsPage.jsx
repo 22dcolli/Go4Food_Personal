@@ -375,7 +375,7 @@ function ResultsPage() {
               </p>
             )}
           </div>
-
+          
           <div className="results-list">
             {sortedResults.map((result) => (
               <ResultCard
