@@ -312,13 +312,12 @@
   .create-account-button,
   .sign-in-button,
   .log-out-button {
-    font-size: 13px;
-    padding: 6px 12px;
-    top: 1rem;
+  
+    top: 2rem;
   }
 
   .create-account-button {
-    right: 7.5rem;
+    right: 9rem;
   }
 
   .profile-card {
@@ -335,9 +334,32 @@
   }
 }
 
+@media (max-width: 560px) {
+  .create-account-button {
+    right: 9rem;
+  }
+
+  .entry-form {
+    width: 260px;
+  }
+
+  .submit-create-button,
+  .submit-signin-button {
+    width: 260px;
+  }
+
+  .prompt-account-button {
+    right: 9%;
+  }
+
+  .prompt-sign-button {
+    left: 9%;
+  }
+}
+
 @media (max-width: 400px) {
   .create-account-button {
-    right: 6rem;
+    right: 8rem;
   }
 
   .entry-form {
@@ -350,10 +372,70 @@
   }
 
   .prompt-account-button {
-    right: 5%;
+    right: 3%;
+    padding: 10px 0px;
+    font-size: 14px;
   }
 
   .prompt-sign-button {
-    left: 5%;
+    left: 3%;
+    padding: 10px 0px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .create-account-button {
+    right: 7rem;
+    font-size: 13px;
+  }
+  .sign-in-button {
+    font-size: 13px;
+  }
+
+  .entry-form {
+    width: 220px;
+  }
+
+  .submit-create-button,
+  .submit-signin-button {
+    width: 220px;
+  }
+
+  .prompt-account-button {
+    right: 1%;
+    padding: 8px 0px;
+    font-size: 13px;
+  }
+
+  .prompt-sign-button {
+    left: 1%;
+    padding: 8px 0px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profilePage .profile-mobile-settings-button {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: auto;
+    z-index: 20;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profilePage .log-out-button,
+  .profilePage .create-account-button,
+  .profilePage .sign-in-button {
+    position: absolute;
+    top: 2rem;
+    z-index: 20;
+  }
+  .profilePage .log-out-button {
+    right: 2rem;
   }
 }

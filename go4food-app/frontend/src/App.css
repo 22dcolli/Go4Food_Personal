@@ -181,6 +181,7 @@ input:focus::placeholder {
 
 /* ===== HAMBURGER BUTTON ===== */
 
+.filters-setting-button,
 .settings-button {
   position: fixed;
   top: 2rem;
@@ -199,6 +200,12 @@ input:focus::placeholder {
   justify-content: center;
 }
 
+.filters-setting-button {
+  top: 2rem;
+  left: 1.15rem;
+}
+
+.filters-setting-button:hover,
 .settings-button:hover {
   background: rgba(255, 255, 255, 1);
 }
@@ -243,7 +250,7 @@ input:focus::placeholder {
 .results-floating-button {
   position: fixed;
   top: 2rem;
-  left: 18rem;
+  left: 19.80rem;
   font-size: 20px;
   border-radius: 10px;
   padding: 7px 12px;
@@ -790,25 +797,25 @@ input:focus::placeholder {
 }
 @media (max-width: 1100px) {
   .results-floating-button {
-    left: calc(420px - 100px - 2.5rem);
+    left: calc(420px - 88px - 2.5rem);
   }
 }
 
 @media (max-width: 900px) {
   .results-floating-button {
-    left: calc(100% - 100px - 1rem);
+    left: calc(100% - 88px - 1rem);
   }
 }
 
 @media (max-width: 768px) {
   .results-floating-button {
     top: calc(47px + 1rem);
-    left: calc(100% - 100px - 1rem);
+    left: calc(100% - 88px - 1rem);
   }
   @media (max-width: 480px) {
     .results-floating-button {
       top: 5rem;
-      left: calc(100% - 100px - 1rem);
+      left: calc(100% - 88px - 1rem);
     }
   }
 }
@@ -859,6 +866,7 @@ input:focus::placeholder {
     height: calc(100vh - 47px);
   }
 
+  .filters-setting-button,
   .settings-button {
     top: calc(47px + 1rem);
   }
@@ -915,6 +923,7 @@ input:focus::placeholder {
     right: 1rem;
   }
 
+  .filters-setting-button,
   .settings-button {
     top: 5rem;
     left: 1rem;
