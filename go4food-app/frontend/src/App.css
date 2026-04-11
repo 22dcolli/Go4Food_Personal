@@ -433,6 +433,7 @@ input:focus::placeholder {
 /* ===== RESULTS PAGE ===== */
 
 .resultsPage {
+  position: relative;
   display: flex;
   min-height: 100vh;
   overflow-x: hidden;
@@ -873,6 +874,21 @@ input:focus::placeholder {
 
   .filters-button {
     top: calc(47px + 1rem);
+  }
+
+  .resultsPage .results-panel {
+    height: auto;
+    overflow: visible;
+  }
+
+  .resultsPage .results-list {
+    overflow-y: visible;
+  }
+
+  .resultsPage .filters-setting-button,
+  .resultsPage .results-floating-button {
+    position: absolute;
+    z-index: 20;
   }
 
   .sidebar {
