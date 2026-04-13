@@ -238,7 +238,7 @@ function ProfilePage() {
             />
 
             <button onClick={() => { setSettingsOpen(!settingsOpen); }}
-                className="settings-button">
+                className="settings-button profile-mobile-settings-button">
                 <Hamburger />
             </button>
 

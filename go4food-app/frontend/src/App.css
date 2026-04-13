@@ -181,6 +181,7 @@ input:focus::placeholder {
 
 /* ===== HAMBURGER BUTTON ===== */
 
+.filters-setting-button,
 .settings-button {
   position: fixed;
   top: 2rem;
@@ -199,6 +200,12 @@ input:focus::placeholder {
   justify-content: center;
 }
 
+.filters-setting-button {
+  top: 2rem;
+  left: 1.15rem;
+}
+
+.filters-setting-button:hover,
 .settings-button:hover {
   background: rgba(255, 255, 255, 1);
 }
@@ -228,8 +235,8 @@ input:focus::placeholder {
   top: 2rem;
   right: 2rem;
   font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
+  border-radius: 10px;
+  padding: 7px 12px;
   background-color: rgba(255, 255, 255, 0.85);
   border: none;
   font-weight: 600;
@@ -243,10 +250,10 @@ input:focus::placeholder {
 .results-floating-button {
   position: fixed;
   top: 2rem;
-  left: 18rem;
+  left: 19.80rem;
   font-size: 20px;
-  border-radius: 20px;
-  padding: 8px 15px;
+  border-radius: 10px;
+  padding: 7px 12px;
   background-color: rgba(255, 255, 255, 0.85);
   border: none;
   font-weight: 600;
@@ -426,6 +433,7 @@ input:focus::placeholder {
 /* ===== RESULTS PAGE ===== */
 
 .resultsPage {
+  position: relative;
   display: flex;
   min-height: 100vh;
   overflow-x: hidden;
@@ -442,9 +450,13 @@ input:focus::placeholder {
 .results-panel {
   background: #6AD7E5;
   padding: 1rem;
-  overflow-y: auto;
   height: 100vh;
   box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* important: panel itself should not scroll */
+  min-height: 0;      /* important for nested scrolling */
 }
 
 .map-panel {
@@ -459,6 +471,7 @@ input:focus::placeholder {
 
 .results-topbar {
   padding-top: 4.8rem;
+  flex-shrink: 0;
 }
 
 .results-search-form {
@@ -495,7 +508,7 @@ input:focus::placeholder {
   display: flex;
   gap: 0.6rem;
   align-items: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
 .toolbar-button {
@@ -550,16 +563,22 @@ input:focus::placeholder {
 
 .results-summary {
   text-align: left;
-  margin-bottom: 1rem;
+  margin-bottom: 0rem;
   color: #102733;
   font-weight: 600;
   font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 .results-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.75rem; 
 }
 
 .result-card {
@@ -779,25 +798,25 @@ input:focus::placeholder {
 }
 @media (max-width: 1100px) {
   .results-floating-button {
-    left: calc(420px - 100px - 2.5rem);
+    left: calc(420px - 88px - 2.5rem);
   }
 }
 
 @media (max-width: 900px) {
   .results-floating-button {
-    left: calc(100% - 100px - 1rem);
+    left: calc(100% - 88px - 1rem);
   }
 }
 
 @media (max-width: 768px) {
   .results-floating-button {
     top: calc(47px + 1rem);
-    left: calc(100% - 100px - 1rem);
+    left: calc(100% - 88px - 1rem);
   }
   @media (max-width: 480px) {
     .results-floating-button {
       top: 5rem;
-      left: calc(100% - 100px - 1rem);
+      left: calc(100% - 88px - 1rem);
     }
   }
 }
@@ -848,12 +867,28 @@ input:focus::placeholder {
     height: calc(100vh - 47px);
   }
 
+  .filters-setting-button,
   .settings-button {
     top: calc(47px + 1rem);
   }
 
   .filters-button {
     top: calc(47px + 1rem);
+  }
+
+  .resultsPage .results-panel {
+    height: auto;
+    overflow: visible;
+  }
+
+  .resultsPage .results-list {
+    overflow-y: visible;
+  }
+
+  .resultsPage .filters-setting-button,
+  .resultsPage .results-floating-button {
+    position: absolute;
+    z-index: 20;
   }
 
   .sidebar {
@@ -904,6 +939,7 @@ input:focus::placeholder {
     right: 1rem;
   }
 
+  .filters-setting-button,
   .settings-button {
     top: 5rem;
     left: 1rem;

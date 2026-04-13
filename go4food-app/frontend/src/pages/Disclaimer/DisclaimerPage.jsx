@@ -36,7 +36,7 @@ function DisclaimerPage() {
                 onClick={() => {
                     setSettingsOpen(!settingsOpen);
                 }}
-                className={"settings-button"}
+                className={"settings-button disclaimer-mobile-settings-button"}
             >
                 <Hamburger />
             </button>

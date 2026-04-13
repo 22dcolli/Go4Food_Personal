@@ -38,7 +38,7 @@ function ContactPage(){
                 onClick={() => {
                     setSettingsOpen(!settingsOpen);
                 }}
-                className={"settings-button"}
+                className={"settings-button contact-mobile-settings-button"}
             >
                 <Hamburger />
             </button>

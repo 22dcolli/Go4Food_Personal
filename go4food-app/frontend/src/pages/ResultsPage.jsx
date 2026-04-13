@@ -309,7 +309,7 @@ function ResultsPage() {
           setSettingsOpen(!settingsOpen);
           setSidebarOpen(false);
         }}
-        className="settings-button"
+        className="filters-setting-button"
       >
         <Hamburger />
       </button>
@@ -375,7 +375,7 @@ function ResultsPage() {
               </p>
             )}
           </div>
-
+          
           <div className="results-list">
             {sortedResults.map((result) => (
               <ResultCard
