@@ -6,13 +6,14 @@ import DisclaimerPage from './pages/Disclaimer/DisclaimerPage';
 import ContactPage from './pages/Contacts/ContactPage';
 import FavoritesPage from './pages/Favorites/FavoritesPage';
 import ListPage from './pages/ListPage';
-
+import ResultsPage from './pages/ResultsPage';
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/home" element={<HomePage />} />
+      <Route path="/results" element={<ResultsPage />} />
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/disclaimer" element={<DisclaimerPage />} />
       <Route path="/contact" element={<ContactPage />} />

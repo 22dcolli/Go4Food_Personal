@@ -103,6 +103,26 @@ func (h *UserHandler) GetUserByID(c *gin.Context) {
 	c.JSON(http.StatusOK, user)
 }
 
+// Gets the user's allergens by user ID
+func (h *UserHandler) GetUserAllergensByID(c *gin.Context) {
+	// Get the ID from URL
+	id := c.Param("id")
+	// Convert the ID to an int64 for use in the database query
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+	// Query database by calling function in db package
+	allergens, err := db.GetUserAllergensByID(h.db, idInt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve user allergens"})
+		return
+	}
+
+	c.JSON(http.StatusOK, allergens)
+}
+
 // Gets the user by email
 func (h *UserHandler) GetUserByEmail(c *gin.Context) {
 	// Get the email from URL
@@ -143,9 +163,7 @@ func (h *UserHandler) LoginValidation(c *gin.Context) {
 	}
 
 	// Compare the hashed password in the database with the one given by the user
-	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password));
-	// Does not match
-	err != nil {
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password)); err != nil {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
 		return
 	}
@@ -165,7 +183,6 @@ func (h *UserHandler) LoginValidation(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{"token": tokenString})
-
 }
 
 // Updates the specific user by ID
@@ -194,6 +211,32 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 	c.JSON(http.StatusOK, updatedUser)
 }
 
+// Updates the user's allergens by user ID
+func (h *UserHandler) UpdateUserAllergens(c *gin.Context) {
+	// Get id and convert to int64
+	id := c.Param("id")
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid user ID"})
+		return
+	}
+
+	// Get the model, make it a list since a user can have multiple allergens
+	var req []models.UserAllergy
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Tell the db to update by calling function in db package
+	if err := db.UpdateUserAllergens(h.db, idInt, req); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update user allergens"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "User allergens updated successfully"})
+}
+
 // Deletes the user in db by ID
 func (h *UserHandler) DeleteUser(c *gin.Context) {
 	id := c.Param("id")
@@ -209,16 +252,16 @@ func (h *UserHandler) DeleteUser(c *gin.Context) {
 
 	// Return that user was deleted if no errors, and a status
 	c.JSON(http.StatusOK, gin.H{"message": "User deleted successfully"})
-
 }
 
 // Get all restaurants that match the user's food search
 func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
-
 	// Define query parameters
 	item := c.Query("item")
-	distance := c.Query("distance")
-	price := c.Query("price")
+	distanceStr := c.Query("distance")
+	priceStr := c.Query("price")
+	// Allergens is a list which can be more than one, so use QueryArray
+	allergens := c.QueryArray("allergens")
 
 	// See if there is an item query parameter, if not return error
 	if item == "" {
@@ -226,19 +269,61 @@ func (h *RestHandler) GetAllRestaurants(c *gin.Context) {
 		return
 	}
 
-	log.Printf("Received query parameters: item=%s, distance=%s, price=%s", item, distance, price)
+	var maxDistance *float64
+	var maxPrice *float64
+	var lat *float64
+	var lon *float64
 
-	// Call the GetAllRestaurants function to get restaurants from database that match the user's input
-	items, err := db.GetAllRestaurants(h.db, item)
+	if distanceStr != "" {
+		d, err := strconv.ParseFloat(distanceStr, 64)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid distance"})
+			return
+		}
+		maxDistance = &d
+	}
+
+	if priceStr != "" {
+		p, err := strconv.ParseFloat(priceStr, 64)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid price"})
+			return
+		}
+		maxPrice = &p
+	}
+
+	// These optional coordinates let the backend calculate distance from the user.
+	if latStr := c.Query("lat"); latStr != "" {
+		v, err := strconv.ParseFloat(latStr, 64)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid lat"})
+			return
+		}
+		lat = &v
+	}
+
+	if lonStr := c.Query("lon"); lonStr != "" {
+		v, err := strconv.ParseFloat(lonStr, 64)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid lon"})
+			return
+		}
+		lon = &v
+	}
+
+	log.Printf("Received query parameters: item=%s, distance=%s, price=%s", item, distanceStr, priceStr)
+
+	results, err := db.SearchRestaurants(h.db, item, maxDistance, maxPrice, lat, lon, allergens)
 	if err != nil {
 		log.Printf("Error querying database: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to query database"})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{
-		"item":    item,
-		"results": items,
-		"count":   len(items),
+
+	c.JSON(http.StatusOK, models.SearchResponse{
+		Item:    item,
+		Count:   len(results),
+		Results: results,
 	})
 }
 

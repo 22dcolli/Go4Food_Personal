@@ -18,6 +18,8 @@ services:
       - "5173:5173"
     environment:
       - VITE_API_URL=http://localhost:8080
+      - VITE_GOOGLE_MAPS_API_KEY=${VITE_GOOGLE_MAPS_API_KEY}
+
     volumes:
       - ./frontend:/app
       - /app/node_modules
@@ -33,9 +35,10 @@ services:
       - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
-      # This will run the SQL scripts to initialize the database
-      - ./database/go4food_schema.sql:/docker-entrypoint-initdb.d/init.sql
+      # These SQL scripts initialize the schema first, then load the seed data.
+      - ./database/go4food_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02_seed.sql
+
 # This volume will keep the MySQL data persistent even if the container is removed
 volumes:
   mysql-data:
-

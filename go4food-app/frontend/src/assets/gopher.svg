@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Body -->
+  <ellipse cx="50" cy="62" rx="28" ry="30" fill="#6AD7E5"/>
+  <!-- Head -->
+  <ellipse cx="50" cy="35" rx="24" ry="22" fill="#6AD7E5"/>
+  <!-- Ears -->
+  <ellipse cx="30" cy="18" rx="7" ry="9" fill="#6AD7E5"/>
+  <ellipse cx="70" cy="18" rx="7" ry="9" fill="#6AD7E5"/>
+  <ellipse cx="30" cy="18" rx="4" ry="5.5" fill="#e8a0a0"/>
+  <ellipse cx="70" cy="18" rx="4" ry="5.5" fill="#e8a0a0"/>
+  <!-- Eye whites -->
+  <ellipse cx="40" cy="33" rx="9" ry="10" fill="white"/>
+  <ellipse cx="60" cy="33" rx="9" ry="10" fill="white"/>
+  <!-- Pupils -->
+  <circle cx="41" cy="34" r="5" fill="#1a1a2e"/>
+  <circle cx="61" cy="34" r="5" fill="#1a1a2e"/>
+  <!-- Eye shine -->
+  <circle cx="43" cy="32" r="1.5" fill="white"/>
+  <circle cx="63" cy="32" r="1.5" fill="white"/>
+  <!-- Snout -->
+  <ellipse cx="50" cy="44" rx="10" ry="7" fill="#c8eeef"/>
+  <!-- Nose -->
+  <ellipse cx="50" cy="41" rx="3.5" ry="2.5" fill="#1a1a2e"/>
+  <!-- Mouth -->
+  <path d="M44 47 Q50 52 56 47" stroke="#1a1a2e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Left arm -->
+  <ellipse cx="23" cy="66" rx="7" ry="11" fill="#6AD7E5" transform="rotate(-20 23 66)"/>
+  <!-- Right arm -->
+  <ellipse cx="77" cy="66" rx="7" ry="11" fill="#6AD7E5" transform="rotate(20 77 66)"/>
+  <!-- Belly -->
+  <ellipse cx="50" cy="65" rx="16" ry="18" fill="#c8eeef"/>
+  <!-- Feet -->
+  <ellipse cx="38" cy="90" rx="10" ry="6" fill="#5ab8c8"/>
+  <ellipse cx="62" cy="90" rx="10" ry="6" fill="#5ab8c8"/>
+</svg>
