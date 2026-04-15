@@ -20,7 +20,7 @@ type Number interface {
 
 // Reference curve points at scores 25, 50, 75, and 100
 var DEF_REF = y_value(0.5)
-var YREF = []float64{y_value(0.75), y_value(0.25), y_value(1), y_value(0)}
+var YREF = []float64{y_value(0.9185), y_value(0.0815), y_value(1), y_value(0)}
 
 // Returns the transformed y value of a score input 0-1 (i.e., 0-100)
 func y_value[N Number](n N) float64 {
