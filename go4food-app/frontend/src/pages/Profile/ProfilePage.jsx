@@ -71,6 +71,8 @@ function ProfilePage() {
         e.preventDefault();
         try {
             await createUser(emailCreate, passwordCreate, firstName, lastName);
+            const data = await userCredentials(emailCreate, passwordCreate);
+            sessionStorage.setItem("token", data.token);
             setIsLoggedIn(true);
             sessionStorage.setItem("isLoggedIn", "true");
             setTimedPopup(false);
@@ -84,6 +86,7 @@ function ProfilePage() {
         } catch (err) {
             alert("Failed to create account. Please try again.");
         }
+        
     }
 
     /* These functions are used for sign in purposes */
