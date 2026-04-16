@@ -1,63 +1,102 @@
-function ResultCard({ result, isSelected, onClick }) {
+function ResultCard({
+  result,
+  isSelected,
+  isHovered,
+  onClick,
+  onHoverStart,
+  onHoverEnd,
+  cardRef,
+}) {
   const matchedItem = result.matched_item || result.matchedItem || 'Item not available';
+
+  const hasDistance =
+    result.distance_miles !== undefined &&
+    result.distance_miles !== null &&
+    result.distance_miles >= 0;
+
+  // Support both naming styles just in case
+  const dietaryTags = result.dietary_tags || result.dietaryTags || [];
+  const allergens = result.allergens || [];
 
   return (
     <div
-      className={`result-card ${isSelected ? 'selected' : ''}`}
+      ref={cardRef}
+      className={`result-card ${isSelected ? 'selected' : ''} ${isHovered ? 'hovered' : ''}`}
       onClick={onClick}
+      onMouseEnter={onHoverStart}
+      onMouseLeave={onHoverEnd}
+      onFocus={onHoverStart}
+      onBlur={onHoverEnd}
+      onKeyDown={(e) => {
+        // Let keyboard users activate the card too
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-pressed={isSelected}
     >
+      <div className="result-card-selection-rail" />
+
       <div className="result-card-header">
-        <div>
-          <h3 className="result-restaurant-name">{result.name}</h3>
-          {/* Show the exact matched menu item clearly under the restaurant name */}
-          <p className="result-item-name">{matchedItem}</p>
+        <div className="result-title-block">
+          <h3 className="result-item-name">{matchedItem}</h3>
+          <p className="result-restaurant-name">{result.name}</p>
           <p className="result-address">{result.address}</p>
         </div>
+
+        {isSelected && (
+          <span className="result-card-badge">Selected</span>
+        )}
       </div>
 
-      <div className="result-main-row">
-        <div className="result-icon-box">🍽️</div>
+      <div className="result-meta-pill-row">
+        <span className="meta-pill strong">{result.price || 'Price N/A'}</span>
 
-        <div className="result-content">
-          <div className="result-price-item-row">
-            <span className="result-price">{result.price || 'Price N/A'}</span>
-          </div>
+        {hasDistance && (
+          <span className="meta-pill">{result.distance_miles.toFixed(2)} mi away</span>
+        )}
+      </div>
 
-          {result.distance_miles !== undefined && result.distance_miles !== null && (
-            <p className="result-distance">
-              {result.distance_miles.toFixed(2)} miles away
-            </p>
-          )}
+      {result.description && (
+        <p className="result-description">{result.description}</p>
+      )}
 
-          {result.description && (
-            <p className="result-description">{result.description}</p>
-          )}
-
-          {result.allergens?.length > 0 && (
-            <p className="result-meta">
-              <strong>Allergens:</strong> {result.allergens.join(', ')}
-            </p>
-          )}
-
-          {result.dietary_tags?.length > 0 && (
-            <p className="result-meta">
-              <strong>Dietary:</strong> {result.dietary_tags.join(', ')}
-            </p>
-          )}
-
-          {result.website_url && (
-            <a
-              href={result.website_url}
-              target="_blank"
-              rel="noreferrer"
-              className="more-info-link"
-              onClick={(e) => e.stopPropagation()}
-            >
-              More Information
-            </a>
-          )}
+      {dietaryTags.length > 0 && (
+        <div className="tag-row">
+          {dietaryTags.map((tag) => (
+            <span key={tag} className="tag-chip dietary">
+              {tag}
+            </span>
+          ))}
         </div>
-      </div>
+      )}
+
+      {allergens.length > 0 && (
+        <div className="tag-row">
+          {allergens.map((allergen) => (
+            <span key={allergen} className="tag-chip allergen">
+              {allergen}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {result.website_url && (
+        <div className="card-action-row">
+          <a
+            href={result.website_url}
+            target="_blank"
+            rel="noreferrer"
+            className="more-info-link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            Website
+          </a>
+        </div>
+      )}
     </div>
   );
 }
