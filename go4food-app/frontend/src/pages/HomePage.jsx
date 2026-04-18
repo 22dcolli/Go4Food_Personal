@@ -60,6 +60,11 @@ function HomePage() {
     setError(null);
 
     try {
+      // Save the current filter state before navigating away.
+      sessionStorage.setItem("distance", String(distance));
+      sessionStorage.setItem("price", String(price));
+      sessionStorage.setItem("filters", JSON.stringify(filters));
+
       // Instead of searching on the home page, we pass the search info to the results page.
       const params = new URLSearchParams({
         q: item.trim(),

@@ -68,12 +68,17 @@ function ResultsPage() {
   );
   const initialFilters = (() => {
     try {
-      if (persistedResultsState?.filters) {
-        return persistedResultsState.filters;
-      }
+      const urlAllergens = searchParams.getAll('allergens');
+      const stored = persistedResultsState?.filters ?? JSON.parse(sessionStorage.getItem('filters') || '{}');
+      const startingFilters = { ...stored };
 
-      const stored = sessionStorage.getItem('filters');
-      return stored ? JSON.parse(stored) : {};
+      urlAllergens.forEach((allergen) => {
+        if (allergen) {
+          startingFilters[allergen] = true;
+        }
+      });
+
+      return startingFilters;
     } catch {
       return persistedResultsState?.filters || {};
     }
@@ -277,6 +282,9 @@ function ResultsPage() {
     const params = new URLSearchParams();
     params.set('distance', String(distance));
     params.set('price', String(price));
+    Object.keys(filters)
+      .filter((key) => filters[key])
+      .forEach((filterName) => params.append('allergens', filterName));
     setSearchParams(params);
   }
 
@@ -292,6 +300,9 @@ function ResultsPage() {
     }
     params.set('distance', String(distance));
     params.set('price', String(price));
+    Object.keys(filters)
+      .filter((key) => filters[key])
+      .forEach((filterName) => params.append('allergens', filterName));
 
     setSearchParams(params);
   }
@@ -353,22 +364,6 @@ function ResultsPage() {
       selectedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [selectedId, sortedResults]);
-
-  const activeFilters = Object.keys(appliedFilters).filter((key) => appliedFilters[key]);
-
-  const removeFilter = (filterName) => {
-    setFilters((prev) => ({ ...prev, [filterName]: false }));
-    setAppliedFilters((prev) => ({ ...prev, [filterName]: false }));
-  };
-
-  const clearAllFilters = () => {
-    const cleared = {};
-    [...new Set([...Object.keys(filters), ...Object.keys(appliedFilters)])].forEach((key) => {
-      cleared[key] = false;
-    });
-    setFilters(cleared);
-    setAppliedFilters(cleared);
-  };
 
   const locationStatus =
     userLat != null && userLon != null
@@ -654,30 +649,6 @@ function ResultsPage() {
                   <span className="sort-select-arrow">▼</span>
                 </div>
               </div>
-
-              {activeFilters.length > 0 && (
-                <div className="filter-chip-row">
-                  {activeFilters.map((filterName) => (
-                    <button
-                      key={filterName}
-                      type="button"
-                      className="active-filter-chip"
-                      onClick={() => removeFilter(filterName)}
-                    >
-                      {filterName}
-                      <span className="chip-remove-button">✕</span>
-                    </button>
-                  ))}
-
-                  <button
-                    type="button"
-                    className="clear-filters-chip"
-                    onClick={clearAllFilters}
-                  >
-                    Clear filters
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 
