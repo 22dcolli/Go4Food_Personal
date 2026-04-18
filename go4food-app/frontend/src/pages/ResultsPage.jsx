@@ -66,6 +66,18 @@ function ResultsPage() {
   const initialPrice = Number(
     searchParams.get('price') ?? persistedResultsState?.price ?? 30
   );
+  const initialFilters = (() => {
+    try {
+      if (persistedResultsState?.filters) {
+        return persistedResultsState.filters;
+      }
+
+      const stored = sessionStorage.getItem('filters');
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return persistedResultsState?.filters || {};
+    }
+  })();
 
   // inputValue is what the user is typing right now
   // item is the actual search we have officially submitted
@@ -74,15 +86,10 @@ function ResultsPage() {
   const [item, setItem] = useState(initialQuery);
   const [distance, setDistance] = useState(initialDistance);
   const [price, setPrice] = useState(initialPrice);
-
-  const [filters, setFilters] = useState(() => {
-    try {
-      const stored = sessionStorage.getItem('filters');
-      return stored ? JSON.parse(stored) : persistedResultsState?.filters || {};
-    } catch {
-      return persistedResultsState?.filters || {};
-    }
-  });
+  const [appliedDistance, setAppliedDistance] = useState(initialDistance);
+  const [appliedPrice, setAppliedPrice] = useState(initialPrice);
+  const [filters, setFilters] = useState(initialFilters);
+  const [appliedFilters, setAppliedFilters] = useState(initialFilters);
 
   const [results, setResults] = useState(persistedResultsState?.results || []);
   const [selectedId, setSelectedId] = useState(
@@ -108,6 +115,9 @@ function ResultsPage() {
 
   // Keep references to cards so we can scroll the selected one into view
   const cardRefs = useRef({});
+  const latestRequestRef = useRef(0);
+  const userLat = coords?.lat ?? null;
+  const userLon = coords?.lon ?? null;
 
   useEffect(() => {
     const saved = sessionStorage.getItem('resultsPageState');
@@ -136,7 +146,7 @@ function ResultsPage() {
 
   useEffect(() => {
     // If we already have location, do nothing
-    if (coords?.lat != null && coords?.lon != null) return;
+    if (userLat != null && userLon != null) return;
 
     if (!navigator.geolocation) return;
 
@@ -146,36 +156,50 @@ function ResultsPage() {
           lat: position.coords.latitude,
           lon: position.coords.longitude,
         };
-        setCoords(nextCoords);
+        setCoords((current) =>
+          current?.lat === nextCoords.lat && current?.lon === nextCoords.lon
+            ? current
+            : nextCoords
+        );
         sessionStorage.setItem('userCoords', JSON.stringify(nextCoords));
       },
       () => {
         // Leave coords empty if location fails or is denied
-        setCoords({ lat: null, lon: null });
+        setCoords((current) =>
+          current?.lat == null && current?.lon == null
+            ? current
+            : { lat: null, lon: null }
+        );
       }
     );
-  }, [coords]);
+  }, [userLat, userLon]);
 
   useEffect(() => {
     if (!item.trim()) {
+      latestRequestRef.current += 1;
+      setLoading(false);
+      setError('');
       setResults([]);
       setSelectedId(null);
       return;
     }
 
-    // Search only when the real submitted search/filter state changes, don't update on every change
-    fetchResults(coords?.lat ?? null, coords?.lon ?? null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [item, distance, price, filters, coords]);
+    // Search only when the submitted query or applied filters change
+    const requestId = latestRequestRef.current + 1;
+    latestRequestRef.current = requestId;
 
-  async function fetchResults(lat, lon) {
+    fetchResults(userLat, userLon, requestId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item, appliedDistance, appliedPrice, appliedFilters, userLat, userLon]);
+
+  async function fetchResults(lat, lon, requestId) {
     const q = item;
-    const d = Number(distance);
-    const p = Number(price);
+    const d = Number(appliedDistance);
+    const p = Number(appliedPrice);
 
     // Turn the selected filters into the shape expected by the API helper
-    const a = Object.keys(filters)
-      .filter((key) => filters[key])
+    const a = Object.keys(appliedFilters)
+      .filter((key) => appliedFilters[key])
       .map((name) => ({ allergen_name: name }));
 
     if (!q.trim()) {
@@ -198,6 +222,8 @@ function ResultsPage() {
       });
 
       const nextResults = response.results || [];
+      if (requestId !== latestRequestRef.current) return;
+
       setResults(nextResults);
 
       // After a fresh search, always select the top result by default
@@ -206,11 +232,15 @@ function ResultsPage() {
         topSortedResults.length > 0 ? topSortedResults[0].menu_item_id : null
       );
     } catch (err) {
+      if (requestId !== latestRequestRef.current) return;
+
       setError(err.message || 'Search failed.');
       setResults([]);
       setSelectedId(null);
     } finally {
-      setLoading(false);
+      if (requestId === latestRequestRef.current) {
+        setLoading(false);
+      }
     }
   }
 
@@ -218,14 +248,21 @@ function ResultsPage() {
     e.preventDefault();
 
     const trimmed = inputValue.trim();
+    if (!trimmed) {
+      handleClearSearch();
+      return;
+    }
+
     setItem(trimmed);
+    setAppliedDistance(distance);
+    setAppliedPrice(price);
+    setAppliedFilters(filters);
 
     // Update the URL so this search can be refreshed/shared
-    const params = new URLSearchParams({
-      q: trimmed,
-      distance: String(distance),
-      price: String(price),
-    });
+    const params = new URLSearchParams();
+    params.set('q', trimmed);
+    params.set('distance', String(distance));
+    params.set('price', String(price));
 
     setSearchParams(params);
   }
@@ -245,12 +282,16 @@ function ResultsPage() {
 
   function applyButtonLogic() {
     setSidebarOpen(false);
+    setAppliedDistance(distance);
+    setAppliedPrice(price);
+    setAppliedFilters(filters);
 
-    const params = new URLSearchParams({
-      q: item.trim(),
-      distance: String(distance),
-      price: String(price),
-    });
+    const params = new URLSearchParams();
+    if (item.trim()) {
+      params.set('q', item.trim());
+    }
+    params.set('distance', String(distance));
+    params.set('price', String(price));
 
     setSearchParams(params);
   }
@@ -275,15 +316,15 @@ function ResultsPage() {
   useEffect(() => {
     const stateToSave = {
       item,
-      distance,
-      price,
-      filters,
+      distance: appliedDistance,
+      price: appliedPrice,
+      filters: appliedFilters,
       results,
       selectedId,
       sortBy,
     };
     sessionStorage.setItem('resultsPageState', JSON.stringify(stateToSave));
-  }, [item, distance, price, filters, results, selectedId, sortBy]);
+  }, [item, appliedDistance, appliedPrice, appliedFilters, results, selectedId, sortBy]);
 
   const sortedResults = useMemo(() => {
     return sortResultsList(results, sortBy);
@@ -313,22 +354,24 @@ function ResultsPage() {
     }
   }, [selectedId, sortedResults]);
 
-  const activeFilters = Object.keys(filters).filter((key) => filters[key]);
+  const activeFilters = Object.keys(appliedFilters).filter((key) => appliedFilters[key]);
 
   const removeFilter = (filterName) => {
     setFilters((prev) => ({ ...prev, [filterName]: false }));
+    setAppliedFilters((prev) => ({ ...prev, [filterName]: false }));
   };
 
   const clearAllFilters = () => {
     const cleared = {};
-    Object.keys(filters).forEach((key) => {
+    [...new Set([...Object.keys(filters), ...Object.keys(appliedFilters)])].forEach((key) => {
       cleared[key] = false;
     });
     setFilters(cleared);
+    setAppliedFilters(cleared);
   };
 
   const locationStatus =
-    coords?.lat != null && coords?.lon != null
+    userLat != null && userLon != null
       ? 'Using your location'
       : 'Location unavailable';
 
@@ -581,7 +624,7 @@ function ResultsPage() {
               <div className="results-toolbar-row">
                 <span
                   className={`status-badge ${
-                    coords?.lat != null && coords?.lon != null ? '' : 'pending'
+                    userLat != null && userLon != null ? '' : 'pending'
                   }`}
                 >
                   {locationStatus}
@@ -641,11 +684,14 @@ function ResultsPage() {
           <div className="results-summary">
             {loading && <p>Loading results...</p>}
             {!loading && error && <p className="error-text">{error}</p>}
-            {!loading && !error && (
+            {!loading && !error && item.trim() && (
               <p>
                 {sortedResults.length} result{sortedResults.length === 1 ? '' : 's'} for{' '}
                 <span className="summary-query">"{item}"</span>
               </p>
+            )}
+            {!loading && !error && !item.trim() && (
+              <p>Search for a menu item to see results.</p>
             )}
           </div>
 
@@ -669,7 +715,7 @@ function ResultsPage() {
               />
             ))}
 
-            {!loading && !error && sortedResults.length === 0 && (
+            {!loading && !error && item.trim() && sortedResults.length === 0 && (
               <div className="empty-state">
                 <h3>No matching menu items were found.</h3>
                 <p>Try changing your search, distance, price, or filters.</p>

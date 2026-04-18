@@ -1,5 +1,6 @@
 import { APIProvider, Map, AdvancedMarker } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
+import { formatDisplayPrice } from '../utils/price';
 
 const defaultCenter = {
   lat: 41.3114,
@@ -74,6 +75,7 @@ function MapView({ results, selectedId, hoveredId, onSelect, selectedResult, use
     [];
 
   const allergens = selectedResult?.allergens || [];
+  const displayPrice = formatDisplayPrice(selectedResult?.price);
 
   const recenterTarget = selectedResult
     ? { lat: selectedResult.latitude, lng: selectedResult.longitude }
@@ -148,8 +150,8 @@ function MapView({ results, selectedId, hoveredId, onSelect, selectedResult, use
                   <p className="map-popup-address">{selectedResult.address}</p>
 
                   <div className="map-popup-chip-row">
-                    {selectedResult.price && (
-                      <span className="map-popup-chip strong">{selectedResult.price}</span>
+                    {displayPrice && (
+                      <span className="map-popup-chip strong">{displayPrice}</span>
                     )}
 
                     {hasDistance && (
