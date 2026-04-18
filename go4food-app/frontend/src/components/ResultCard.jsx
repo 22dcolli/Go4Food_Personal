@@ -1,3 +1,5 @@
+import { formatDisplayPrice } from '../utils/price';
+
 function ResultCard({
   result,
   isSelected,
@@ -17,6 +19,7 @@ function ResultCard({
   // Support both naming styles just in case
   const dietaryTags = result.dietary_tags || result.dietaryTags || [];
   const allergens = result.allergens || [];
+  const displayPrice = formatDisplayPrice(result.price);
 
   return (
     <div
@@ -53,7 +56,7 @@ function ResultCard({
       </div>
 
       <div className="result-meta-pill-row">
-        <span className="meta-pill strong">{result.price || 'Price N/A'}</span>
+        <span className="meta-pill strong">{displayPrice || 'Price N/A'}</span>
 
         {hasDistance && (
           <span className="meta-pill">{result.distance_miles.toFixed(2)} mi away</span>
