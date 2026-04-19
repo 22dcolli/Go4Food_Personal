@@ -10,18 +10,20 @@ Megan Rose
 
 ## For each group member:
 ### Assel Alijazwe
-
-1. **Tasks Completed**:
+1. **Recap**:
+    - My plan was to build the first working version of our restaurant data pipeline by connecting the APIs needed to find restaurants, pull their website content, and identify menu allergens automatically.
+    
+2. **Tasks Completed**:
     - **Google Places API**: Set up this tool to automatically search the Laramie area for restaurant names, addresses, and website links.
     - **ScraperAPI**: Set up this service to bypass blocks and pull the raw text content from the discovered restaurant websites.
     - **Gemini API**: Set up this AI tool to read through the website text, identify individual menu items, and list their likely allergens.
     - **Integrated Pipeline**: Connected all three tools into one automated system that finds a restaurant (Discovery through Google API), pulls its data (Extraction through ScraperAPI), and analyzes it without manual effort/intervention (Intelligence through Gemini API).
       - **Discovery → Extraction → Intelligence**
 
-2. **Current Blockers**:
+3. **Current Blockers**:
     - **Free Trial Constraints**: The limited request rates on the free API trials slowed down the extraction and made the testing process difficult.
 
-3. **Future Steps**:
+4. **Future Steps**:
     - **Find All Restaurants**: Update the search script to move past the 20-result limit so every single restaurant in the area is included in the list.
     - **Batch Processing**: Run the automated system for groups of restaurants at a time to quickly build up the menu database.
     - **Final Data File**: Organize all the collected restaurant and allergen information into a final JSON file format that is ready to be loaded into the database.
