@@ -6,7 +6,7 @@ Assel Aljazwe \
 Keifer Buss \
 Daniel Collins \
 Ishita Patel \
-Megan Rose
+Megan Weir
 
 ### Synopsis of Project Goal(s)
 One of our major goals in the project was to build a user-friendly application that helps users find restaurants and menu items by filtering out selected allergens and including selected dietary restrictions. Another goal was to create a real-world, full-stack application using relevant technologies such as Go for the backend, React for the frontend, and MySQL for the database. We also incorporated Docker to make building and running the application easier during development.
