@@ -36,6 +36,7 @@ Our project design contains three main complexities. We utilize web scraping for
 The following are some of the limitations in our final implementation. Our application is limited to restaurant results in Laramie, Wyoming, and its data may be incomplete, specifically in missing allergen and price information. Additionally, it is locally hosted, so running it requires cloning the GitHub repo and installing the necessary dependencies.
 
 #### Future Direction
+In the future, we would expand our filter metrics to incorporate more items like cusine or reviews, so that each user can have a customized preference for their diet. We also wanted to completely automate the data collection process from how we acquire the data and then it's entry into the database. Furthermore, changing search capabilities to allow the user to enter more into the search bar and provide more functionality with a potential machine learning model to help parse what the user is searching for and then what gets displayed or how it gets displayed on the results page. Along with that, having a machine learning model to help sort through food items and providing them with accurate dietary tags to make it cheaper to categorize food as we are currently using agents and API's which would be costly to maintain. Lastly, growing our app to include a favorites page that has favorited food items or restaurants, a way to provide suggestions to users, and creating an app for mobile devices. 
 
 #### Statement of Work
 Here's what each member completed:
