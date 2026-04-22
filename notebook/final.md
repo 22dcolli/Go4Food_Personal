@@ -26,6 +26,8 @@ Megan Rose
 - [Dependency Diagram](/photos/FinalPlanningDep.png)
 - [UI Prototype](/photos/UI_Prototype_Video.mp4)
 
+#### Changes
+
 ### Summary of Final Implementation
 #### Design and Limitations
 
