@@ -31,6 +31,8 @@ One of our major goals in the project was to build a user-friendly application t
 
 ### Summary of Final Implementation
 #### Design and Limitations
+Our project design contains three main complexities. We utilize web scraping for data collection, implement a weighting metrics algorithm to give the best possible results to the user based on chosen metrics, and the application is a full stack application.
+
 The following are some of the limitations in our final implementation. Our application is limited to restaurant results in Laramie, Wyoming, and its data may be incomplete, specifically in missing allergen and price information. Additionally, it is locally hosted, so running it requires cloning the GitHub repo and installing the necessary dependencies.
 
 #### Future Direction
