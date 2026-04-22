@@ -30,6 +30,7 @@ Megan Rose
 
 ### Summary of Final Implementation
 #### Design and Limitations
+The following are some of the limitations in our final implementation. Our application is limited to restaurant results in Laramie, Wyoming, and its data may be incomplete, specifically in missing allergen and price information. Additionally, it is locally hosted, so running it requires cloning the GitHub repo and installing the necessary dependencies.
 
 #### Future Direction
 
