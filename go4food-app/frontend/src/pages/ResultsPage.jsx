@@ -596,7 +596,7 @@ function ResultsPage() {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Cheapest milkshake near me"
+                placeholder="Ex. Cheapest burger near me"
               />
 
               {inputValue && (

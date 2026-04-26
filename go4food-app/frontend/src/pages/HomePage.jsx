@@ -189,7 +189,7 @@ function HomePage() {
               type="text"
               value={item}
               onChange={handleChange}
-              placeholder="Ex. Cheapest milkshake near me..."
+              placeholder="Ex. Cheapest burger near me..."
             />
             <button type="submit" className="submit-button" disabled={loading}>
               <FaArrowCircleUp className="arrow-icon" />
@@ -198,7 +198,7 @@ function HomePage() {
 
           <div className="home-suggestions">
             <span className="home-suggestions-label">Try:</span>
-            {["Cheapest burger", "Chicken near me", "Vegetarian pasta"].map((s) => (
+            {["Cheapest burrito", "Chicken near me", "Vegetarian pasta"].map((s) => (
               <button key={s} className="home-suggestion-chip" onClick={() => setItem(s)}>{s}</button>
             ))}
           </div>
