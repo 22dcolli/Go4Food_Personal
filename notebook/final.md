@@ -60,7 +60,7 @@ was initially responsible for developing the backend, but due to workload in oth
 ### **Ishita**
 
 ### **Megan**
-I worked on the following associated technical aspects of the project: Database, Backend, Frontend, and UI elements. I also reviewed pull requests, and helped others with what they were working on.
+I worked on the following associated technical aspects of the project: Database, Backend, Frontend, and UI elements. I also helped review pull requests, and helped others with what they were working on.
 
 For main application development, I created the base project and chose most of the tech stack components. This included the Go backend along with React through the Vite framework. I utilized Docker, as I had some limited experience prior to helping in the compiling of the project. This included individual Docker files for the backend and frontend, as well as a Docker Compose file to encompass the frontend, backend, and database, as well as any future dependencies we would need. I also incorporated CORS to the backend to enable secure communication between the frontend and backend.  
 
