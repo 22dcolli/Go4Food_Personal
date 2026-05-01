@@ -20,6 +20,8 @@ One of our major goals in the project was to build a user-friendly application t
 - [Status Update 6](/status/status6.md)
 
 ### Videos Created
+- [UI Prototype](/photos/UI_Prototype_Video.mp4)
+- [Project Video](https://youtu.be/QomDUCqdxVY)
 
 ### Project Planning and Execution
 #### Design Requirements
@@ -54,7 +56,21 @@ After completing my main work on data retrieval, database setup, and the Results
 
 
 ### **Keifer** 
-was initially responsible for developing the backend, but due to workload in other courses, the group relegated his role to developing a functional search algorithm, as they initially considered the problem to be negligable in planning whereas the logistics in practice made it a large component to focus on. ...
+I was responsible for the algorithmic backend development in the project. As time went on, however, I needed to shrink the scope of my contribution such that it was still a sizeable contribution to the project yet I could still complete all of my other coursework. The compromise was that I developed basic logic to detect allergens, food items, keywords, and to sort by relevance scores on a search-by-search basis for a better user experience.
+
+First, I had never worked with the Go programming language before, so I needed to get familiar with its syntax. I began development by creating a parallel mergesort algorithm that would take the entries and use threads to sort it in parallel. While this function would not make it into the final product, it was a good stepping stone for me to implement the below methods quickly.
+
+I then spent time sketching the pseudocode for the search function. I determined that the input needed to be sanitized and normalized (i.e., set to lowercase characters) for optimal keyword detection.  Then, I needed to develop regular expressions to detect allergens, dietary restrictions, and sorting metrics (like "allergic to", "vegan", or "near me"). There would need to be some way to append the captured words (e.g., "allergic to **nuts**") to some list to match with the database structure setup by Megan and Assel. Finally, the list of results, already excluding the items filtered through the filters tab, would need to be sorted based on the sorting metric(s) indicated.
+
+The first two tasks were time-consuming $-$ I spent time developing sets of regex patterns to match the aforementioned types. This was primarily accomplished through the website [regex101](https://regex101.com). Sanitization and normalization required extensive research through Go's libraries (named "packages").
+
+This last goal, however, was the most complicated to figure out. Go4Food, as a food finding application, should have a strong ability to find the desired food item. Sorting by relevance on one metric alone was not acceptable. A new sub-responsibility I had was to find a solution so that each metric indicated in the user's search can be accounted for in the final product. Given an optimal sorting algorithm runs in $\mathcal{O}(n\log n)$ time, this should also be the computational bound of my solution.
+
+The solution I found was derived from one of my upper-division level classes, where we can derive linear parameters by inverting a function of the input onto the known output for some values, the desired score. This required thorough analysis of each metric distribution should look like and heavy mathematical derivation and testing before even implementing it into the codebase.
+
+I decided to sandbox the process of implementing the pseudocode outlined above before integrating it so I would not need to compose the application on Docker every single time I wanted to test a few hundred lines of code. From Megan and Assel's work, new work came in the form of fitting my search code into the template my group members provided. Both Megan and Assel helped debug my code in practice since the real-life data was often unreliable and had missing values (or the same value across all data points).
+
+The overall goal of my work was not only to setup a solution to the search function that worked, but I wanted to build a foundation that could be extended for future work. While we only have two sorting metrics that can be scored, the nontrivial cost incurred from adding new scoreable sorting metrics would only be finding the new data. The process of finding an appropriate function to model the metric's distribution and inverting the distribution to find appropriate parameters has already been discovered as a fair solution and can therefore be trivially replicated.
 
 ### **Daniel**
 
