@@ -25,7 +25,7 @@ One of our major goals in the project was to build a user-friendly application t
 
 ### Project Planning and Execution
 #### Design Requirements
-(MVP)
+- [Final Planning Document](/planning/final.pdf)
 - [Dependency Diagram](/photos/FinalPlanningDep.png)
 - [UI Prototype](/photos/UI_Prototype_Video.mp4)
 
@@ -39,10 +39,10 @@ We aimed to design a web application that was simple to use, user friendly and i
 The following are some of the limitations in our final implementation. Our application is limited to restaurant results in Laramie, Wyoming, and its data may be incomplete, specifically in missing allergen and price information. A major reason for the data limitation is that restaurant websites are inconsistent. Some menus are posted as images, PDFs, third-party ordering pages, or incomplete website pages. Due to this, fully automating accurate data collection was difficult within the project timeline. Additionally, it is locally hosted, so running it requires cloning the GitHub repo and installing the necessary dependencies.
 
 #### Future Direction
-In the future, we would expand our filter metrics to incorporate more items like cuisine or reviews, so that each user can have a customized preference for their diet. We also wanted to completely automate the data collection process from how we acquire the data and then it's entry into the database. Furthermore, changing search capabilities to allow the user to enter more into the search bar and provide more functionality with a potential machine learning model to help parse what the user is searching for and then what gets displayed or how it gets displayed on the results page. Along with that, having a machine learning model to help sort through food items and providing them with accurate dietary tags to make it cheaper to categorize food as we are currently using agents and API's which would be costly to maintain. Lastly, growing our app to include a favorites page that has favorited food items or restaurants, a way to provide suggestions to users, and creating an app for mobile devices. 
+In the future, we would expand our filter metrics to incorporate more items like cuisine or reviews, so that each user can have a customized preference for their diet. We also wanted to completely automate the data collection process from how we acquire the data and then it's entry into the database. Furthermore, changing search capabilities to allow the user to enter more into the search bar and provide more functionality with a potential machine learning model to help parse what the user is searching for and then what gets displayed or how it gets displayed on the results page. Along with that, we would like to employ a machine learning model to determine allergens, dietary restrictions, and sorting metrics on search rather than regex patterns. Moreover, we desire an accurate web scraper to help sort through food items and to categorize food with accurate dietary tags; agents and APIs are costly to maintain. Lastly, we want to implement our stretch goals, including a favorites page that includes favorite food items or restaurants, a recommendation system, and expansion of application accessibility to mobile devices. 
 
 #### Statement of Work
-Here's what each member completed:
+Here's what each member was responsible for:
 
 ### **Assel**
 
@@ -56,7 +56,7 @@ After completing my main work on data retrieval, database setup, and the Results
 
 
 ### **Keifer** 
-I was responsible for the algorithmic backend development in the project. As time went on, however, I needed to shrink the scope of my contribution such that it was still a sizeable contribution to the project yet I could still complete all of my other coursework. The compromise was that I developed basic logic to detect allergens, food items, keywords, and to sort by relevance scores on a search-by-search basis for a better user experience.
+I was responsible for the algorithmic backend development in the project. As time went on, however, I needed to shrink the scope of my contribution such that it was still a sizeable contribution to the project yet I could still complete all of my other coursework. The compromise was that I developed algorithms to detect allergens, food items, keywords, and to sort by relevance scores on a search-by-search basis for a better user experience.
 
 First, I had never worked with the Go programming language before, so I needed to get familiar with its syntax. I began development by creating a parallel mergesort algorithm that would take the entries and use threads to sort it in parallel. While this function would not make it into the final product, it was a good stepping stone for me to implement the below methods quickly.
 
@@ -64,7 +64,7 @@ I then spent time sketching the pseudocode for the search function. I determined
 
 The first two tasks were time-consuming $-$ I spent time developing sets of regex patterns to match the aforementioned types. This was primarily accomplished through the website [regex101](https://regex101.com). Sanitization and normalization required extensive research through Go's libraries (named "packages").
 
-This last goal, however, was the most complicated to figure out. Go4Food, as a food finding application, should have a strong ability to find the desired food item. Sorting by relevance on one metric alone was not acceptable. A new sub-responsibility I had was to find a solution so that each metric indicated in the user's search can be accounted for in the final product. Given an optimal sorting algorithm runs in $\mathcal{O}(n\log n)$ time, this should also be the computational bound of my solution.
+This last goal, however, was the most complicated to figure out. Go4Food, as a food finding application, should have a strong ability to find the desired food item. Sorting by relevance on one metric alone was not acceptable. A new sub-responsibility I had was to find a solution so that each metric indicated in the user's search can be accounted for in the final product. Given an optimal sorting algorithm runs in $\mathcal{O}(n\log n)$ time, this would also be the computational bound of my solution.
 
 The solution I found was derived from one of my upper-division level classes, where we can derive linear parameters by inverting a function of the input onto the known output for some values, the desired score. This required thorough analysis of each metric distribution should look like and heavy mathematical derivation and testing before even implementing it into the codebase.
 
