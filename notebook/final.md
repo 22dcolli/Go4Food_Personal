@@ -22,6 +22,9 @@ One of our major goals in the project was to build a user-friendly application t
 ### Videos Created
 - [UI Prototype](/photos/UI_Prototype_Video.mp4)
 - [Project Video](https://youtu.be/QomDUCqdxVY)
+- [AI Agent Presentation Demo](/photos/PresentationAIAgent.mp4)
+- [Guest Functionality Presentation Demo](photos/PresentationGuestFunctionality.mp4)
+- [Profile Functionality Presentation Demo](photos/PresentationProfileFunctionality.mp4)
 
 ### Project Planning and Execution
 #### Design Requirements
