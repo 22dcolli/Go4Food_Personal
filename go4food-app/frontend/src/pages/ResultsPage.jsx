@@ -1,3 +1,32 @@
+/*
+REFERENCES
+
+React
+- React Hooks:
+  https://react.dev/reference/react/hooks
+
+React Router
+- useSearchParams:
+  https://reactrouter.com/api/hooks/useSearchParams
+- useNavigate:
+  https://reactrouter.com/api/hooks/useNavigate
+
+Browser APIs
+- sessionStorage:
+  https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage
+- URLSearchParams:
+  https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+- Geolocation API:
+  https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
+- getCurrentPosition():
+  https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition
+
+JavaScript / Sorting
+- Array.prototype.sort():
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+*/
+
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import '../App.css';
