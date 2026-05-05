@@ -1,3 +1,25 @@
+/*
+REFERENCES
+
+React
+- React Hooks:
+  https://react.dev/reference/react/hooks
+
+Google Maps / vis.gl
+- vis.gl React Google Maps:
+  https://visgl.github.io/react-google-maps/
+- APIProvider:
+  https://visgl.github.io/react-google-maps/docs/api-reference/components/api-provider
+- Map:
+  https://visgl.github.io/react-google-maps/docs/api-reference/components/map
+- AdvancedMarker:
+  https://visgl.github.io/react-google-maps/docs/api-reference/components/advanced-marker
+- Google Maps URLs / Directions Links:
+  https://developers.google.com/maps/documentation/urls/get-started
+*/
+
+
+
 import { APIProvider, Map, AdvancedMarker } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
 import { formatDisplayPrice } from '../utils/price';
