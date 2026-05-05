@@ -1,3 +1,24 @@
+/*
+REFERENCES
+
+React
+- React Components:
+  https://react.dev/learn/your-first-component
+- Responding to Events:
+  https://react.dev/learn/responding-to-events
+
+Accessibility / HTML
+- MDN KeyboardEvent key:
+  https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key
+- MDN ARIA pressed state:
+  https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed
+- MDN button role:
+  https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role
+- MDN rel="noreferrer":
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/noreferrer
+*/
+
+
 import { formatDisplayPrice } from '../utils/price';
 
 function ResultCard({
