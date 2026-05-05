@@ -1,0 +1,62 @@
+1. Restaurant Discovery
+Use the Google Places API and Foursquare API to discover restaurants within a specified radius of a given coordinate (latitude/longitude).
+
+-Collect: name, coordinates, address, place ID (if available), website URL, and any menu-related links or metadata returned by the APIs.
+
+2. Cross-Referencing and Deduplication
+Combine results from both APIs into a single list of unique restaurants.
+
+-Consider two entries to represent the same restaurant if:
+	-Their names are highly similar (case-insensitive, minor spelling differences allowed), AND
+	-Their coordinates are within a small distance threshold (e.g., 50–100 meters).
+-When merging duplicates:
+	-Prefer Google Places data when conflicts occur (especially for address and place ID).
+	-Preserve all useful fields from both sources (e.g., multiple URLs).
+
+3. Restaurant Activity Verification
+For each restaurant, determine whether it is likely still active using multiple signals:
+
+-Check if the Google Places status indicates the business is operational (if available).
+-Attempt to access the website URL (HTTP success response).
+-Use ScraperAPI to fetch and inspect website content when direct access is insufficient
+	-Check for indicators such as:
+		-Presence of a menu or recent content
+		-No “permanently closed” indicators
+-Mark a restaurant as “active” only if at least one reliable signal confirms activity.
+
+4. Menu and Food Data Extraction (Unified Step)
+For each restaurant confirmed as active, attempt to extract all available food/menu data(especially item name and price) using the following prioritized methods:
+
+4a. Menu from Images (OCR Path)
+-If menu images are available (e.g., via Google Places photos or scraped sources):
+	-Download relevant images.
+	-Use AWS Textract API and/or Google Vision API to extract text.
+	-Parse extracted text to identify food item names and associated details (prices, descriptions if available).
+4b. Online Menu Parsing (HTML / Website Path)
+-If a website or menu URL is available:
+	-First determine if the page is a “simple menu page,” defined as:
+		-Static HTML content with visible menu items (no login, no location selection required, minimal JavaScript interaction).
+	-If simple:
+		-Extract menu items directly from the HTML content.
+	-If not simple (e.g., requires navigation, location input, or dynamic content):
+		-Use ScraperAPI to:
+			-Render JavaScript (if needed)
+			-Navigate through pages
+			-Retrieve fully loaded HTML content
+		-Attempt to locate menu sections by following links labeled “Menu,” “Food,” or similar.
+		-Limit navigation depth to avoid infinite crawling (e.g., max 4-5 levels).
+4c. Fallback Behavior
+-If no menu data can be extracted from either images or website:
+	-Mark the restaurant as “menu unavailable” and continue.
+
+5. Data Structuring and Database Insertion
+Transform all collected restaurant and menu data into a structured format suitable for insertion into a MySQL database.
+
+-Define a consistent schema for:
+	-Restaurants (name, location, etc.)
+	-Menu items (name, description, price, source)
+-Normalize and clean extracted data (remove duplicates, standardize formatting).
+-Use a Gemini AI API to assist with:
+	-Parsing unstructured text into structured fields
+	-Cleaning and categorizing menu items
+-Insert the final structured data into the MySQL database.
