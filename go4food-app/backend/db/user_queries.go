@@ -1,3 +1,29 @@
+/*
+REFERENCES
+
+Go Database / SQL
+- Go database/sql package:
+  https://pkg.go.dev/database/sql
+- Go querying for data:
+  https://go.dev/doc/database/querying
+- Go accessing a relational database tutorial:
+  https://go.dev/doc/tutorial/database-access
+
+Go Standard Library Helpers
+- Go slices package:
+  https://pkg.go.dev/slices
+- Go strings package:
+  https://pkg.go.dev/strings
+- Go unicode package:
+  https://pkg.go.dev/unicode
+- Go cmp package:
+  https://pkg.go.dev/cmp
+
+MySQL
+- MySQL Documentation:
+  https://dev.mysql.com/doc/
+*/
+
 package db
 
 import (
